@@ -1,0 +1,1411 @@
+{
+  "width": 24,
+  "summary": {
+    "free": {
+      "found": 1,
+      "allFour": 0
+    },
+    "withoutB": {
+      "found": 30,
+      "allFour": 0
+    },
+    "withoutF": {
+      "found": 32,
+      "allFour": 0
+    },
+    "withoutN": {
+      "found": 32,
+      "allFour": 0
+    },
+    "ordinary": {
+      "found": 32,
+      "allFour": 0
+    },
+    "finish": {
+      "found": 3,
+      "allFour": 3
+    }
+  },
+  "rows": [
+    {
+      "seed": 5240,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA11 UA21 UB11 UB11 UB21 UB31 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 2,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "UA31 UA31 UA11 UA21 UC21 UC21 UC21 UC11 BUC12 UD32 UD32 UC31 UD21 UD21 UD11 UD11",
+        "margin": 5,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UA31 UA31 UA11 UA21 UC21 UC21 UC21 UC11 BUC12 UD32 UD32 UC31 UD21 UD21 UD11 UD11",
+        "margin": 5,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA11 UA21 UB11 UB11 UB21 UB31 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 2,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 3837,
+      "free": null,
+      "withoutB": null,
+      "withoutF": {
+        "plan": "UB21 UB21 UB21 UB31 BUB32 UB11 UC22 UC21 UC11 UD11 UD22 UC31 UD21 UD31 UD11 UD31",
+        "margin": 2,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UB21 UB21 UB21 UB31 BUB32 UB11 UC22 UC21 UC11 UD11 UD22 UC31 UD21 UD31 UD11 UD31",
+        "margin": 2,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA11 UA21 UB21 UB11 UB21 UB31 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
+        "margin": 2,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 1075,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA21 UA11 NWB11 UB31 UB11 UB21 UD31 UD31 UD31 UD21 UD11 UD21 UD11 UD21",
+        "margin": 2,
+        "powers": "N",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "BUB12 UB11 UB21 UB22 UC32 UC31 UB31 UC21 UC11 UD12 UC21 UD11 UD31 UD31 UD21 UD21",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "BUB12 UB11 UB21 UB22 UC32 UC31 UB31 UC21 UC11 UD12 UC21 UD11 UD31 UD31 UD21 UD21",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA21 UA11 UB11 UB11 UB21 UB31 UD31 UD31 UD31 UD21 UD11 UD21 UD11 UD21",
+        "margin": 1,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 7723,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA21 UA11 UB11 UB31 UB31 UB21 UD21 UD21 UD21 UD31 UD31 UD31 UD11 UD11",
+        "margin": 4,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "UA31 UA31 UA21 UA11 UB11 UB31 UB31 UB21 UD21 UD21 UD21 UD31 UD31 UD31 UD11 UD11",
+        "margin": 4,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UA31 UA31 UA21 UA11 UB11 UB31 UB31 UB21 UD21 UD21 UD21 UD31 UD31 UD31 UD11 UD11",
+        "margin": 4,
+        "powers": "",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA21 UA11 UB11 UB31 UB31 UB21 UD21 UD21 UD21 UD31 UD31 UD31 UD11 UD11",
+        "margin": 4,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 9266,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA21 UA11 UB11 UB11 NWB21 UB31 UD21 UD21 UD21 UD31 UD31 UD31 UD11 UD11",
+        "margin": 4,
+        "powers": "N",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "BUB12 UB12 UB31 UB32 UC32 UC31 UB21 WC21 UC11 UD11 UD12 UC21 UD31 UD31 UD21 UD21",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "BUB12 UB12 UB31 UB32 UC32 UC31 UB21 WC21 UC11 UD11 UD12 UC21 UD31 UD31 UD21 UD21",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA21 UA11 WB31 UB21 WB31 UB11 UD21 UD21 UD21 UD31 UD31 UD31 UD11 UD11",
+        "margin": 5,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 181,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA21 UA11 WB21 UB31 UB11 UB21 UD21 UD21 UD21 UD31 UD31 UD31 UD11 UD11",
+        "margin": 4,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "UB31 UB11 BUB12 UB21 UC32 UC31 UB21 UC21 UC11 UD12 UC21 UD11 UD21 UD21 UD31 UD31",
+        "margin": 3,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UA31 UA31 UA21 UA11 WB21 UB31 UB11 UB21 UD21 UD21 UD21 UD31 UD31 UD31 UD11 UD11",
+        "margin": 4,
+        "powers": "",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA21 UA11 WB21 UB31 UB11 UB21 UD21 UD21 UD21 UD31 UD31 UD31 UD11 UD11",
+        "margin": 4,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 1442,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA11 UA21 UB31 UB11 UB31 UB21 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 5,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "UA31 UA31 UA11 UA21 UB31 UB11 UB31 UB21 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 5,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UA31 UA31 UA11 UA21 UB31 UB11 UB31 UB21 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 5,
+        "powers": "",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA11 UA21 UB31 UB11 UB31 UB21 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 5,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 2462,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA21 UA11 UB11 UB11 UB21 UB31 UD21 UD21 UD21 UD31 UD31 UD31 UD11 UD11",
+        "margin": 4,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "BUB12 UB12 UB31 UB32 UC32 UB21 UC31 VC21 UC21 UD12 UC11 UD11 UD21 UD21 UD31 UD31",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "BUB12 UB12 UB31 UB32 UC32 UB21 UC31 VC21 UC21 UD12 UC11 UD11 UD21 UD21 UD31 UD31",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA21 UA11 UB11 UB11 UB21 UB31 UD21 UD31 UD31 UD31 UD11 UD21 - UD11",
+        "margin": 5,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 1377,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA21 UA11 UB21 UB11 UB11 UB31 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
+        "margin": 2,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "BUA12 UA21 WA31 UA31 UB31 UB11 UB31 UB21 UD22 UD22 UD31 UD31 UD31 UD11 UD11 -",
+        "margin": 3,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "BUA12 UA21 WA31 UA31 UB31 UB11 UB31 UB21 UD22 UD22 UD31 UD31 UD31 UD11 UD11 -",
+        "margin": 3,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA11 UA21 UB11 UB11 UB21 UB31 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
+        "margin": 2,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": {
+        "plan": "BUA12 FUA31 UA32 UB31 UB32 UB11 UC22 UC22 UD22 UC11 UC12 UD22 UD11 UD11 UD31 UD31",
+        "margin": 3,
+        "powers": "BF",
+        "completed": 4
+      }
+    },
+    {
+      "seed": 2241,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA11 UA21 UB11 UB21 WB21 UB21 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
+        "margin": 5,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "UA31 UA31 UA11 UA21 UC11 BUC12 UC22 UC21 UD22 UD22 WC31 UC31 UD11 UD31 - UD11",
+        "margin": 4,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UA31 UA31 UA11 UA21 UC11 BUC12 UC22 UC21 UD22 UD22 WC31 UC31 UD11 UD31 - UD11",
+        "margin": 4,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA11 UA21 UB11 UB21 WB21 UB21 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
+        "margin": 5,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 10054,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA21 UA11 UB11 UB31 UB31 UB21 UD21 UD21 UD21 UD31 UD31 UD31 UD11 UD11",
+        "margin": 4,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "UB31 UB31 UB31 UB21 BUB22 UB11 UC32 UC31 UC11 UD12 UD12 UC21 UD31 UD31 UD21 UD21",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UB31 UB31 UB31 UB21 BUB22 UB11 UC32 UC31 UC11 UD12 UD12 UC21 UD31 UD31 UD21 UD21",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA21 UA11 UB11 UB31 UB31 UB21 UD21 UD31 UD31 UD31 UD11 UD21 - UD11",
+        "margin": 5,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 4242,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA11 UA21 NVB11 UB21 UB11 UB31 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
+        "margin": 3,
+        "powers": "N",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "UB11 UB11 UB21 BUB22 UC22 UC22 UB31 UC31 UC11 UD22 UC31 UD21 UD11 UD11 UD31 UD31",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UB11 UB11 UB21 BUB22 UC22 UC22 UB31 UC31 UC11 UD22 UC31 UD21 UD11 UD11 UD31 UD31",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA11 UA21 UB31 UB21 UB11 UB11 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
+        "margin": 5,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 3998,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA11 UA21 UB11 WB31 WB31 UB21 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 5,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "UB11 UB31 BUB32 UB22 UB21 UC21 UC11 UC31 UC21 UD32 UC31 UD31 UD21 UD21 UD11 UD11",
+        "margin": 3,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UB11 UB31 BUB32 UB22 UB21 UC21 UC11 UC31 UC21 UD32 UC31 UD31 UD21 UD21 UD11 UD11",
+        "margin": 3,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA11 UA21 UB11 WB31 WB31 UB21 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 5,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 3984,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA11 UA21 UB31 WB11 UB21 UB31 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
+        "margin": 6,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "UA31 UA31 UA11 UA21 UB31 WB11 UB21 UB31 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
+        "margin": 6,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UA31 UA31 UA11 UA21 UC11 BUC12 WC31 UC22 UC22 UD22 UD22 UC31 UD11 UD31 - UD11",
+        "margin": 5,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA11 UA21 UB31 WB11 UB21 UB31 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
+        "margin": 6,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 8069,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA21 UA11 UB11 UB11 UB31 UB31 UD31 UD31 UD31 UD11 UD11 UD11 UD21 UD21",
+        "margin": 2,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "BUB12 UB12 UB31 UB31 UC32 UB21 UC31 UC21 UC11 UD12 UC21 UD11 UD21 UD21 UD31 UD31",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "BUB12 UB12 UB31 UB31 UC32 UB21 UC31 UC21 UC11 UD12 UC21 UD11 UD21 UD21 UD31 UD31",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA21 UA11 UB11 UB11 UB31 UB31 UD31 UD31 UD31 UD11 UD11 UD11 UD21 UD21",
+        "margin": 2,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 5578,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA11 UA21 WB21 UB31 UB11 UB21 UD31 UD31 UD31 UD11 UD11 UD11 UD21 UD21",
+        "margin": 0,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "NVA31 UA21 UA31 UA11 UC11 BUC12 UC32 UC21 UC31 UD12 UD12 UC21 VD31 UD21 - UD31",
+        "margin": 3,
+        "powers": "BN",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UB11 BUB12 UB21 UB21 UB21 UB31 UC32 UC31 UD12 UD12 UC21 UC21 UD31 UD31 UD21 UD21",
+        "margin": 3,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA11 UA21 WB21 UB31 UB11 UB21 UD31 UD31 UD31 UD11 UD11 UD11 UD21 UD21",
+        "margin": 0,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 2503,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA21 UA11 UB11 UB11 WB21 UB21 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 6,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "UA31 UA31 UA21 UA11 UB11 UB11 WB21 UB21 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 6,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UA31 UA31 UA21 UA11 UB11 UB11 WB21 UB21 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 6,
+        "powers": "",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA21 UA11 UB11 UB11 WB21 UB21 UD11 UD21 UD21 UD21 UD31 UD11 - UD31",
+        "margin": 6,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 6958,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA21 UA11 UB31 UB31 UB11 UB21 UD21 UD21 UD21 UD31 UD31 UD31 UD11 UD11",
+        "margin": 5,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "UB11 UB11 UB21 UB31 BUB32 UB21 UC32 UC31 UD12 UC21 UD11 UC11 UD21 UD21 UD31 UD31",
+        "margin": 6,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UB11 UB11 UB21 UB31 BUB32 UB21 UC32 UC31 UD12 UC21 UD11 UC11 UD21 UD21 UD31 UD31",
+        "margin": 6,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA21 UA11 UB31 UB31 UB11 UB21 UD21 UD21 UD21 UD31 UD31 UD31 UD11 UD11",
+        "margin": 5,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 2341,
+      "free": null,
+      "withoutB": {
+        "plan": "FUA31 UA31 UA11 UA21 UB21 UB31 UB31 WB11 UD21 UD21 UD21 UD31 UD31 WD11 UD11 UD31",
+        "margin": 2,
+        "powers": "F",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "BUB22 VB31 VB31 UB11 UB12 UB31 UC11 UC21 UC21 UD11 UD32 UC31 UD31 UD21 UD11 UD21",
+        "margin": 2,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "BUA22 UB22 UA31 UA11 UB31 UB31 - UB11 UD32 UD32 UD21 UD21 UD21 UD11 UD11 -",
+        "margin": 3,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA11 UA21 UB11 UB11 UB31 UB31 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 1,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": {
+        "plan": "BUA22 UB22 FUA31 UB11 UB12 UC12 UC11 UB31 UC21 UC31 UC32 UD32 UD31 UD11 UD21 UD22",
+        "margin": 1,
+        "powers": "BF",
+        "completed": 4
+      }
+    },
+    {
+      "seed": 9941,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA11 UA21 UB21 UB21 UB11 UB31 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 5,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "UB11 UB31 BUB32 UB22 UB22 UC21 UC11 UC31 UC21 UD32 UD32 UC31 UD21 UD11 - UD21",
+        "margin": 4,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UB11 UB31 BUB32 UB22 UB22 UC21 UC11 UC31 UC21 UD32 UD32 UC31 UD21 UD11 - UD21",
+        "margin": 4,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA11 UA21 UB21 UB21 UB11 UB31 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 5,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 2085,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA11 UA21 WB21 UB31 UB21 UB11 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
+        "margin": 5,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "BUA12 UA21 WB11 UA31 UC22 UC21 UC11 UC12 UC31 UD22 UC31 UD21 UD11 UD11 UD31 UD31",
+        "margin": 5,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UB11 UB11 UB21 BUB32 UC22 UC21 UB21 UC31 UC31 UD22 UC11 UD21 UD11 UD11 UD31 UD31",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA11 UA21 WB21 UB31 UB21 UB11 UD11 UD31 UD31 UD31 UD21 UD11 - UD21",
+        "margin": 5,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 3607,
+      "free": null,
+      "withoutB": null,
+      "withoutF": {
+        "plan": "NUB21 BUB21 - UB31 UB12 UC32 UB31 UC31 UD12 UD12 UC21 UC11 UD31 UD31 UD21 UD21",
+        "margin": 4,
+        "powers": "BN",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "FUB31 UB31 UB31 BUB12 UB21 UB21 UC32 UC31 UC11 UD21 UC21 UC21 UD12 UD12 UD31 UD21",
+        "margin": 3,
+        "powers": "BF",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA21 UA11 UB21 UB21 UB31 UB31 UD31 UD31 UD31 UD11 UD11 UD11 UD21 UD21",
+        "margin": 0,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 3678,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA11 UA21 UB21 UB31 UB11 UB31 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
+        "margin": 1,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "BUB32 UB31 UB11 UB12 UC22 UB21 UC21 UC31 UC11 UD22 UC31 UD21 UD31 UD31 UD11 UD11",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "BUB32 UB31 UB11 UB12 UC22 UB21 UC21 UC31 UC11 UD22 UC31 UD21 UD31 UD31 UD11 UD11",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA11 UB11 UB31 UB11 WB31 UB31 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
+        "margin": 3,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 2928,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA11 UA21 UB11 UB31 UB31 UB21 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
+        "margin": 1,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "BUB32 UB32 UB21 UB21 UC22 UC21 UB11 UC31 UC11 UD22 UD22 UC31 UD31 UD11 - UD31",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "BUB32 UB32 UB21 UB21 UC22 UC21 UB11 UC31 UC11 UD22 UD22 UC31 UD31 UD11 - UD31",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA11 UA21 UB11 UB31 UB31 UB21 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
+        "margin": 1,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 5298,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA11 UA21 VB21 UB31 UB11 UB21 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
+        "margin": 4,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "UB21 UB21 BUB22 UB32 UC22 UC22 UB11 VC11 UC11 UD22 UC31 UD21 UD11 UD11 UD31 UD31",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UB11 BUB12 UB21 UB32 UC22 UB21 UC21 UC11 UC11 UD22 UC31 UD21 UD11 UD11 UD31 UD31",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA11 UA21 VB21 UB31 UB11 UB21 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
+        "margin": 4,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 8367,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA11 UA21 UB11 UB31 UB21 UB31 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
+        "margin": 4,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "BUB32 UB31 UB11 UB11 UC22 UC22 UB21 UC31 UC31 UD22 UD22 UC11 UD31 UD11 - UD31",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "BUB32 UB31 UB11 UB11 UC22 UC22 UB21 UC31 UC31 UD22 UD22 UC11 UD31 UD11 - UD31",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA11 UA21 UB11 UB31 UB31 UB31 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
+        "margin": 5,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": {
+        "plan": "BUA12 UB32 FUA31 UB32 UC11 UC12 UB21 UC22 UC22 UD22 UD22 UC31 UD11 UD11 UD31 UD31",
+        "margin": 8,
+        "powers": "BF",
+        "completed": 4
+      }
+    },
+    {
+      "seed": 4190,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA21 UA11 UB11 UB11 WB31 UB21 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 6,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "UA31 UA31 UA21 UA11 UB11 UB11 WB31 UB21 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 6,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UA31 UA31 UA21 UA11 UB11 UB11 WB31 UB21 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 6,
+        "powers": "",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA21 UA11 UB11 UB11 WB31 UB21 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 6,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 55,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA11 UA21 WB21 UB11 UB31 UB21 UD31 UD31 UD31 UD11 UD11 UD11 UD21 UD21",
+        "margin": 3,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "UB21 UB21 BUB22 UB11 UB12 UB31 UC32 UC31 UC11 UC21 UD21 UC11 UD12 UD12 UD31 UD31",
+        "margin": 2,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UA31 UA31 UA11 UA21 UC11 BUC12 UC32 UC32 UD12 UD12 WC21 UC21 UD31 UD21 - UD31",
+        "margin": 5,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA11 UA21 WB21 UB11 UB31 UB21 UD31 UD31 UD31 UD11 UD11 UD11 UD21 UD21",
+        "margin": 3,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 10189,
+      "free": {
+        "plan": "NVA31 UA21 UA31 UA11 UB21 BUB22 UB11 UB31 VC11 UD32 UD32 UD11 UD11 UD11 UD21 UD21",
+        "margin": 1,
+        "powers": "BN",
+        "completed": 3
+      },
+      "withoutB": {
+        "plan": "UA31 UA31 UA11 UA21 NWB31 UB31 UB11 UB21 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 3,
+        "powers": "N",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "UA31 UA31 UA11 UA21 UC31 UC31 BUC32 UC11 UC11 UD32 UD32 UC21 UD21 UD21 UD11 UD11",
+        "margin": 4,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UA31 UA31 UA11 UA21 UC31 UC31 BUC32 UC11 UC11 UD32 UD32 UC21 UD21 UD21 UD11 UD11",
+        "margin": 4,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA11 UA21 UB11 UB11 UB21 UB31 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 2,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 8791,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA11 UA21 WB21 UB11 UB31 UB21 UD31 UD31 UD31 UD11 UD11 UD11 UD21 UD21",
+        "margin": 3,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "UA31 UA31 UA11 UA21 UC11 BUC12 UC32 UC32 WD31 UD12 UD12 UC21 VD21 UD31 - UD21",
+        "margin": 5,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UA31 UA31 UA11 UA21 UC11 BUC12 UC32 UC32 WD31 UD12 UD12 UC21 VD21 UD31 - UD21",
+        "margin": 5,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA11 UA21 WB21 UB11 UB31 UB21 UD21 UD31 UD31 UD31 UD11 UD21 - UD11",
+        "margin": 4,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 550,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA11 UA21 UB11 WB21 UB11 UB21 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 6,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "UA31 UA31 UA11 UA21 UB11 WB21 UB11 UB21 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 6,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UA31 UA31 UA11 UA21 UC31 UC31 UC11 UC31 BUC12 UD32 UD32 UC21 UD21 UD21 UD11 UD11",
+        "margin": 5,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA11 UA21 UB11 WB21 UB11 UB21 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+        "margin": 6,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    },
+    {
+      "seed": 846,
+      "free": null,
+      "withoutB": {
+        "plan": "UA31 UA31 UA11 UA21 VB21 UB31 UB21 UB21 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
+        "margin": 5,
+        "powers": "",
+        "completed": 3
+      },
+      "withoutF": {
+        "plan": "UB21 UB21 BUB22 UB32 UC22 UC22 UC31 UB11 UC31 UD22 UC11 UD21 UD31 UD31 UD11 UD11",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "withoutN": {
+        "plan": "UB11 BUB12 UB21 UB32 UC22 UB21 UC31 UC21 UC31 UD22 UC11 UD21 UD31 UD31 UD11 UD11",
+        "margin": 7,
+        "powers": "B",
+        "completed": 3
+      },
+      "ordinary": {
+        "plan": "UA31 UA31 UA11 UA21 VB21 UB31 UB21 UB21 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
+        "margin": 5,
+        "powers": "",
+        "completed": 3
+      },
+      "finish": null
+    }
+  ],
+  "synchronized": {
+    "fixed": {
+      "plan": [
+        "UA31",
+        "UA31",
+        "UA11",
+        "UA21",
+        "UB11",
+        "UB11",
+        "UB21",
+        "UB31",
+        "UD11",
+        "UD11",
+        "UD11",
+        "UD31",
+        "UD31",
+        "UD31",
+        "UD21",
+        "UD21"
+      ],
+      "train": 20,
+      "held": {
+        "total": 480,
+        "wins": 183,
+        "illegal": 0,
+        "losses": 297,
+        "changed": 330,
+        "edits": 433,
+        "recovered": 103
+      }
+    },
+    "families": [
+      {
+        "initial": "UVW",
+        "plan": [
+          "UA31",
+          "UA31",
+          "UA11",
+          "UA21",
+          "UC31",
+          "UC31",
+          "BUC32",
+          "UC22",
+          "UC22",
+          "UD11",
+          "UC11",
+          "UD22",
+          "UD11",
+          "UD21",
+          "UD31",
+          "UD31"
+        ],
+        "train": 8,
+        "held": {
+          "total": 78,
+          "wins": 78,
+          "illegal": 0,
+          "losses": 0,
+          "changed": 47,
+          "edits": 52,
+          "recovered": 47
+        }
+      },
+      {
+        "initial": "VWU",
+        "plan": [
+          "UA31",
+          "UA31",
+          "UA21",
+          "UA11",
+          "UC11",
+          "BUC12",
+          "UC32",
+          "UC32",
+          "UC21",
+          "UD12",
+          "UC21",
+          "UD11",
+          "UD31",
+          "UD31",
+          "UD21",
+          "UD21"
+        ],
+        "train": 6,
+        "held": {
+          "total": 89,
+          "wins": 82,
+          "illegal": 0,
+          "losses": 7,
+          "changed": 53,
+          "edits": 73,
+          "recovered": 47
+        }
+      },
+      {
+        "initial": "WUV",
+        "plan": [
+          "UA31",
+          "UA31",
+          "UA11",
+          "UA21",
+          "UB31",
+          "UB21",
+          "UB11",
+          "UB11",
+          "UD31",
+          "UD31",
+          "UD31",
+          "UD11",
+          "UD11",
+          "UD11",
+          "UD21",
+          "UD21"
+        ],
+        "train": 3,
+        "held": {
+          "total": 75,
+          "wins": 13,
+          "illegal": 0,
+          "losses": 62,
+          "changed": 54,
+          "edits": 80,
+          "recovered": 12
+        }
+      },
+      {
+        "initial": "UWV",
+        "plan": [
+          "UA31",
+          "UA31",
+          "UA11",
+          "UA21",
+          "UC31",
+          "UC31",
+          "BUC32",
+          "UC22",
+          "UC22",
+          "UD11",
+          "UC11",
+          "UD22",
+          "UD11",
+          "UD21",
+          "UD31",
+          "UD31"
+        ],
+        "train": 6,
+        "held": {
+          "total": 90,
+          "wins": 74,
+          "illegal": 0,
+          "losses": 16,
+          "changed": 67,
+          "edits": 83,
+          "recovered": 57
+        }
+      },
+      {
+        "initial": "VUW",
+        "plan": [
+          "UA31",
+          "UA31",
+          "UA11",
+          "UA21",
+          "UB31",
+          "UB21",
+          "UB11",
+          "UB11",
+          "UD31",
+          "UD31",
+          "UD31",
+          "UD11",
+          "UD11",
+          "UD11",
+          "UD21",
+          "UD21"
+        ],
+        "train": 3,
+        "held": {
+          "total": 81,
+          "wins": 13,
+          "illegal": 0,
+          "losses": 68,
+          "changed": 52,
+          "edits": 76,
+          "recovered": 8
+        }
+      },
+      {
+        "initial": "WVU",
+        "plan": [
+          "UA31",
+          "UA31",
+          "UA21",
+          "UA11",
+          "UC11",
+          "BUC12",
+          "UC32",
+          "UC32",
+          "UC21",
+          "UD12",
+          "UC21",
+          "UD11",
+          "UD31",
+          "UD31",
+          "UD21",
+          "UD21"
+        ],
+        "train": 7,
+        "held": {
+          "total": 67,
+          "wins": 57,
+          "illegal": 0,
+          "losses": 10,
+          "changed": 59,
+          "edits": 92,
+          "recovered": 50
+        }
+      }
+    ],
+    "byFounder": 317
+  },
+  "differentFounders": {
+    "fixed": {
+      "plan": [
+        "UA31",
+        "UA31",
+        "UA11",
+        "UA21",
+        "UB21",
+        "UB21",
+        "UB11",
+        "UB31",
+        "UD11",
+        "UD11",
+        "UD11",
+        "UD31",
+        "UD31",
+        "UD31",
+        "UD21",
+        "UD21"
+      ],
+      "train": 16,
+      "held": {
+        "total": 480,
+        "wins": 144,
+        "illegal": 0,
+        "losses": 336,
+        "changed": 344,
+        "edits": 433,
+        "recovered": 83
+      }
+    },
+    "families": [
+      {
+        "initial": "UVW",
+        "plan": [
+          "UA31",
+          "UA31",
+          "UA11",
+          "UA21",
+          "UC31",
+          "UC31",
+          "BUC32",
+          "UC22",
+          "UC22",
+          "UD11",
+          "UC11",
+          "UD22",
+          "UD11",
+          "UD21",
+          "UD31",
+          "UD31"
+        ],
+        "train": 6,
+        "held": {
+          "total": 78,
+          "wins": 8,
+          "illegal": 0,
+          "losses": 70,
+          "changed": 75,
+          "edits": 158,
+          "recovered": 5
+        }
+      },
+      {
+        "initial": "VWU",
+        "plan": [
+          "UA31",
+          "UA31",
+          "UA21",
+          "UA11",
+          "UC11",
+          "BUC12",
+          "UC32",
+          "UC32",
+          "UC21",
+          "UD12",
+          "UC21",
+          "UD11",
+          "UD31",
+          "UD31",
+          "UD21",
+          "UD21"
+        ],
+        "train": 5,
+        "held": {
+          "total": 89,
+          "wins": 18,
+          "illegal": 0,
+          "losses": 71,
+          "changed": 82,
+          "edits": 162,
+          "recovered": 11
+        }
+      },
+      {
+        "initial": "WUV",
+        "plan": [
+          "UA31",
+          "UA31",
+          "UA11",
+          "UA21",
+          "VB21",
+          "UB31",
+          "UB11",
+          "UB21",
+          "UD11",
+          "UD11",
+          "UD11",
+          "UD21",
+          "UD21",
+          "UD21",
+          "UD31",
+          "UD31"
+        ],
+        "train": 4,
+        "held": {
+          "total": 75,
+          "wins": 8,
+          "illegal": 0,
+          "losses": 67,
+          "changed": 73,
+          "edits": 131,
+          "recovered": 7
+        }
+      },
+      {
+        "initial": "UWV",
+        "plan": [
+          "UA31",
+          "UA31",
+          "UA11",
+          "UA21",
+          "UB31",
+          "UB21",
+          "UB11",
+          "UB11",
+          "UD31",
+          "UD31",
+          "UD31",
+          "UD11",
+          "UD11",
+          "UD11",
+          "UD21",
+          "UD21"
+        ],
+        "train": 4,
+        "held": {
+          "total": 90,
+          "wins": 16,
+          "illegal": 0,
+          "losses": 74,
+          "changed": 66,
+          "edits": 91,
+          "recovered": 9
+        }
+      },
+      {
+        "initial": "VUW",
+        "plan": [
+          "UA31",
+          "UA31",
+          "UA21",
+          "UA11",
+          "WB11",
+          "UB31",
+          "WB21",
+          "UB11",
+          "UD11",
+          "UD11",
+          "UD11",
+          "UD21",
+          "UD21",
+          "UD21",
+          "UD31",
+          "UD31"
+        ],
+        "train": 3,
+        "held": {
+          "total": 81,
+          "wins": 9,
+          "illegal": 0,
+          "losses": 72,
+          "changed": 80,
+          "edits": 174,
+          "recovered": 9
+        }
+      },
+      {
+        "initial": "WVU",
+        "plan": [
+          "UA31",
+          "UA31",
+          "UA21",
+          "UA11",
+          "UC11",
+          "BUC12",
+          "UC32",
+          "UC32",
+          "UC21",
+          "UD12",
+          "UC21",
+          "UD11",
+          "UD31",
+          "UD31",
+          "UD21",
+          "UD21"
+        ],
+        "train": 6,
+        "held": {
+          "total": 67,
+          "wins": 4,
+          "illegal": 0,
+          "losses": 63,
+          "changed": 67,
+          "edits": 165,
+          "recovered": 4
+        }
+      }
+    ],
+    "byFounder": 63
+  }
+}

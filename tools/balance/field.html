@@ -92,7 +92,17 @@ function show(){
  });
  el('next').onclick=()=>{
   if(choice===null||certainty===null)return;
-  answers.push({id:c.id,pick:'ABCD'[choice],certainty,inspected,seconds:Math.round((Date.now()-tick)/1000)});
+  let layout;
+  if(c.roll?.length===13 && read.querySelector){
+    const buttons=Array.from(read.querySelectorAll('[data-slot]'));
+    const rects=buttons.map(b=>b.getBoundingClientRect());
+    if(rects.length===13)layout={viewport:document.documentElement.clientWidth,
+      minWidth:Math.floor(Math.min(...rects.map(r=>r.width))),
+      minHeight:Math.floor(Math.min(...rects.map(r=>r.height))),
+      overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth ||
+        buttons.some(b=>b.scrollWidth>b.clientWidth+1 || b.scrollHeight>b.clientHeight+1)};
+  }
+  answers.push({id:c.id,...(layout?{layout}:{}),pick:'ABCD'[choice],certainty,inspected,seconds:Math.round((Date.now()-tick)/1000)});
   el('guide').open=false;show();read.focus();window.scrollTo(0,0);
  };
 }

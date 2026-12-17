@@ -28,9 +28,11 @@ Standard is the default for balance tests. All other victory conditions apply at
 
 ### Before building the interface
 
-Use the 12 [verified playtest boards](scenarios.json). Each has [two winning lines](docs/balance/MIDAS-routes.json) with different opening orders and different positions at the first checkpoint. Additional seeds remain candidates until checked. Run `npm test`, `npm run balance` and the [scenario checks](BALANCE.md) after a rule change.
+For a generated campaign use `deal(seed, proof)` from [the verified dealer](tools/balance/deal.mjs). Show the requested board only after a legal Standard win replays. On a search miss report the seed as unresolved. Never silently reroll. Keep the 12 [verified playtest boards](scenarios.json) as teaching fixtures. Each has [two winning lines](docs/balance/MIDAS-routes.json) with different opening orders and different positions at the first checkpoint. See [the audit](BALANCE.md) for coverage beyond those fixtures. Run `npm test`, `npm run balance` and the [scenario checks](BALANCE.md) after a rule change.
 
 In the lesson, show the last safe opportunity to leave one district behind. Keep that hint off during the blind trial. Check [who benefits from each privilege](docs/Balance-Findings.md) before changing its price.
+
+**Reading a rival.** On the same seed, compare a concession with a four-district victory. At least seven double placements are necessary to finish everything. Seed 8367 supports both routes in the [fresh searches](docs/balance/MIDAS-alternatives.json). Test whether a player can explain where the extra actions came from. The rival trial lets V favor retaining its signature when both available investments would seal a building or neither would. Give one [blind case](rival.html) per player and keep the [key](READING.md) separate. The campaign keeps its usual public policy.
 
 ## 2. The opening ledger
 

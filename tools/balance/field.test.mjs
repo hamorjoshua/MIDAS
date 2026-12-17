@@ -20,9 +20,18 @@ test('all answers stay blind until the fourth prediction and export includes all
     return groups[name]=[...read.innerHTML.matchAll(new RegExp('data-'+name+'="([0-9]+)"','g'))]
       .map(m=>({dataset:{[name]:m[1]},setAttribute(){}}));
   };
+  read.querySelector=()=>null;
+  const query=read.querySelectorAll;
+  read.querySelectorAll=selector=>{
+    if(selector==='[data-slot]'&&groups.slot?.length===13&&read.innerHTML.includes('data-slot="12"')){
+      for(const button of groups.slot)button.getBoundingClientRect=()=>({width:46,height:64});
+      return groups.slot;
+    }
+    return query(selector);
+  };
   let saved;
   runInNewContext(page.match(/<script>([\s\S]+?)<\/script>/)[1],{
-    document:{getElementById:get,createElement:get},window:{scrollTo(){}},
+    document:{getElementById:get,createElement:get,documentElement:{clientWidth:360,scrollWidth:360}},window:{scrollTo(){}},
     Blob,URL:{createObjectURL(blob){saved=blob;return 'blob:trial';}},setTimeout(){}
   });
   for(const [i,c] of deck.cases.entries()){
@@ -43,6 +52,8 @@ test('all answers stay blind until the fourth prediction and export includes all
   for(const [i,a] of output.answers.entries()){
     const c=deck.cases[i];
     assert.equal(a.id,c.id);
+    if(c.roll?.length===13)assert.deepEqual(a.layout,{viewport:360,minWidth:46,minHeight:64,overflow:false});
+    else assert(!a.layout);
     assert.equal(a.pick,'ABCD'[c.key]);
     assert.equal(a.certainty,i+1);
     assert.deepEqual(a.inspected,c.roll?[c.roll.length]:[]);

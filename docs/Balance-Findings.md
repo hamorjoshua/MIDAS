@@ -29,3 +29,17 @@ This measures dependence on a particular reply. Only a player’s prediction bef
 Use [the four decisions](../playtest.html) before teaching concessions. Ask players what West gains from a rescue and which name will be liable at the next missed deadline. Teach the option to concede once, then change the original owner and ask again. Keep the first answer and the explanation separate.
 
 [Privilege and rival experiments](balance/MIDAS-patronage.json) · [Repaired replays](balance/MIDAS-stress.json) · [All candidate scripts](balance/MIDAS-transfer.json) · [How to reproduce](../BALANCE.md)
+
+## Can a player choose to finish everything?
+
+The [new searches](balance/MIDAS-alternatives.json) use the first 32 evaluation boards at width 24. A general search without the concession lanes found one win. Four lanes that allow a chosen district to fail found wins with **no privilege at all on 32 of 32**. Separate searches allowing all but double investment found 30, all but fee exemption 32 and all but nomination 32. The weaker result with more options shows the limits of beam pruning.
+
+A finish-first search completed all four districts and won on seeds 1377, 2341 and 8367 by margins of 3, 1 and 8. The 12 buildings need 51 layers in total. Twelve are already signed. With 16 player and 16 rival actions, single investments supply at most 32 of the missing 39. **Finishing everything requires at least seven doubles.** That is a real job for double investment. It can be dispensable for a three-district win. Keep nomination in the lesson and test the fee exemption in an advanced session before spending a primary control on it.
+
+Show a four-district win beside a concession on the very same board. Ask which deadline needs the double privilege and who would have to finish a particular building. The [rival exercise](../READING.md) changes V’s preference between a takeover and keeping its own name. It retains that motive over multiple decisions.
+
+## A stronger recipe
+
+The same permutation of founding names reaches every district. With a richer training pool and legal repairs, one script won 183 of 480. Picking one of six by the first district’s signatures won **317**. A pilot with separate, seed-derived permutations for later districts gave 144 and 63 respectively. That pilot may still contain correlations and its general script beat the six-way selector. The next test should vary ownership by district while comparing the strongest of both baselines. Keep the pilot separate until it has its own solvability audit.
+
+All [10,752 current boards](balance/MIDAS-certified.json) have replayed Standard wins. The 32-board comparisons establish lower bounds on the strategies found.

@@ -84,7 +84,8 @@ function simulate(input,m,t,z,observe,excluded) {
     if (j===excluded || price(s,i,j,b,1,'')>s.cash[i]) continue;
     const n=s.stacks[j].length, seal=n+1===z.heights[j], steal=s.stacks[j].at(-1)!==b;
     // Multipliers exceed all lower criteria combined. First index breaks remaining ties.
-    const score=i===1 ? -100*Math.floor(j/3)+20*seal+10*steal+n : 20*(seal&&steal)+10*steal+n;
+    const local=z.mandate==='incumbent'?20*seal-10*steal:20*seal+10*steal;
+    const score=i===1 ? -100*Math.floor(j/3)+local+n : 20*(seal&&steal)+10*steal+n;
     if (score>value) {best=j;value=score;}
   }
   if (observe) observe({rival:b,project:ids[best]??'-',index:best,
@@ -113,6 +114,18 @@ export function verdict(s,level='standard') {
 // One search lane per district that the player could afford to lose.
 export const lanes=[0,1,2,3];
 export function rank(s,t,z,skip) {
+  if(skip==='finish'){
+    // Protect completed deadlines, reward progress at the current one and
+    // value the ability to add a second layer on our next move.
+    let value=150*s.done+1.6*s.scores[0]+Math.min(5,s.cash[0]);
+    const d=Math.floor(t/4);
+    for(let j=3*d;j<Math.min(3*d+6,12);j++){
+      const n=s.stacks[j].length,mine=s.stacks[j].at(-1)==='U';
+      const urgent=j<3*d+3;
+      value+=(urgent?5:2.5)*n+(mine?n+2:0)+(n===z.heights[j]&&mine?4:0);
+    }
+    return value;
+  }
   if (skip!==undefined) {
     const current=Math.floor(t/4);
     let value=2*s.scores[0]+11*s.done-.72*(verdict(s).goal-targets.standard)+Math.min(s.cash[0],4)*.45;

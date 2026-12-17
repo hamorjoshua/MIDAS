@@ -133,3 +133,7 @@ Let one tap anywhere on a building read out the guarantor, current height and bo
 ### Respect an interruption
 
 Save the selected place and forecast date with a draft. On return, mark the draft as unsigned. After confirmation, save the complete turn and let the player replay the explanation. Closing the phone during a result should never spend a second turn.
+
+## A signature as evidence
+
+In the [rival exercise](rival.html) show two prior offers to V. Each record names the current patron, how close the building is to completion and who receives the displacement fee. Leave the third reply hidden. Ask which offer the player would deliberately leave open and who would pay for a failed district. A player who correctly anticipates a takeover may still have misread the liability. Score those separately.
