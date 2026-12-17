@@ -1,48 +1,61 @@
-# MIDAS · Scenario generation and balance
+# MIDAS · Scenario checks under rules 2
 
-[Current mechanics](DESIGN.md) · [Five-game findings](docs/Balance-Findings.md) · [Recorded results](docs/balance/)
+[Rules](DESIGN.md) · [What the results mean](docs/Balance-Findings.md) · [Recorded runs](docs/balance/)
 
-## What changes between runs
+## Provisional targets
 
-Within each district’s four-period block, assign two moves apiece to the rival sponsors using four schedules. Vary district B between three equal heights and each permutation of 3, 4 and 5. Preserve the total number of layers and the deadlines.
+Lesson 24 · Standard 28 · Distinction 32
 
-The proposed first catalog has 1,792 distinct input configurations. Seed 0 is the original reference board. Keep the selected configuration, rules version and seed in the save. Show the whole schedule from turn one. Every action and reply thereafter is deterministic.
+All additional victory tests still apply. The [trial set](scenarios.json) uses 12 of 10,752 possible generator inputs. Each has two [verified routes](docs/balance/MIDAS-routes.json) with different opening orders and different positions at turn 4. In this set 10 boards have a recorded Distinction route. An unverified medal can still be possible.
 
-## Before committing to interface work
+## Reproduce the checks
 
-The first search missed known wins by chasing immediate completions. Four search passes now favor sacrificing A, B, C or D in turn. A pass can still complete its designated district. Check whether paths differ in exposure, displaced sponsor and privilege use. A script that becomes unaffordable is weak evidence of strategic variety.
-
-Keep the current thresholds for this comparison. An automatically found win demonstrates feasibility. For a release candidate, inspect two or more substantially different early decisions, assess recovery after a poor order, and look for a fixed script that trivializes many seeds. A failed search requires more investigation. The developer records include solutions and should stay outside the playable build.
-
-## Run locally
-
-Use Node 20 or newer with npm. No dependency installation is needed.
+Use Node 20 or later with npm. No dependency installation is needed. Run from this repository’s root.
 
 ```sh
 npm test
-npm run balance -- --start=0 --count=5 --width=48 --json=sample.json
-npm run transfer
-npm run stress
+npm run balance
+npm run balance -- --start=0 --count=5 --width=48 --json=docs/balance/MIDAS.json
+npm run --silent stress > docs/balance/MIDAS-stress.json
+npm run --silent transfer > docs/balance/MIDAS-transfer.json
+npm run --silent validation > docs/balance/MIDAS-validation.json
+npm run catalog
+npm run report
+npm test
 ```
 
-Each search uses four passes of the requested width. A heuristic that pursues every district can miss the strategy of conceding one.
+Run `npm run patronage` for privilege removal, concession counts, the original calendars with repaired orders and the effect of changing a rival’s reply. Search tries each district as a potential concession. The repair favors the same district, signatory, building number, quantity and privilege, in that order. It never introduces a new privilege or inspects future outcomes.
 
-The default balance run uses a bounded forward search. It keeps high-ranked states plus a sample of alternative first orders. It deduplicates positions at each depth and checks each surviving winning route by replay. It counts a single representative for identical last-step outcomes from a given prefix. It can miss wins. The same prefix can lead to several successes.
+## Search results
 
-| Seed | Wins found | Positions at turn 4 on winning routes | Final states | First orders |
-|---|---:|---:|---:|---:|
-| 0 | 344 | 7 | 153 | 5 |
-| 1 | 71 | 5 | 57 | 5 |
-| 2 | 433 | 13 | 212 | 11 |
-| 3 | 275 | 14 | 170 | 11 |
-| 4 | 231 | 13 | 158 | 10 |
+| Seed | Search | Wins | Structural lines | First orders | Checkpoint positions | Final positions |
+|---|---|---:|---:|---:|---:|---:|
+| 0 | pooled | 128 | 128 | 3 | 4 | 52 |
+| 1 | pooled | 192 | 192 | 7 | 8 | 104 |
+| 2 | pooled | 96 | 96 | 1 | 1 | 66 |
+| 3 | pooled | 87 | 87 | 7 | 7 | 72 |
+| 4 | pooled | 73 | 73 | 1 | 1 | 31 |
 
-`npm run transfer` tests the reference scripts and selected examples across the entire catalog. `npm run stress` searches for a single reusable script. That script won 623/1,744 (35.7%) on layouts outside its first 48 training seeds. Failed and illegal scripts stay in the denominator. These statistics describe this generator and this search.
+The pooled beam keeps up to 48 states per pass and reserves some space for different starts. It merges equivalent positions and counts one final outcome per retained prefix and final position. It replays every reported victory. Structural lines ignore priority suffixes. If a pooled search misses every win, the report shows the first successful opening-specific retry alone. All these counts are lower bounds. A search miss leaves the board unresolved.
 
-## Replay notation
+## Can a plan travel?
 
-Read an order from the right. UA31 adds one layer to A3 with U as owner. The first optional letter adopts B, F or N. A dash passes. The actor is always U. Support is encoded using the retained name. The threshold starts at 24 and increases by each privilege price.
+Choose a script on seeds 0–47 from the reference and comparison pool and try up to four single-order improvements. The strict script on 480 other boards produced **25 wins**, 90 losses and 365 illegal continuations. The transfer command evaluates the whole comparison pool and all three targets. Looking for the best script after scoring that pool is exploratory.
 
-## Scope
+Each run uses the same deterministic shuffle of the remaining seeds, skipping the first block of 480 and evaluating the next 480. These are held out from script selection. Generator tuning used repeated comparisons. This is a development benchmark. Pass `-- --full` to stress or transfer to include every seed outside training. Large catalogs can be expensive.
 
-The model reproduces the rules required to test wins. It omits presentation, persistence and historical detail that cannot influence play. It validates player input through the replay path. Use `orders` before calling the lower-level `step` directly. Keep the provisional rule examples in developer tests.
+Independent searches verified wins on 24 of the first 24 evaluation boards. On those boards the repaired plan produced 3 wins, 21 losses and 0 illegal continuations. The [independent lines](docs/balance/MIDAS-validation.json) let a reviewer replay an alternative when a script fails. The rest of the 480 have no blanket solvability guarantee.
+
+## First play
+
+Try the rescue and concession decisions in [the offline trial](playtest.html). Regenerate it and the paper cards with `npm run cards`. Save responses after four predictions. Use `npm run results -- session1.json session2.json` with one export per session to summarize accuracy, errors at confidence 4–5, median seconds and card inspections. Keep personal responses outside this repository.
+
+## Reading the results
+
+Read from the right. UA31 adds one layer to A3 for U. A leading B, F or N buys a privilege. Support keeps the top name. A dash passes. The base goal increases by 6, 3 or 2 respectively for each privilege taken.
+
+These are machine trials. Keep the keys and winning routes away from participants. The archived five-game PDF predates these rules.
+
+## Maintaining the tools
+
+Each checkout runs offline. Tests check the shared modules against [their pinned hashes](tools/balance/kit-lock.json). The source for the common search and report code lives in MIDAS. ARGUS maintains the matched opening and rival probes. Local rules and findings remain game-specific. With the five sibling checkouts present, `npm run kit` compares shared files and locks. Edit the source named in the lock, review local differences, then use `npm run kit -- --write` here to distribute only the listed modules and refresh hashes.

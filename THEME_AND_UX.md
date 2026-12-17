@@ -2,7 +2,7 @@
 
 Five candidate settings for the [mechanics in DESIGN.md](DESIGN.md). **A Name in Stone** is the recommended direction for a first prototype. The setting and title remain open.
 
-[Full five-game study](docs/Five-Games-Theme-and-Interface-Studies.pdf) · MIDAS occupies pages 23–27.
+[Original five-game study · earlier terminology and rules](docs/Five-Games-Theme-and-Interface-Studies.pdf) · MIDAS occupies pages 23–27.
 
 ## 1. A Name in Stone
 
@@ -76,9 +76,17 @@ With two cash, taking the last bond yourself scores ten. West receives the fee a
 
 ### A privilege is a promise
 
-Place the old and new personal target together at the moment of adoption. In the two sample campaigns, 33 points against a target of 24 beats 35 against 30 on margin. The second house finished all four squares. Give both histories a dignified ending. A pristine skyline can represent a thinner victory.
+Place the old and new personal target together at the moment of adoption. In the two sample campaigns, 33 points against a target of 28 beats 35 against 34 on margin. The second house finished all four squares. Give both histories a dignified ending. A pristine skyline can represent a thinner victory.
 
 ## First playtest
+
+### Can a player spot a useful loss?
+
+Run [the four blind decisions](playtest.html) before offering advice. The first decision tests whether a player will spend their last coin to put West’s name on a finished building. Ask who benefits, who pays and what happens to the two names already sealed. Take a prediction before revealing any rival arrow.
+
+After the test, use this prompt at the threatened second deadline. **You need three squares out of four. You can let this one fail. Whose names will be left on it?** Mark the number of courses still possible before the deadline. Give the player a direct route to the next square. Leave every legal move available.
+
+On the next board, change the founding name and remove the prompt. Someone who checks the signatory before deciding to retreat has learned more than someone who always abandons the second square. For Nomination, show the loss avoided beside the two-point rise in the target.
 
 > Ask the player which house should be named on the last building with only one cash left. A good answer explains how paying West protects two other buildings.
 
@@ -98,7 +106,7 @@ Resume a saved position with two decisions already in motion. Ask the player to 
 
 ### One place worth remembering
 
-Crown & Shire lets a particular reeve remember an injury. Trucks & Stuff lets a carrier’s performance in a different market change the patience of this one. In each game a place acquires a past. On return, show the name, the pressure and the earlier choice that produced it.
+On return to a square, show the date the top name changed and the payment that put it there. A sealed lintel should let the player retrace who accepted the risk.
 
 ### One habit to carry between games
 

@@ -1,0 +1,56 @@
+{
+  "files": {
+    "balance.mjs": {
+      "source": "MIDAS",
+      "sha256": "951fb333c30978d0a55e07b1d15a7690cd7643af1572288a5f19482c2ed16faa"
+    },
+    "search.mjs": {
+      "source": "MIDAS",
+      "sha256": "2e83c84143cc2d62965f54187dc1184c42a86d0b4eb6158558d5e28657a5540b"
+    },
+    "stress.mjs": {
+      "source": "MIDAS",
+      "sha256": "9ef76e690f43509d5be65e76583909829b7366919327cc50df879f21825655af"
+    },
+    "transfer.mjs": {
+      "source": "MIDAS",
+      "sha256": "2b974757f8d535deffd8a429f7f3c51773c05e1938ff7a3883b530e72d6aecb4"
+    },
+    "portfolio.mjs": {
+      "source": "MIDAS",
+      "sha256": "a702aa7aa9335ca6acae06fca5d07f79dc61eb3a87227f110b46ce820c9e39b9"
+    },
+    "catalog.mjs": {
+      "source": "MIDAS",
+      "sha256": "252e9021fdfc72505f8fb2ff7d66e430e2be0f799eac8095e4f817f96f3f0404"
+    },
+    "report.mjs": {
+      "source": "MIDAS",
+      "sha256": "f7fbbd3e15ebbb46b042b4378874046a669275a097d383c625f3579a4d6e0440"
+    },
+    "validation.mjs": {
+      "source": "MIDAS",
+      "sha256": "edbb1ca18a7e596aa408acc180a0bb171af3fcd26ade4abc9ff9dff4f4c016d8"
+    },
+    "suite.test.mjs": {
+      "source": "MIDAS",
+      "sha256": "ffff98a2a9d7d7b4d29b0a1ad8f4ca7f827c67e02df33d1b482d33d43b1ce077"
+    },
+    "field.mjs": {
+      "source": "MIDAS",
+      "sha256": "314b4c5b4e4c1e4a22c4a72fc5716398669640dd879752ab6e115b81f9010b5c"
+    },
+    "field.html": {
+      "source": "MIDAS",
+      "sha256": "da935ab034cf1237d51e7ef70965327744a594b5f22cbfdd0277086a283e37fd"
+    },
+    "field.test.mjs": {
+      "source": "MIDAS",
+      "sha256": "f813de9d65762096f1f97eb55a68764954b90e109b72ee426e3b1fca351997a0"
+    },
+    "results.mjs": {
+      "source": "MIDAS",
+      "sha256": "c4762220bd96391ee2604dc3464c23e4b5f796996d6e9bcfabb429f9b311aa6d"
+    }
+  }
+}

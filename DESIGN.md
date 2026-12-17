@@ -16,17 +16,25 @@ A good position can involve paying to finish a rival's project. A good defense c
 
 ### Core scenario generation
 
-Seed zero preserves the reference campaign below. Within each district’s four-period block, assign two moves apiece to the rival sponsors using four schedules. Vary district B between three equal heights and each permutation of 3, 4 and 5. Preserve the total number of layers and the deadlines. The complete layout and schedule are public at setup. Store the realized configuration, generator version and seed. Replaying a saved decision must produce the same response.
+Use four possible V/W schedules in each four-period block, always two moves apiece. Give B heights 4,4,4 or any permutation of 3,4,5. Apply one of six permutations of the three founding names across the starting ledger. Every district still begins with a guarantee from each house. Who can finish cheaply and who carries the loss can change without moving a deadline.
+
+The generator has 10,752 candidate configurations under rules version 2. The tables and worked decisions below use seed zero. Show the realized board and calendar at setup. Save them with the seed, rules version and objective. Keep earlier saves on their original board and objective.
+
+**Provisional objectives, in base points before privilege costs**
+
+Lesson 24 · Standard 28 · Distinction 32
+
+Standard is the default for balance tests. All other victory conditions apply at every level. Offer Distinction only when a replay on this board has earned it.
 
 ### Before building the interface
 
-Run `npm test` and `npm run balance` first. Require a legal winning replay for every proposed playable scenario. Keep unresolved seeds in development, broaden the search and distinguish a search miss from an impossibility proof. Compare winning openings, recovery after single changes and fixed scripts across unseen boards. Count illegal continuations separately. Match the original examples before adjusting a target.
+Use the 12 [verified playtest boards](scenarios.json). Each has [two winning lines](docs/balance/MIDAS-routes.json) with different opening orders and different positions at the first checkpoint. Additional seeds remain candidates until checked. Run `npm test`, `npm run balance` and the [scenario checks](BALANCE.md) after a rule change.
 
-Track which district can be conceded, whether the player accepts a higher target and whether the decisive payment benefits a rival. Test nomination fees separately. See [BALANCE.md](BALANCE.md) for the headless test plan and first results.
+In the lesson, show the last safe opportunity to leave one district behind. Keep that hint off during the blind trial. Check [who benefits from each privilege](docs/Balance-Findings.md) before changing its price.
 
 ## 2. The opening ledger
 
-U is the player. V and W are independent sponsors. Each has a separate cash balance, signed score and list of settled income sources. Start with cash of 5, 3 and 3 respectively. All scores and incomes are zero. U begins without privileges and needs 24 points.
+U is the player. V and W are independent sponsors. Each has a separate cash balance, signed score and list of settled income sources. Start with cash of 5, 3 and 3 respectively. All scores and incomes are zero. U begins without privileges and needs 28 points on Standard.
 
 The board contains four districts of three projects each. Each project starts with **one** layer under the listed name. For instance, `A3` begins with one W layer and has space for three more. Every layer has a face value of one. Initial layers cost nobody any cash.
 
@@ -70,7 +78,7 @@ U may adopt **at most one** new privilege with a contribution. The privilege app
 | F · Fee exemption | Contributions paid for by U waive the displacement fee. U can still receive compensation when a rival takes a project. | +3 |
 | N · Nomination | U can place one layer in either rival's name, including on a project U owns. | +2 |
 
-The requirement is `24 + 6B + 3F + 2N` with each active flag equal to one. With all three, U needs 35. Taking a privilege never changes previously settled scores. A double investment cannot take over a rival's project on its first layer. Check existing ownership before placing either layer.
+The Standard requirement is `28 + 6B + 3F + 2N` with each active flag equal to one. With all three, U needs 39 on Standard. Taking a privilege never changes previously settled scores. A double investment cannot take over a rival's project on its first layer. Check existing ownership before placing either layer.
 
 The price of a privilege remains even if its use turns out to be unnecessary. Display the projected margin to the new threshold while drafting the order. It can be rational to finish one fewer district and keep a lower target.
 
@@ -146,8 +154,8 @@ Each cell lists U's four consecutive investments. A bare ID adds one U layer. `�
 | U closing cash | 22 | 14 |
 | Final scores U / V / W | 33 / −3 / 1 | 35 / 0 / 16 |
 | Complete districts | A, B, D | A, B, C, D |
-| Personal requirement | 24 | 30 |
-| Margin | +9 | +5 |
+| Standard requirement | 28 | 34 |
+| Standard margin | +5 | +1 |
 
 In the first run, W takes the last U position in C before that district fails. By period 12 the three stacks are `V`, `UVW` and `WV`. U loses nothing on C and has already secured D3. In the second run U earns more points and completes the whole board, yet finishes with a narrower margin. Both are valid wins.
 
