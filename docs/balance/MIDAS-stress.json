@@ -1,0 +1,31 @@
+{
+  "game": "MIDAS",
+  "plan": [
+    "UA31",
+    "UA31",
+    "UA11",
+    "UA21",
+    "UB31",
+    "UB21",
+    "UB11",
+    "UB11",
+    "UD31",
+    "UD31",
+    "UD31",
+    "UD11",
+    "UD11",
+    "UD11",
+    "UD21",
+    "UD21"
+  ],
+  "progress": [
+    11,
+    17
+  ],
+  "training": 48,
+  "heldOut": 1744,
+  "heldOutWins": 623,
+  "heldOutIllegal": 1121,
+  "total": 1792,
+  "totalWins": 640
+}

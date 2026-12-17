@@ -14,6 +14,16 @@ A good position can involve paying to finish a rival's project. A good defense c
 
 **Baseline.** This document defines one deterministic 16-period scenario. Costs, thresholds and rival preferences are proposed tuning. Keep the transfer of the entire stake, the district-wide change of sign and the rising personal requirement together.
 
+### Core scenario generation
+
+Seed zero preserves the reference campaign below. Within each district’s four-period block, assign two moves apiece to the rival sponsors using four schedules. Vary district B between three equal heights and each permutation of 3, 4 and 5. Preserve the total number of layers and the deadlines. The complete layout and schedule are public at setup. Store the realized configuration, generator version and seed. Replaying a saved decision must produce the same response.
+
+### Before building the interface
+
+Run `npm test` and `npm run balance` first. Require a legal winning replay for every proposed playable scenario. Keep unresolved seeds in development, broaden the search and distinguish a search miss from an impossibility proof. Compare winning openings, recovery after single changes and fixed scripts across unseen boards. Count illegal continuations separately. Match the original examples before adjusting a target.
+
+Track which district can be conceded, whether the player accepts a higher target and whether the decisive payment benefits a rival. Test nomination fees separately. See [BALANCE.md](BALANCE.md) for the headless test plan and first results.
+
 ## 2. The opening ledger
 
 U is the player. V and W are independent sponsors. Each has a separate cash balance, signed score and list of settled income sources. Start with cash of 5, 3 and 3 respectively. All scores and incomes are zero. U begins without privileges and needs 24 points.
@@ -159,7 +169,7 @@ Persist period, three balances, scores, ordered layer records, privilege flags, 
 4. Build the portrait ledger and offline resume. Test saving immediately before a deadline and reloading after its payment. Each project must settle only once.
 5. Compare aggressive closing, strategic support, waiting for displacement and privilege-heavy play. Measure ownership changes, liability passed to rivals, settlements rescued by support, unused privileges and victory margin by privilege set.
 
-**Experiments.** Vary which rival moves on a deadline and compare a district with one tall project against three equal ones at the same total cost. Separately test whether nomination should require an additional payment to the recipient. Watch for a single dominant strategy of deliberately ruining every difficult district. Retain both baseline routes while assessing the alternatives.
+**Optional rule experiment.** Test the cost of nomination separately from project heights and the rival schedule.
 
 ### Longer campaign experiment
 
@@ -184,4 +194,4 @@ Use a pure JavaScript rules module with operations for initialization, legal ord
 
 Package independently with Vite, a web app manifest, locally bundled assets, relative asset paths and a service worker scoped to this repository's URL. Use `midas` as the namespace for saves and caches. Apply updates between drafts and preserve the current run across compatible updates.
 
-Provide `npm test` for the rule examples and replay checks, `npm run balance` for strategy comparisons, and `npm run build` followed by `npm run preview` for the installable version. On a phone, install from HTTPS, play through a deadline that pays both old and new income, close, reopen offline and compare the next forecast with a continuous run. Test a second game under the same host for save and cache isolation. These are targets for the future implementation.
+Provide `npm test` for the rule examples and replay checks, `npm run balance` for strategy comparisons, and `npm run build` followed by `npm run preview` for the installable version. On a phone, install from HTTPS, play through a deadline that pays both old and new income, close, reopen offline and compare the next forecast with a continuous run. Test a second game under the same host for save and cache isolation. Build, installation and offline checks remain future work.
