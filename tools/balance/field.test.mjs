@@ -45,10 +45,21 @@ test('all answers stay blind until the fourth prediction and export includes all
     get('next').onclick();
   }
   assert(deck.cases.every(c=>read.innerHTML.includes(c.why)));
+  const study=deck.cases.find(c=>c.followUp?.options)?.followUp;
+  if(study){
+    assert(!read.innerHTML.includes(study.answer));
+    groups.reserve0[study.prompts[0].key].onclick();
+    assert(get('compare').disabled);
+    groups.reserve1[study.prompts[1].key].onclick();
+    assert(!get('compare').disabled);
+    get('compare').onclick();
+    assert(get('comparison').textContent.includes(study.answer));
+  }
   get('save').onclick();
   const output=JSON.parse(await saved.text());
   assert.equal(output.game,game);
   assert.equal(output.answers.length,4);
+  assert.deepEqual(output.choices,study?.prompts.map(item=>item.key));
   for(const [i,a] of output.answers.entries()){
     const c=deck.cases[i];
     assert.equal(a.id,c.id);
@@ -75,6 +86,14 @@ test('the scorer accepts a complete test export and rejects a mismatched game',a
   const score=()=>JSON.parse(execFileSync(process.execPath,[fileURLToPath(new URL('./results.mjs',import.meta.url)),file],{stdio:'pipe'}));
   writeFileSync(file,JSON.stringify(sample));
   assert(score().cases.every(x=>x.correct===1&&x.medianSeconds===7));
+  const study=pack.cases.find(c=>c.followUp?.options)?.followUp;
+  if(study){
+    assert(score().comparison.every(x=>x.attempts===0));
+    writeFileSync(file,JSON.stringify({...sample,choices:study.prompts.map(item=>item.key)}));
+    assert(score().comparison.every(x=>x.attempts===1&&x.correct===1));
+    writeFileSync(file,JSON.stringify({...sample,choices:[-1]}));
+    assert.throws(score);
+  }
   writeFileSync(file,JSON.stringify({...sample,game:'UNKNOWN'}));
   assert.throws(score);
 });

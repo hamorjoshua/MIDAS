@@ -205,3 +205,7 @@ Use a pure JavaScript rules module with operations for initialization, legal ord
 Package independently with Vite, a web app manifest, locally bundled assets, relative asset paths and a service worker scoped to this repository's URL. Use `midas` as the namespace for saves and caches. Apply updates between drafts and preserve the current run across compatible updates.
 
 Provide `npm test` for the rule examples and replay checks, `npm run balance` for strategy comparisons, and `npm run build` followed by `npm run preview` for the installable version. On a phone, install from HTTPS, play through a deadline that pays both old and new income, close, reopen offline and compare the next forecast with a continuous run. Test a second game under the same host for save and cache isolation. Build, installation and offline checks remain future work.
+
+## Optional district charter
+
+The `charter-1` trial adds one public obligation to rules 3. All three projects in C must reach their required heights by the end of period 12. A, B or D can still fail within the usual Standard conditions. Finishing all four is allowed. Settlement, signatures, privileges and rival behavior stay unchanged. The [charter desk](charter.html) uses only [verified seeds](docs/balance/MIDAS-concessions.json) and distinguishes a missed charter from a missed Standard victory.

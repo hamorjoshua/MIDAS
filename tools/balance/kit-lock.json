@@ -50,15 +50,15 @@
     },
     "field.html": {
       "source": "MIDAS",
-      "sha256": "0374f74803ad5d5b65a90e558c94879d50d88bdf9c3f2fbafeef96d724264fcc"
+      "sha256": "46cde57db271466355279e110b60dd08e53231dcee3b7e8306512bcf1f198f80"
     },
     "field.test.mjs": {
       "source": "MIDAS",
-      "sha256": "0e9fa5445f510872f52115fa09d2b8fce9cc456873153f4d1b03dd9e3165a02a"
+      "sha256": "e70474943ffbfc0c55452a4e719afcb3f46d98d6b915850b8a958a038ebc94d6"
     },
     "results.mjs": {
       "source": "MIDAS",
-      "sha256": "4e7ab68de875f6cc8b92c752153fcadb0002c6ad01c4e33e365f03bbeb6324ef"
+      "sha256": "44b1ac9e68c3118acb8f64e74b8fdbf3d6dc59bba5b41c4bb009a0269036655e"
     },
     "reading.mjs": {
       "source": "MIDAS",

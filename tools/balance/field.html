@@ -44,7 +44,13 @@ button:disabled{opacity:.5;cursor:default}button:active{transform:translateY(1px
 .roll .today{background:var(--accent);color:white;border-color:var(--accent)}
 .roll [aria-pressed=true]{box-shadow:0 0 0 3px #da903f inset}
 .readout{min-height:44px;display:flex;align-items:center;font-size:.9375rem;color:var(--accent)}
-.review aside{border-top:1px solid var(--edge)}
+.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.comparison div{background:var(--tint);padding:8px;border-radius:4px;font-size:.94rem}
+.comparison b,.comparison span{display:block}
+.review fieldset{border:0;padding:0;margin:10px 0;min-width:0}
+.review legend{font-weight:600;margin-bottom:5px}
+.review aside{border-top:1px solid var(--edge);padding-top:10px}
+.comparison [aria-pressed=true]:disabled{opacity:1}
 .review details{border-bottom:0;margin:0}
 .buildings{background:var(--tint);align-items:end;padding:12px;border-radius:8px;gap:12px;border-bottom:3px double var(--accent)}
 .house{text-align:center;flex:1;min-width:0}
@@ -130,17 +136,51 @@ function show(){
   el('guide').open=false;show();read.focus();window.scrollTo(0,0);
  };
 }
+// Optional comparison after the blind questions. Keep the first choices
+// separate so older four-answer exports remain valid.
+function comparison(c){
+ const f=c.followUp;
+ if(!f)return '';
+ if(!f.options)return '<aside><p>'+f.facts+'</p><details><summary>'+f.question+
+   '</summary><p>'+f.answer+'</p></details></aside>';
+ const cards=f.options.map(row=>'<div><b>'+row.name+' · cost '+row.cost+'</b>'+
+   row.summary.map(line=>'<span>'+line+'</span>').join('')+'</div>').join('');
+ const prompts=f.prompts.map((item,i)=>'<fieldset><legend>'+item.question+'</legend>'+
+   '<div class="comparison">'+group('reserve'+i,f.options.map(row=>row.name))+'</div></fieldset>').join('');
+ return '<aside><h3>'+f.question+'</h3><p>'+f.facts+'</p><p>'+f.instructions+'</p>'+
+   '<div class="comparison">'+cards+'</div>'+prompts+
+   '<button id="compare" disabled>Check both choices</button><p id="comparison" role="status"></p></aside>';
+}
 function finish(){
  el('counter').textContent='Review';
  el('last').textContent='The answers stay here until you reset or reload. Export a copy only if you want to share them.';
  read.innerHTML='<h2>What happened next</h2><div class="review">'+data.cases.map((c,i)=>{
   const correct='ABCD'[c.key],a=answers[i];
-  const followUp=c.followUp?'<aside><p>'+c.followUp.facts+'</p><details><summary>'+c.followUp.question+
-    '</summary><p>'+c.followUp.answer+'</p></details></aside>':'';
+  const followUp=comparison(c);
   return '<article><small>'+c.id+' · '+(a.pick===correct?'Correct':'You chose '+a.pick)+'</small><h3>'+correct+' · '+c.answers[c.key]+'</h3><p>'+c.why+'</p>'+followUp+'</article>';
  }).join('')+'</div><button id="save" class="mainAction">Save responses</button><button id="again">New session</button>';
+ const study=data.cases.find(c=>c.followUp?.options)?.followUp;
+ let choices;
+ if(study){
+  const picks=study.prompts.map(()=>null);
+  const controls=study.prompts.map((_,i)=>read.querySelectorAll('[data-reserve'+i+']'));
+  controls.forEach((group,i)=>group.forEach((button,j)=>button.onclick=()=>{
+   picks[i]=j;
+   group.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   el('compare').disabled=picks.includes(null);
+  }));
+  el('compare').onclick=()=>{
+   if(choices||picks.includes(null))return;
+   choices=picks;
+   controls.forEach(group=>group.forEach(b=>b.disabled=true));
+   el('compare').disabled=true;
+   el('comparison').textContent=study.prompts.map((item,i)=>
+     item.question+' · '+(picks[i]===item.key?'Correct':'Best choice is '+study.options[item.key].name)+'. '
+   ).join('')+study.answer;
+  };
+ }
  el('save').onclick=()=>{
-  const file=new Blob([JSON.stringify({game:data.game,version:1,answers},null,2)],{type:'application/json'});
+  const file=new Blob([JSON.stringify({game:data.game,version:1,answers,choices},null,2)],{type:'application/json'});
   const url=URL.createObjectURL(file),a=document.createElement('a');
   a.href=url;a.download=data.game+'-responses.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
  };
