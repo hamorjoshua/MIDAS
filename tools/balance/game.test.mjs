@@ -1,7 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import * as g from './game.mjs';
+import {deal} from './deal.mjs';
 import {replay,search} from './search.mjs';
+import {measure,split} from './portfolio.mjs';
+const reportFor=name=>JSON.parse(readFileSync(new URL('../../docs/balance/MIDAS-'+name+'.json',import.meta.url)));
 const z=g.scenario(0);
 function play(plan,scenario=z) {
   let s=g.initial(scenario);
@@ -16,10 +20,24 @@ function play(plan,scenario=z) {
 test('all reference solutions replay as wins',()=>{
   for (const plan of g.references) assert(replay(plan,z).win);
 });
-test('distinct layouts and deterministic step without input mutation',()=>{
+test('each A signature admits every later ledger and keeps its original calendar',()=>{
   const layouts=new Set();
-  for(let i=0;i<1792;i++) layouts.add(JSON.stringify(g.scenario(i)));
-  assert.equal(layouts.size,1792);
+  const counts=new Map();
+  for(let i=0;i<g.catalogSize;i++){
+    const current=g.scenario(i),previous=g.scenarioV2(i);
+    layouts.add(JSON.stringify(current));
+    assert.equal(current.schedule,previous.schedule);
+    assert.deepEqual(current.heights,previous.heights);
+    assert.equal(current.founders.slice(0,3),previous.founders.slice(0,3));
+    for(let j=0;j<12;j+=3)assert.equal([...current.founders.slice(j,j+3)].sort().join(''),'UVW');
+    counts.set(current.founders,(counts.get(current.founders)??0)+1);
+  }
+  assert.equal(layouts.size,g.catalogSize);
+  assert.equal(counts.size,6**4);
+  for(const n of counts.values())assert(n===8||n===9);
+  assert.deepEqual(g.scenario(0),g.scenarioV2(0));
+});
+test('deterministic step without input mutation',()=>{
   for(let i=0;i<8;i++) {
     const board=g.scenario(i),s=g.initial(board);
     const before=JSON.stringify([board,s]),m=g.orders(s,1,board).at(-1);
@@ -33,6 +51,18 @@ test('search discovers a winning route on a generated board and reproduces it',(
   const r=search(board,48);
   assert(r.found>0);
   for (const ex of r.examples) assert.deepEqual(replay(ex.plan,board),ex.score);
+});
+test('the uncached dealer finds ordinary wins missed by the general beam',()=>{
+  for(const seed of [4951,7772,8285]){
+    const result=deal(seed);
+    assert.equal(result.status,'verified');
+    assert.equal(result.board.seed,seed);
+    assert.equal(result.board.standardVerified,true);
+    const z=g.scenario(seed);
+    const witness=replay(g.construct(z),z);
+    assert(witness.win);
+    assert.equal(witness.powers,'');
+  }
 });
 
 test('the new signatory pays compensation immediately',()=>{
@@ -64,9 +94,57 @@ test('six founding arrangements and a legal repair that buys no new privilege',(
   assert.equal(founders.size,6);
 });
 
-test('money and signatures for the matched four-district and ordinary comparisons',async()=>{
-  const {readFileSync}=await import('node:fs');
-  const report=JSON.parse(readFileSync(new URL('../../docs/balance/MIDAS-alternatives.json',import.meta.url)));
+test('both the original and retrained six-plan selectors replay on all evaluation boards',()=>{
+  const report=reportFor('alternatives');
+  assert.equal(report.version,g.rulesVersion);
+  const {training,unseen}=split();
+  for(let i=0;i<12;i+=3)assert.equal(new Set(training.map(seed=>g.scenario(seed).founders.slice(i,i+3))).size,6);
+  const oldBoards=unseen.map(g.scenarioV2),newBoards=unseen.map(g.scenario);
+  function evaluate({families},boards,start){
+    assert.equal(new Set(families.map(x=>x.initial)).size,6);
+    let byFounder=0,covered=0;
+    for(const {plan,initial} of families){
+      const group=boards.filter(z=>z.founders.startsWith(initial,start));
+      byFounder+=measure(plan,group,true).wins;
+      covered+=group.length;
+    }
+    assert.equal(covered,480);
+    return byFounder;
+  }
+  const {synchronized:old,differentFounders:current,previousPlans}=report;
+  assert.equal(evaluate(old,oldBoards,0),317);
+  assert.equal(measure(old.fixed.plan,oldBoards,true).wins,183);
+  assert.equal(evaluate(old,newBoards,0),previousPlans.A);
+  assert.equal(measure(old.fixed.plan,newBoards,true).wins,previousPlans.fixed);
+  assert.equal(measure(current.fixed.plan,newBoards,true).wins,current.fixed.held.wins);
+  for(const [district,selector] of Object.entries({A:current,...current.later})){
+    assert.equal(evaluate(selector,newBoards,3*'ABCD'.indexOf(district)),selector.byFounder);
+    assert(selector.byFounder<old.byFounder);
+  }
+  assert(Math.max(current.fixed.held.wins,previousPlans.fixed,previousPlans.A)<old.byFounder);
+});
+
+test('one later correction rescues a campaign after V changes a reply',()=>{
+  const report=reportFor('patronage');
+  assert.equal(report.version,g.rulesVersion);
+  const {seed,plan,replyTurn,excluded,edit}=report.recovery.example;
+  const z=g.scenario(seed),orders=plan.split(' ');
+  assert(replay(orders,z).win);
+  const state=play(orders.slice(0,replyTurn-1),z);
+  const move=orders[replyTurn-1];
+  g.step(state,move,replyTurn,z,event=>{
+    assert.equal(event.rival,'V');
+    assert.equal(event.index,excluded);
+  });
+  const changed=g.withoutProject(state,move,replyTurn,z,excluded);
+  assert(!replay(orders,z,undefined,changed,replyTurn).win);
+  assert(edit.turn>replyTurn);
+  orders[edit.turn-1]=edit.move;
+  assert(replay(orders,z,undefined,changed,replyTurn).win);
+});
+
+test('money and signatures for the matched four-district and ordinary comparisons',()=>{
+  const report=reportFor('alternatives');
   assert.equal(report.rows.length,32);
   let wins=0;
   for(const r of report.rows){

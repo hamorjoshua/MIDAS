@@ -36,24 +36,24 @@ Which choice will the rival make?
 
 ## Case 2
 
-**Turn 3** · V has 4 funds.
+**Turn 5** · V has 3 funds.
 
-- **A** · A2 · V holds 1/3 — Leave open under V, no fee.
-- **B** · A1 · W holds 1/3 — Leave open under V, pay W.
+- **A** · B2 · V holds 1/4 — Leave open under V, no fee.
+- **B** · B3 · W holds 2/4 — Leave open under V, pay W.
 
 Observed choice **A**.
 
-**Turn 8** · V has 5 funds.
+**Turn 8** · V has 4 funds.
 
-- **A** · C2 · W holds 1/5 — Leave open under V, pay W.
+- **A** · C3 · U holds 2/5 — Leave open under V, pay U.
 - **B** · C1 · V holds 1/4 — Leave open under V, no fee.
 
 Observed choice **B**.
 
-**Turn 9** · V has 6 funds.
+**Turn 13** · V has 3 funds.
 
-- **A** · C1 · V holds 2/4 — Leave open under V, no fee.
-- **B** · C3 · U holds 2/5 — Leave open under V, pay U.
+- **A** · D3 · V holds 2/5 — Leave open under V, no fee.
+- **B** · D1 · W holds 2/5 — Leave open under V, pay W.
 
 Which choice will the rival make?
 
@@ -71,4 +71,4 @@ Seed 0 · standard · Orders `UA31 UA31 UA11 UA21 UB31 UB21 UB31 UB11 UD31 UD31 
 
 When both would finish or neither would, keep building under V’s own name and save the fee. **A** · Leave open under V, no fee.
 
-Seed 23 · incumbent · Orders `NVA31 UB11 BUB31 FWB11 - WB31 VB21 UB21 UC31`
+Seed 7 · incumbent · Orders `FVA11 UB11 UA31 UB11 NWB31 UC31 UB31 UB21 UC31 UC11 VC11 WC21 VD31`

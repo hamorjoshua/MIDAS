@@ -1,6 +1,6 @@
 {
   "game": "MIDAS",
-  "version": 2,
+  "version": 3,
   "size": 10752,
   "targets": {
     "lesson": 24,
@@ -31,31 +31,31 @@
       "byTarget": {
         "lesson": {
           "total": 480,
-          "wins": 42,
-          "illegal": 392,
-          "losses": 46
+          "wins": 55,
+          "illegal": 374,
+          "losses": 51
         },
         "standard": {
           "total": 480,
-          "wins": 10,
-          "illegal": 392,
-          "losses": 78
+          "wins": 20,
+          "illegal": 374,
+          "losses": 86
         },
         "distinction": {
           "total": 480,
           "wins": 3,
-          "illegal": 392,
-          "losses": 85
+          "illegal": 374,
+          "losses": 103
         }
       },
       "repair": {
         "total": 480,
-        "wins": 48,
+        "wins": 56,
         "illegal": 0,
-        "losses": 432,
-        "changed": 392,
-        "edits": 535,
-        "recovered": 38
+        "losses": 424,
+        "changed": 374,
+        "edits": 504,
+        "recovered": 36
       }
     },
     {
@@ -80,21 +80,21 @@
       "byTarget": {
         "lesson": {
           "total": 480,
-          "wins": 4,
-          "illegal": 470,
-          "losses": 6
+          "wins": 1,
+          "illegal": 478,
+          "losses": 1
         },
         "standard": {
           "total": 480,
           "wins": 0,
-          "illegal": 470,
-          "losses": 10
+          "illegal": 478,
+          "losses": 2
         },
         "distinction": {
           "total": 480,
           "wins": 0,
-          "illegal": 470,
-          "losses": 10
+          "illegal": 478,
+          "losses": 2
         }
       },
       "repair": {
@@ -102,8 +102,8 @@
         "wins": 0,
         "illegal": 0,
         "losses": 480,
-        "changed": 470,
-        "edits": 2014,
+        "changed": 478,
+        "edits": 2007,
         "recovered": 0
       }
     },
@@ -129,31 +129,31 @@
       "byTarget": {
         "lesson": {
           "total": 480,
-          "wins": 1,
-          "illegal": 479,
+          "wins": 0,
+          "illegal": 480,
           "losses": 0
         },
         "standard": {
           "total": 480,
-          "wins": 1,
-          "illegal": 479,
+          "wins": 0,
+          "illegal": 480,
           "losses": 0
         },
         "distinction": {
           "total": 480,
           "wins": 0,
-          "illegal": 479,
-          "losses": 1
+          "illegal": 480,
+          "losses": 0
         }
       },
       "repair": {
         "total": 480,
-        "wins": 18,
+        "wins": 11,
         "illegal": 0,
-        "losses": 462,
-        "changed": 479,
-        "edits": 1968,
-        "recovered": 17
+        "losses": 469,
+        "changed": 480,
+        "edits": 1890,
+        "recovered": 11
       }
     },
     {
@@ -178,31 +178,31 @@
       "byTarget": {
         "lesson": {
           "total": 480,
-          "wins": 14,
-          "illegal": 412,
-          "losses": 54
+          "wins": 5,
+          "illegal": 463,
+          "losses": 12
         },
         "standard": {
           "total": 480,
-          "wins": 8,
-          "illegal": 412,
-          "losses": 60
+          "wins": 3,
+          "illegal": 463,
+          "losses": 14
         },
         "distinction": {
           "total": 480,
-          "wins": 6,
-          "illegal": 412,
-          "losses": 62
+          "wins": 0,
+          "illegal": 463,
+          "losses": 17
         }
       },
       "repair": {
         "total": 480,
-        "wins": 17,
+        "wins": 4,
         "illegal": 0,
-        "losses": 463,
-        "changed": 412,
-        "edits": 895,
-        "recovered": 9
+        "losses": 476,
+        "changed": 463,
+        "edits": 937,
+        "recovered": 1
       }
     },
     {
@@ -227,31 +227,31 @@
       "byTarget": {
         "lesson": {
           "total": 480,
-          "wins": 17,
-          "illegal": 463,
+          "wins": 0,
+          "illegal": 480,
           "losses": 0
         },
         "standard": {
           "total": 480,
-          "wins": 17,
-          "illegal": 463,
+          "wins": 0,
+          "illegal": 480,
           "losses": 0
         },
         "distinction": {
           "total": 480,
-          "wins": 17,
-          "illegal": 463,
+          "wins": 0,
+          "illegal": 480,
           "losses": 0
         }
       },
       "repair": {
         "total": 480,
-        "wins": 144,
+        "wins": 21,
         "illegal": 0,
-        "losses": 336,
-        "changed": 463,
-        "edits": 1902,
-        "recovered": 127
+        "losses": 459,
+        "changed": 480,
+        "edits": 1954,
+        "recovered": 21
       }
     },
     {
@@ -276,31 +276,31 @@
       "byTarget": {
         "lesson": {
           "total": 480,
-          "wins": 4,
-          "illegal": 471,
-          "losses": 5
+          "wins": 1,
+          "illegal": 478,
+          "losses": 1
         },
         "standard": {
           "total": 480,
-          "wins": 4,
-          "illegal": 471,
-          "losses": 5
+          "wins": 1,
+          "illegal": 478,
+          "losses": 1
         },
         "distinction": {
           "total": 480,
           "wins": 0,
-          "illegal": 471,
-          "losses": 9
+          "illegal": 478,
+          "losses": 2
         }
       },
       "repair": {
         "total": 480,
-        "wins": 11,
+        "wins": 4,
         "illegal": 0,
-        "losses": 469,
-        "changed": 471,
-        "edits": 1403,
-        "recovered": 7
+        "losses": 476,
+        "changed": 478,
+        "edits": 1404,
+        "recovered": 3
       }
     },
     {
@@ -325,31 +325,31 @@
       "byTarget": {
         "lesson": {
           "total": 480,
-          "wins": 78,
-          "illegal": 365,
-          "losses": 37
+          "wins": 91,
+          "illegal": 341,
+          "losses": 48
         },
         "standard": {
           "total": 480,
-          "wins": 25,
-          "illegal": 365,
-          "losses": 90
+          "wins": 27,
+          "illegal": 341,
+          "losses": 112
         },
         "distinction": {
           "total": 480,
-          "wins": 4,
-          "illegal": 365,
-          "losses": 111
+          "wins": 5,
+          "illegal": 341,
+          "losses": 134
         }
       },
       "repair": {
         "total": 480,
-        "wins": 87,
+        "wins": 82,
         "illegal": 0,
-        "losses": 393,
-        "changed": 365,
-        "edits": 527,
-        "recovered": 62
+        "losses": 398,
+        "changed": 341,
+        "edits": 488,
+        "recovered": 55
       }
     }
   ]

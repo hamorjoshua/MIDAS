@@ -1,6 +1,6 @@
 {
   "game": "MIDAS",
-  "version": 2,
+  "version": 3,
   "size": 10752,
   "targets": {
     "lesson": 24,
@@ -19,16 +19,16 @@
       "probe": {
         "win": false,
         "scores": [
-          25,
-          0,
-          6
+          24,
+          -1,
+          8
         ],
         "goal": 28,
         "districts": 3,
         "powers": "",
-        "edits": 1
+        "edits": 0
       },
-      "independent": "UA31 UA31 UA11 UA21 UC21 UC21 UC21 UC11 BUC12 UD32 UD32 UC31 UD21 UD21 UD11 UD11"
+      "independent": "UB11 UB11 UB11 BUB32 UB21 UB21 UC32 UC31 WC21 UC21 UD12 UD12 UD31 UD31 UD21 UD21"
     },
     {
       "seed": 3837,
@@ -44,7 +44,7 @@
         "powers": "",
         "edits": 1
       },
-      "independent": "UB21 UB21 UB21 UB31 BUB32 UB11 UC22 UC21 UC11 UD11 UD12 UC31 UD22 UD21 UD31 UD31"
+      "independent": "UB11 UB31 BUB32 UB22 UB22 UC21 UC11 UC31 UC21 UD12 UC31 UD11 UD31 UD31 UD21 UD21"
     },
     {
       "seed": 1075,
@@ -60,23 +60,23 @@
         "powers": "",
         "edits": 0
       },
-      "independent": "UB11 UB11 UB11 UB21 BUB22 UB31 UC32 UC31 UC11 UD12 UD12 UC21 UD31 UD31 UD21 UD21"
+      "independent": "UB11 UB11 UB11 UB21 BUB22 UB31 UC22 UC21 UC11 UD32 UD32 UC31 UD21 UD21 UD11 UD11"
     },
     {
       "seed": 7723,
       "probe": {
         "win": false,
         "scores": [
-          21,
+          22,
           5,
-          5
+          4
         ],
         "goal": 28,
         "districts": 3,
         "powers": "",
         "edits": 2
       },
-      "independent": "FUB31 UB31 UB31 BUB12 UB21 UB21 UC32 UC31 UC11 UD21 UC21 UC21 UD12 UD12 UD31 UD21"
+      "independent": "UA31 UA31 UA21 UA11 UB11 UB31 UB31 UB21 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31"
     },
     {
       "seed": 9266,
@@ -92,7 +92,7 @@
         "powers": "",
         "edits": 0
       },
-      "independent": "UB31 BUB32 UB12 UB12 UC32 FUC31 UB21 UC21 UC11 UD12 UC21 UD11 UD31 UD31 UD21 UD21"
+      "independent": "UB11 UB11 BUB12 UB31 UB32 UC32 UC32 UC21 UC21 UC11 UC11 UD32 UD21 UD31 UD11 UD11"
     },
     {
       "seed": 181,
@@ -108,23 +108,23 @@
         "powers": "",
         "edits": 1
       },
-      "independent": "UB31 UB11 BUB12 UB21 UC32 UC31 UB21 UC21 UC11 UD12 UC21 UD11 UD21 UD21 UD31 UD31"
+      "independent": "UB31 UB11 BUB12 UB21 UC22 UC21 UB21 UC11 UC11 UD32 UC31 UD31 UD21 UD21 UD11 UD11"
     },
     {
       "seed": 1442,
       "probe": {
-        "win": false,
+        "win": true,
         "scores": [
-          25,
+          33,
           1,
-          5
+          -3
         ],
         "goal": 28,
         "districts": 3,
         "powers": "",
-        "edits": 2
+        "edits": 0
       },
-      "independent": "WA11 UB11 BUB12 UB22 UC12 UC11 UB31 UC21 UD32 UD32 UC21 UC31 UD11 UD11 UD21 UD21"
+      "independent": "UB21 UB21 UB31 BUB32 UC32 UC32 UB11 UC11 UC11 UD22 UC21 UD21 UD11 UD11 UD31 UD31"
     },
     {
       "seed": 2462,
@@ -140,15 +140,15 @@
         "powers": "",
         "edits": 1
       },
-      "independent": "UB31 BUB32 UB12 UB12 UC32 UB21 UC31 VC21 UC21 UD12 UC11 UD11 UD21 UD21 UD31 UD31"
+      "independent": "UB31 BUB32 UB12 UB12 UC32 UB21 UC31 VC21 UC21 UD12 UC11 UD11 UD31 UD31 UD21 UD21"
     },
     {
       "seed": 1377,
       "probe": {
         "win": false,
         "scores": [
-          22,
-          7,
+          25,
+          4,
           2
         ],
         "goal": 28,
@@ -156,23 +156,23 @@
         "powers": "",
         "edits": 0
       },
-      "independent": "UA21 UA31 UA31 UA11 UC11 BUC12 UC22 UC22 UD22 UD22 UD31 UC31 UD11 UD31 - UD11"
+      "independent": "UA21 UA31 UA31 UA11 UB31 BUB32 UB11 UB21 UD22 UD22 UD31 UD31 UD31 UD11 UD11 -"
     },
     {
       "seed": 2241,
       "probe": {
         "win": false,
         "scores": [
-          25,
+          24,
           2,
-          4
+          5
         ],
         "goal": 28,
         "districts": 3,
         "powers": "",
         "edits": 2
       },
-      "independent": "FUA31 UA31 UA11 UA21 UC31 UC11 UC11 UC31 UC31 UC21 BUC22 UD22 UD22 UD11 UD31 UD31"
+      "independent": "UB21 UB21 UB21 BUB12 UC22 UC22 UB31 UC11 UC11 UD32 UC31 UD31 UD21 UD21 UD11 UD11"
     },
     {
       "seed": 10054,
@@ -188,32 +188,32 @@
         "powers": "",
         "edits": 2
       },
-      "independent": "UB31 UB31 UB31 UB21 BUB22 UB11 UC32 UC31 UC11 UD12 UD12 UC21 UD31 UD31 UD21 UD21"
+      "independent": "UA31 UA31 UA21 UA11 UC21 UC21 BUC22 UC32 UC32 UD22 UC11 UD21 UD31 UD31 UD11 UD11"
     },
     {
       "seed": 4242,
       "probe": {
         "win": true,
         "scores": [
-          33,
+          32,
           -1,
-          -1
+          0
         ],
         "goal": 28,
         "districts": 3,
         "powers": "",
         "edits": 0
       },
-      "independent": "UB11 UB11 UB21 BUB22 UC22 UC22 UB31 UC31 UC11 UD22 UC31 UD21 UD11 UD11 UD31 UD31"
+      "independent": "UB11 UB11 UB21 BUB22 UC22 UC22 UB31 UC11 UC11 UD22 UC31 UD21 UD11 UD11 UD31 UD31"
     },
     {
       "seed": 3998,
       "probe": {
-        "win": true,
+        "win": false,
         "scores": [
-          28,
+          27,
           4,
-          -1
+          0
         ],
         "goal": 28,
         "districts": 3,
@@ -236,7 +236,7 @@
         "powers": "",
         "edits": 1
       },
-      "independent": "UA31 UA31 UA11 UA21 UC31 UC31 BUC32 UC22 UC22 UD22 UD21 UC11 UD11 UD11 UD31 UD31"
+      "independent": "UB21 UB21 BUB22 UB31 UB32 UC11 UC12 UC21 UD32 UD32 UC21 UC31 UD11 UD11 UD21 UD21"
     },
     {
       "seed": 8069,
@@ -252,7 +252,7 @@
         "powers": "",
         "edits": 0
       },
-      "independent": "UB31 BUB32 UB12 UB11 UC32 UB21 UC31 UC21 UC11 UD12 UC21 UD11 UD21 UD21 UD31 UD31"
+      "independent": "UB11 UB11 BUB12 UB22 UC32 UC32 FUB31 UC21 UC11 UD12 UC21 UD11 UD31 UD31 UD21 UD21"
     },
     {
       "seed": 5578,
@@ -268,7 +268,7 @@
         "powers": "",
         "edits": 1
       },
-      "independent": "NVA31 UA21 UA31 UA11 UC11 BUC12 UC32 UC21 UC31 UD12 UD12 UC21 VD31 UD21 - UD31"
+      "independent": "UB11 BUB12 UB22 UB21 UC32 UC31 UB31 UC21 UC11 UD12 UC21 UD11 UD21 UD21 UD31 UD31"
     },
     {
       "seed": 2503,
@@ -284,7 +284,7 @@
         "powers": "",
         "edits": 1
       },
-      "independent": "UA31 UA31 UA21 UA11 UC31 UC31 UC31 UC11 BUC12 UD32 UD32 UC21 UD11 UD11 UD21 UD21"
+      "independent": "UA31 UA31 UA21 UA11 UC21 UC21 UC21 UC11 BUC12 UD12 UD12 UC31 UD31 UD31 UD21 UD21"
     },
     {
       "seed": 6958,
@@ -300,7 +300,7 @@
         "powers": "",
         "edits": 1
       },
-      "independent": "NVB11 UB11 UB21 BUB22 UB31 UB31 UC32 UC31 UC11 UD12 UD12 FUC21 UD21 UD21 UD31 UD31"
+      "independent": "UB31 UB31 UB11 UB21 BUB22 UB11 UC11 UC21 UC21 UD32 UD32 UC31 UD11 UD11 UD21 UD21"
     },
     {
       "seed": 2341,
@@ -316,55 +316,55 @@
         "powers": "",
         "edits": 0
       },
-      "independent": "BUA22 UB22 UA31 UA11 UB31 UB31 - UB11 UD32 UD32 UD21 UD21 UD21 UD11 UD11 -"
+      "independent": "BUB32 UB32 UB11 UB12 UC32 UC31 UB21 WC21 UC11 UD22 UC21 UD21 UD11 UD11 UD31 UD31"
     },
     {
       "seed": 9941,
       "probe": {
         "win": false,
         "scores": [
-          25,
+          24,
           -2,
-          8
+          9
         ],
         "goal": 28,
         "districts": 3,
         "powers": "",
         "edits": 1
       },
-      "independent": "UB11 UB31 BUB32 UB22 UB22 UC21 UC11 UC31 UC21 UD32 UC31 UD31 UD21 UD21 UD11 UD11"
+      "independent": "UA31 UA31 UA11 UA21 UC11 BUC12 UC32 UC32 UD32 UD32 WC21 UC21 UD11 UD21 - UD11"
     },
     {
       "seed": 2085,
       "probe": {
         "win": false,
         "scores": [
-          25,
+          24,
           0,
-          6
+          7
         ],
         "goal": 28,
         "districts": 3,
         "powers": "",
         "edits": 0
       },
-      "independent": "UA31 UA31 UA11 UA21 UC31 UC31 UC31 UC11 BUC12 UD22 UD22 UC21 UD11 UD11 UD31 UD31"
+      "independent": "UA31 UA31 UA11 UA21 UC21 UC21 UC21 UC11 BUC12 UD32 UD32 UC31 UD11 UD11 UD21 UD21"
     },
     {
       "seed": 3607,
       "probe": {
         "win": false,
         "scores": [
-          21,
+          22,
           6,
-          4
+          3
         ],
         "goal": 28,
         "districts": 3,
         "powers": "",
         "edits": 2
       },
-      "independent": "FUB31 UB31 UB31 BUB12 UB21 UB21 UC32 UC31 UC11 UD21 UC21 UC21 UD12 UD12 UD31 UD21"
+      "independent": "UB31 UB31 UB31 UB21 BUB12 UB21 UC11 UC31 UC31 UC21 UC21 UD32 UD31 UD21 UD11 UD21"
     },
     {
       "seed": 3678,
@@ -380,7 +380,7 @@
         "powers": "",
         "edits": 1
       },
-      "independent": "UA31 UA31 UA11 UA21 UC11 BUC12 UC22 UC21 UC31 UD22 UC31 UD21 UD31 UD31 UD11 UD11"
+      "independent": "UA31 UA31 UA11 UA21 UC11 BUC12 UC22 UC21 WD11 UD22 UD22 UC31 UD11 UD11 - UD31"
     },
     {
       "seed": 2928,
@@ -394,9 +394,9 @@
         "goal": 28,
         "districts": 3,
         "powers": "",
-        "edits": 2
+        "edits": 1
       },
-      "independent": "UB21 BUB22 UB32 UB31 UC22 UC21 UB11 UC31 UC11 UD22 UC31 UD21 UD31 UD31 UD11 UD11"
+      "independent": "UB21 BUB22 UB31 UB31 UB31 UC32 UC32 WC21 UC11 UD32 UC21 UD31 UD21 UD21 UD11 UD11"
     }
   ]
 }
