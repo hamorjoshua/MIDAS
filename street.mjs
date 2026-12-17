@@ -1,7 +1,10 @@
 import {drag,play} from './interaction.mjs';
 import * as g from './tools/balance/game.mjs';
 import {resume,name,districts,privilege,points,verb,forecast,opens,finding,contributions} from './tools/balance/ledger.mjs';
+import {createTips} from './tips.mjs';
+import {hints,privilegesVisible} from './hints.mjs';
 
+const guide=createTips('MIDAS',hints);
 const $=s=>document.querySelector(s), modal=$('dialog'), key='midas.street.4';
 let game,site=null,power='',draft=null;
 function notice(){$('#alert').textContent='Device storage unavailable. This game will last until you leave.'}
@@ -11,6 +14,7 @@ try{
 }catch(e){$('#alert').textContent='Could not restore the ledger. Starting the Lesson.'}
 game??=resume({seed:g.deals[0].seed,history:[]});
 function install(seed,history){
+  if(!history.length)guide.restart();
   game=resume({seed,history});
   try{localStorage.setItem(key,JSON.stringify({seed,history}))}catch{notice()}
   modal.close();
@@ -87,7 +91,7 @@ function sheet(d){
   const active=site!==null;
   const id=g.ids[site],owner=active?name[s.stacks[site].at(-1)]:'';
   const moves=active?g.orders(s,t,z).filter(m=>m.slice(-3,-1)===id && (m.length===5?m[0]:'')===power):[];
-  const seals=['B','N'].map(p=>{
+  const seals=!privilegesVisible(game.deal,t)?'':['B','N'].map(p=>{
     const paid=s.powers.includes(p);
     const label=privilege[p]+(paid?' ✓':' +'+g.fees[p]);
     return `<button data-power="${p}" aria-pressed="${power===p}" ${paid?'disabled':''}>${label}</button>`;
@@ -153,6 +157,8 @@ function render(follow=false){
     <div class="desk">${final?'':sheet(d)}${books}</div></div>`;
   const next=final?3:site===null?d:Math.floor(site/3);
   if(!final)$('#sheet details').open=ledgerOpen;
+  guide.update({turn:t,done:final,game,reply:preview.rival>=0,
+    legacy:game.history.length>0,saveId:deal.seed+'-'+game.history.join(',')});
   if(follow)jump(next);else $('.street').scrollLeft=last;
   if(restore){
     const selector='[data-'+restore+'="'+focused.dataset[restore]+'"]';
