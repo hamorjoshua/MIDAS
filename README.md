@@ -2,9 +2,11 @@
 
 Serve the checkout with `python3 -m http.server 3000` and open [the game](http://localhost:3000/).
 
-Start with **First stones**. Tap a facade to choose a placement, compare it with passing, then sign. Use the board name to switch to one of three Standard streets or restart. The last signed game stays on this device when local storage is available.
+Start with **First stones**. Tap a facade to choose a placement, compare it with passing, then sign. Outlined courses include the scheduled reply. Each bond shows your projected total at that district’s deadline if you pass on later turns. Use the board name to switch to one of three Standard streets or restart. The last signed game stays on this device when local storage is available.
 
 The browser imports only the rules and ledger. It has no route files or search dependency.
+
+[View the portrait board](docs/portrait-board.png) · A bond on the second Arcade building
 
 ## Rules and checks
 
