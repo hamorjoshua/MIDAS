@@ -3,10 +3,16 @@ import * as g from './tools/balance/game.mjs';
 import {resume,name,districts,privilege,points,verb,forecast,opens,finding,contributions} from './tools/balance/ledger.mjs';
 import {createTips} from './tips.mjs';
 import {hints,privilegesVisible} from './hints.mjs';
+import {report,outlook} from './tools/balance/story.mjs';
+import {tell,foresee} from './story-ui.mjs';
+import {createTerms} from './terms.mjs';
+import {glossary} from './glossary.mjs';
+
+createTerms(glossary,document.querySelector('#game'));
 
 const guide=createTips('MIDAS',hints);
 const $=s=>document.querySelector(s), modal=$('dialog'), key='midas.street.4';
-let game,site=null,power='',draft=null;
+let game,site=null,power='',draft=null,fresh=false;
 function notice(){$('#alert').textContent='Device storage unavailable. This game will last until you leave.'}
 try{
   const save=localStorage.getItem(key);
@@ -112,6 +118,7 @@ function sheet(d){
       </select>
       <span aria-live="polite">${detail||'Tap a site or pass'}</span>
     </div>
+    <p id="outlook" class="outlook"></p>
     <div class="actions"><button data-undo ${active||power||draft||carrying?'':'disabled'}>Undo</button>
       <button class="primary" data-sign ${draft?'':'disabled'}>Seal period ${t}</button></div>
     <details><summary>Patrons and fees</summary>
@@ -154,9 +161,15 @@ function render(follow=false){
   const end=final?`<section class="ending"><h2>${result.win?'Your name endures':'The council declines'}</h2>
     <p>${finding(game)}</p><p>Open a district to see who paid for each course.</p></section>`:'';
   $('#game').innerHTML=`<div class="play"><div class="board">${stats}${end}${street}</div>
-    <div class="desk">${final?'':sheet(d)}${books}</div></div>`;
+    <div class="desk"><section id="story" class="story" aria-live="polite" hidden></section>${final?'':sheet(d)}${books}</div></div>`;
   const next=final?3:site===null?d:Math.floor(site/3);
   if(!final)$('#sheet details').open=ledgerOpen;
+  tell($('#story'),lastReport(),fresh);
+  fresh=false;
+  if(!final&&draft){
+    const district=site===null?d:Math.floor(site/3);
+    foresee($('#outlook'),'If you seal:',outlook(forecast(game,draft,district),district,4*district+4));
+  }
   guide.update({turn:t,done:final,game,reply:preview.rival>=0,
     legacy:game.history.length>0,saveId:deal.seed+'-'+game.history.join(',')});
   if(follow)jump(next);else $('.street').scrollLeft=last;
@@ -164,6 +177,15 @@ function render(follow=false){
     const selector='[data-'+restore+'="'+focused.dataset[restore]+'"]';
     $(selector)?.focus({preventScroll:true});
   }
+}
+// Rebuild the last signed period from the saved ledger, so the report survives a reload.
+function lastReport(){
+  const {deal,history}=game;
+  if(!history.length)return null;
+  const before=resume({seed:deal.seed,history:history.slice(0,-1)}), m=history.at(-1);
+  let event;
+  const next=g.step(before.s,m,before.t,before.z,e=>event=e);
+  return report(before,m,next,event);
 }
 function jump(i){
   const street=$('.street'),block=street.children[i];
@@ -239,7 +261,7 @@ function sign(){
           [{transform:'none'},{transform:'translateY(35%) rotate(28deg)',opacity:.15}],230,i*32,'both');
       });
     });
-  },()=>install(game.deal.seed,[...game.history,draft]),t%4===0?1200:1000);
+  },()=>{fresh=true;install(game.deal.seed,[...game.history,draft])},t%4===0?1200:1000);
 }
 document.addEventListener('click',e=>{
   const button=e.target.closest('button'),b=button?.dataset;
