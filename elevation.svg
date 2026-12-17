@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 244">
+  <defs>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 12V0H12" fill="none" stroke="#785a34" stroke-width=".5"/>
+    </pattern>
+    <pattern id="arcade" width="34" height="71" patternUnits="userSpaceOnUse">
+      <path d="M0 71V20a17 17 0 0 1 34 0v51m-30 0V20a13 13 0 0 1 26 0v51M0 20h6m22 0h6M0 24h5m24 0h5M0 67h6m22 0h6M0 0h34" fill="none" stroke="#684824"/>
+    </pattern>
+  </defs>
+  <g opacity=".3" stroke="#684824" fill="none">
+    <path fill="url(#grid)" d="M0 0h400v244H0z"/>
+    <path d="M-10 144V62h40l5-6h62l6 6h148l5-5h110l4 5h40M0 67h400M0 69h400M0 142h400M0 148h400M0 150h400M0 28h400"/>
+    <path d="M0 70h400v72H0z" fill="url(#arcade)"/>
+    <path d="M159 62V39h82v23m-85-23h88l-44-23zM168 39v23m4-23v23m14-23v23m4-23v23m14-23v23m4-23v23m14-23v23m4-23v23M173 30a27 25 0 0 1 54 0M182 25q17-43 36 0M200 0v143" />
+    <path d="M24 10v220M21 142h6M21 69h6M21 28h6M22 8l4 4m-4 216 4 4"/>
+  </g>
+</svg>

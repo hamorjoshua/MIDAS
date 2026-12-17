@@ -57,7 +57,7 @@ export function forecast({s,z,t},m,d){
   for(let p=t+1;p<=4*d+4;p++)at=g.step(at,'-',p,z);
   const scores=[0,0,0];
   for(const {score,owner} of contributions(at,z,d))scores[g.houses.indexOf(owner)]+=score;
-  return {next,reply:reply(event),scores,open:opens(at,z,d)};
+  return {next,reply:reply(event),scores,total:at.scores[0],open:opens(at,z,d)};
 }
 // Hold the other results fixed. Attribute a pivotal score only when removing
 // that one entry changes the verdict. Separate the three-district condition.

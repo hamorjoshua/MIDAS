@@ -1,94 +1,25 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
 <title>A Name in Stone · MIDAS</title>
-<style>
-*{box-sizing:border-box}
-:root{--ink:#27291e;--paper:#fbf6e8;--line:#cdbd9e;--bronze:#8e4b25;--green:#175448;color:var(--ink);font:14px/1.3 system-ui,sans-serif;background:#e3dbc9}
-body{margin:0 auto;background:var(--paper);max-width:500px;min-height:100dvh;padding:0 12px 10px;box-shadow:0 0 36px #56341320}
-button{cursor:pointer;color:inherit;background:transparent;border:1px solid var(--line);border-radius:6px;padding:5px;font:inherit;font-weight:600;min-height:44px;touch-action:manipulation}
-button:focus-visible{outline:3px solid #377eaa;outline-offset:1px}
-button[aria-pressed=true],.mark{background:#e2efe5;box-shadow:inset 0 0 0 2px var(--green);color:var(--green)}
-button:disabled{opacity:.5;cursor:default}
-header,.line,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}
-header{height:58px}
-header button{font-size:13px;border-color:transparent;padding:4px;min-width:44px}
-header button:last-child{border:1px solid var(--line);border-radius:50%;font:22px Georgia,serif}
-h1,h2,h3,p{margin:0}
-h1,h2,h3{font-family:Georgia,serif;font-weight:500}
-h1{font-size:clamp(19px,6vw,27px);letter-spacing:-.7px;line-height:1}
-h2{font-size:21px}
-small,.sub{font:12px/1.25 system-ui,sans-serif;color:#655637}
-em{font:600 10px system-ui;letter-spacing:2px;text-transform:uppercase;color:var(--bronze)}
-.stats{background:#243f35;color:var(--paper);border-radius:8px;display:grid;grid-template-columns:repeat(3,1fr);padding:8px 0;text-align:center}
-.stats>div+div{border-left:1px solid #ffffff4d}
-.stats small{display:block;color:#f8e3b4}
-.stats b{font:26px Georgia,serif;line-height:1.15}
-.stats span{font:12px system-ui}
-.priv{padding:6px 0 8px;text-align:center;font-size:12px}
-.street{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.block{border-top:2px solid var(--bronze);background:linear-gradient(#fff0 5%,#f3e6cc 82%,#fff0)}
-.block .line{height:34px;gap:0}
-.chalk{background:#393e35;color:var(--paper);border-radius:3px;font:italic 14px Georgia;padding:3px 5px}
-.sites{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.site{border:0;padding:3px 0 4px;font-size:12px;display:grid;place-items:center}
-.U{--tone:#175448}.V{--tone:#365b81}.W{--tone:#9e422b}
-.owner{color:white;background:var(--tone);display:block;width:95%;text-align:center;font-size:12px;line-height:18px}
-.site svg{display:block;width:100%;height:clamp(68px,9.5dvh,82px);color:var(--tone)}
-.site .id{font-size:12px;font-weight:700;color:var(--tone)}
-.site small{font-size:11px;padding-top:2px;white-space:nowrap}
-.site .neg{color:#903a1d}
-.legend{font-size:12px;text-align:center;padding:3px 0 6px;border-bottom:1px solid var(--line)}
-#sheet{margin:8px 0;background:#fffdf5;border:1px solid var(--line);border-radius:8px;padding:9px}
-#sheet h2{font-size:19px}
-.row>*{flex:1}
-.row,.slots{margin-top:6px}
-.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-.slots button, .row button{font-size:13px;padding:3px 2px}
-button small{display:block}
-.preview{font-size:13px;margin:7px 0 0;border-top:1px solid var(--line);padding-top:6px}
-.preview p{margin-top:3px}
-.preview table{margin-top:3px;width:100%;border-collapse:collapse;font-size:12px;text-align:center}
-th:first-child,td:first-child{text-align:left}
-th{font-weight:500;color:#655637}
-td{padding:2px}
-tbody tr:first-child{font-weight:600;background:#f2ead7}
-.sign{background:var(--green);color:white;border-color:var(--green);flex:2}
-.ticks{display:grid;grid-template-columns:repeat(16,1fr);margin:5px 0;border-block:1px solid var(--line);padding:4px 0}
-.ticks b{text-align:center;font:12px/22px system-ui}
-.ticks b:nth-child(4n){border-right:2px solid var(--bronze)}
-.tick{background:var(--bronze);color:white}.past{opacity:.6;background:#ede2c8}
-footer{font-size:12px}
-footer .line{margin-top:8px}
-.hint{padding:12px 2px;font:17px/1.36 Georgia,serif}
-dialog{color:inherit;border:1px solid var(--bronze);background:var(--paper);border-radius:12px;padding:15px;width:min(92%,430px);max-height:88dvh}
-dialog::backdrop{background:#17170fb3}
-dialog p{margin:12px 0}
-dialog button{width:100%;margin-top:5px}
-dialog .line button{width:44px}
-#alert{font-size:12px;color:#92371a}
-@media(max-width:365px){body{padding-inline:6px}.street{gap:5px}h2{font-size:17px}.priv,.chalk,.site small{font-size:11px}.slots button,.row button{font-size:12px}}
-
-/* Leave room for a four-verb sheet and a changed reply in portrait. */
-body:has(.preview) .legend{display:none}
-body:has(.preview) #sheet{margin:4px 0;padding:6px}
-body:has(.preview) .stats{padding:4px 0}
-body:has(.preview) .priv{padding:4px 0}
-</style>
+<link rel="stylesheet" href="board.css">
+<body>
+<main>
 <header>
-<div><em>◆ &nbsp; Midas</em><h1>A Name in Stone</h1></div>
+<div><em>Midas · Patronage</em><h1>A Name in Stone</h1></div>
 <button id="boards"></button><button id="help" aria-label="How to play">?</button>
 </header>
-<main></main>
+<div id="game"></div>
 <div id="alert" role="status"></div>
 <dialog><div class="line"><h2></h2><button aria-label="Close" onclick="this.closest('dialog').close()">×</button></div><section></section></dialog>
+</main>
 <script type="module">
 import * as g from './tools/balance/game.mjs';
 import {resume,name,districts,privilege,points,verb,forecast,opens,finding,contributions} from './tools/balance/ledger.mjs';
 
 const $=s=>document.querySelector(s), modal=$('dialog'), key='midas.street.4';
-let game,site=null,power='',draft=null;
+let game,site=null,power='',draft=null,showPowers=false;
 function notice(){$('#alert').textContent='Device storage unavailable. This game will last until you leave.'}
 try{
   const save=localStorage.getItem(key);
@@ -99,7 +30,7 @@ function install(seed,history){
   game=resume({seed,history});
   try{localStorage.setItem(key,JSON.stringify({seed,history}))}catch{notice()}
   modal.close();
-  clear();
+  showPowers=false;site=firstSite();draft=null;power='';render();
 }
 function clear(){site=draft=null;power='';render()}
 function show(title,body){
@@ -118,30 +49,46 @@ $('#help').onclick=()=>show('The patron’s seal',
   '<p>Every four periods, all three buildings must be full. Each patron scores the required height of their buildings if the district opens, or loses that much if it fails.</p>'+
   '<p>Double allows two courses under your name on a site you own. Nominate lets you put a rival’s name on a course. Each privilege raises your target once and stays active.</p>'+
   '<p>North prefers earlier deadlines, then seals, takeovers and taller sites. West prefers sealing takeovers, then other takeovers and taller sites. Ties go to the first site.</p>');
-function facade(n,h){
-  let art='<path d="M1 81H51M4 79H48" stroke-width="2"/>';
-  for(let i=0;i<h;i++){
-    const y=61-i*17;
-    art+='<g transform="translate(0 '+y+')">';
-    if(i>=n)art+='<path d="M5 16V0H47V16M5 0L47 16" stroke-dasharray="3 3" opacity=".64"/>';
-    else{
-      art+='<path fill="#f5dcb1" d="M5 0H47V17H5Z"/><path d="M4 1H48M9 2V16M43 2V16M4 16H48"/>';
-      for(const x of [12,23,34])art+='<path fill="'+(!i&&x===23?'currentColor':'#fff9e8')+'" d="M'+x+' '+(!i&&x===23?16:13)+'V7a3 3 0 016 0V'+(!i&&x===23?16:13)+'Z"/>';
-    }
-    art+='</g>';
-  }
-  if(n===h)art+='<g transform="translate(0 '+(78-17*h)+')"><path d="M1 0L26 -10L51 0Z" fill="#edcb94"/><path d="M2 1H50M12 -2H40"/><circle cx="26" cy="-5" r="1.8" fill="currentColor"/></g>';
-  return '<svg viewBox="0 0 52 83" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">'+art+'</svg>';
+// One stone per paid course, including both patrons' work on a draft turn.
+function facade(stack,height,signed){
+  const colors={U:'#dda766',V:'#829bb0',W:'#78a896'};
+  const sealed=stack.length===height;
+  const stone=[...Array(height)].map((_,i)=>{
+    const patron=stack[i], y=82-19*i;
+    if(!patron)return `<path d="M5 ${y}v-19h50v19m-50-19 50 19m0-19-50 19" stroke-dasharray="2 2" opacity=".56"/>`;
+    return `<g transform="translate(0 ${y-19})">
+      <path fill="${colors[patron]}" d="M4 0h52v19H4z"/>
+      <path d="M4 18V0h52l-3 3H7v13z" fill="#fff8" stroke="none"/>
+      <path d="M4 19h52V0l-3 3v13H7z" fill="#35271b66" stroke="none"/>
+      <path d="M8 3h44v13H8zM12 3v13m36-13v13M8 8h4m36 0h4" stroke-opacity=".55"/>
+      <path d="M15 16V9a4 4 0 0 1 8 0v7zm22 0V9a4 4 0 0 1 8 0v7z" fill="#46382b"/>
+      <path d="M16 16v-6m22 6v-6" stroke="#b9b3a0"/>
+      <text x="30" y="14" fill="#211b15" stroke="none" text-anchor="middle" font-size="13" font-weight="bold">${name[patron][0]}</text>
+      ${i>=signed?'<path d="M5 1h50v17H5z" stroke="#952e19" stroke-width="2" stroke-dasharray="4 2"/>':''}
+    </g>`;
+  }).join('');
+  const pediment=sealed?`<g transform="translate(0 ${82-height*19})">
+    <path d="M1 0L30 -14 59 0v3H1Z" fill="${colors[stack.at(-1)]}"/>
+    <path d="M1 0H59M11 -2L30 -11 49 -2Z" fill="#fff5"/>
+    <circle cx="30" cy="-5" r="2" fill="currentColor"/></g>`:'';
+  return `<svg viewBox="0 -10 60 100" fill="none" stroke="#514430" aria-hidden="true">
+    ${stone}${pediment}<path d="M2 82h56v4H2zM0 86h60v4H0z" fill="#c6ae8a"/></svg>`;
 }
-function building(j){
-  const {s,z}=game,n=s.stacks[j].length,h=z.heights[j],p=s.stacks[j].at(-1);
-  return '<button class="site '+p+'" data-site="'+j+'" aria-pressed="'+(site===j)+'">'+
-    '<span class="id">'+g.ids[j]+' · '+n+'/'+h+'</span>'+facade(n,h)+'<span class="owner">'+name[p]+'</span>'+
-    '<small>+'+h+' open<br><span class="neg">−'+h+' late</span></small></button>';
+
+function building(j,after){
+  const {s,z}=game,stack=after.stacks[j],n=stack.length,h=z.heights[j],p=stack.at(-1);
+  const code=g.ids[j], before=s.stacks[j].length;
+  const status=n===h?'sealed':n+' of '+h;
+  return `<button class="site ${p}" data-site="${j}" aria-pressed="${site===j}"
+    aria-label="${code}, ${before} of ${h} built, ${name[s.stacks[j].at(-1)]} owns the name${n>before?', preview '+status+' for '+name[p]:''}">
+    <span class="lintel">${name[p]}</span>${facade(stack,h,before)}
+    <span class="id">${code}</span><small>${n===h?'Sealed':n+'/'+h}</small>
+    <b>+${h}</b><b class="neg">−${h}</b></button>`;
 }
-function block(d){
-  return '<div class="block"><div class="line"><h2>'+districts[d]+'</h2><span class="chalk">by '+(d*4+4)+'</span></div>'+
-    '<div class="sites">'+[0,1,2].map(i=>building(3*d+i)).join('')+'</div></div>';
+
+function block(d,after){
+  return `<div class="block"><h2>${districts[d]} <small>by ${d*4+4}</small></h2>
+    <div class="sites">${[0,1,2].map(i=>building(3*d+i,after)).join('')}</div></div>`;
 }
 function inspect(d){
   const {s,z,courses,t}=game;
@@ -150,49 +97,75 @@ function inspect(d){
     '<p><b>'+g.ids[j]+' · '+name[s.stacks[j].at(-1)]+' · '+s.stacks[j].length+'/'+z.heights[j]+(t>d*4+4?' · '+points(score):'')+'</b><br>'+
     [...s.stacks[j]].map((p,i)=>'Course '+(i+1)+' · '+name[p]+' · '+(i?'paid by '+courses[j][i]:'founding stone')).join('<br>')+'</p>').join(''));
 }
-function preview(m,d){
-  const a=forecast(game,m,d),b=forecast(game,'-',d);
-  const row=(f,label)=>'<tr><td>'+label+'</td><td>'+(f.open?'Opens':'Fails')+'</td>'+f.scores.map(x=>'<td>'+points(x)+'</td>').join('')+'</tr>';
-  return '<div class="preview" aria-live="polite"><b>'+a.reply+'</b><p>'+districts[d]+' at '+(4*d+4)+' if you pass after this turn</p>'+
-    '<table><thead><tr><th>Order</th><th>Result</th><th>You</th><th>North</th><th>West</th></tr></thead><tbody>'+
-    row(a,m==='-'?'Pass':g.ids[site])+ (m==='-'?'':row(b,'Pass'))+'</tbody></table>'+
-    (m!=='-'&&b.reply!==a.reply?'<small>Pass · '+b.reply+'</small>':'')+'</div>';
-}
 function sheet(d){
   const {s,z,t}=game,goal=g.verdict(s,game.deal.level).goal;
-  let content='';
-  if(site!==null){
-    const id=g.ids[site];
-    const moves=g.orders(s,t,z).filter(m=>m.slice(-3,-1)===id);
-    const choices=['','B','N'].filter(p=>!p||!s.powers.includes(p));
-    content='<div class="line"><h2>'+id+' · '+name[s.stacks[site].at(-1)]+'</h2><small>Target '+(goal+(g.fees[power]??0))+' · '+name[z.schedule[t-1]]+' replies</small></div>';
-    if(choices.length>1)content+='<div class="row">'+choices.map(p=>
-      '<button data-power="'+p+'" aria-pressed="'+(p===power)+'">'+(p?privilege[p]+' +'+g.fees[p]:'As is')+'</button>').join('')+'</div>';
-    content+='<div class="slots">'+moves.filter(m=>(m.length===5?m[0]:'')===power).map(m=>{
-      const v=verb(s,m);
-      return '<button data-move="'+m+'" aria-pressed="'+(draft===m)+'">'+v.label+' · '+v.cost+'<small>'+v.fee+'</small></button>';
-    }).join('')+'</div>';
-  }else if(draft===null)content='<h2>Period '+t+' · '+name[z.schedule[t-1]]+' replies</h2><p class="hint">Tap a building to place a course. All three must be full for the district to open.</p><p>Open three districts, reach '+goal+' and beat both rivals. A finished building earns its patron one coin at the next deadline.</p>';
-  if(draft!==null)content+=preview(draft,site===null?d:Math.floor(site/3));
-  content+='<div class="row">'+(site!==null||draft?'<button data-undo>Undo</button>':'')+
-    (draft!=='-'?'<button data-move="-">Pass</button>':'')+
-    (draft?'<button class="sign" data-sign>Sign period '+t+'</button>':'')+'</div>';
-  return content;
+  const district=site===null?d:Math.floor(site/3);
+  const end=4*district+4;
+  const pass=forecast(game,'-',district);
+  const selected=draft?forecast(game,draft,district):null;
+  const active=site!==null;
+  const id=g.ids[site],owner=active?name[s.stacks[site].at(-1)]:'';
+  const powers=['','B','N'].filter(p=>!p||!s.powers.includes(p));
+  const moves=active?g.orders(s,t,z).filter(m=>m.slice(-3,-1)===id && (m.length===5?m[0]:'')===power):[];
+  const choices=moves.concat('-').map(m=>{
+    const v=verb(s,m), f=m==='-'?pass:forecast(game,m,district);
+    const fee=m==='-'?'Keep '+(s.cash[0]+1)+' cash':v.fee+' · '+name[m.at(-4)]+' on top';
+    return `<button data-move="${m}" aria-pressed="${draft===m}">
+      <span>${v.label}${v.cost?' · '+v.cost:''}<small>${fee}</small></span>
+      <strong aria-label="Your score ${f.total}">${f.total}</strong></button>`;
+  }).join('');
+  const stakes=`<p class="counter"><b>If you pass</b> · ${pass.reply}. With passes through period ${end},
+    ${districts[district]} ${pass.open?'opens':'fails'} (${points(pass.scores[0])} for you).</p>`;
+  const target=goal+(g.fees[power]??0);
+  const tabs=showPowers&&powers.length>1&&active?`<div class="row">${powers.map(p=>
+    `<button data-power="${p}" aria-pressed="${p===power}">${p?privilege[p]+' +'+g.fees[p]:'As is'}</button>`).join('')}</div>`:'';
+  const comparison=selected?`<div class="stats" aria-live="polite">${selected.scores.map((n,i)=>
+    `<div>${name[g.houses[i]]} · ${districts[district]}<b>${points(n)}</b>Pass ${points(pass.scores[i])}</div>`).join('')}</div>`:'';
+  return stakes+`<section id="sheet">
+    <div class="line"><h2>${active?id+' · '+owner:'Tap a building'}</h2>${active&&powers.length>1?`<button data-powers aria-expanded="${showPowers}">${power?privilege[power]:'Privileges'} · ${target} target ▾</button>`:`<b>Target ${target}</b>`}</div>
+    ${tabs}
+    <p class="forecast">${selected?selected.reply+'.':name[z.schedule[t-1]]+' replies.'}
+      Your totals at ${end} assume later passes.</p>
+    <div class="slots">${choices}</div>
+    ${selected?'<p class="result">'+districts[district]+(selected.open?' opens':' fails')+' · District points</p>':''}
+    ${comparison}
+    <div class="actions"><button data-undo ${active||draft?'':'disabled'}>Undo</button>
+      <button class="primary" data-sign ${draft?'':'disabled'}>Sign period ${t}</button></div>
+  </section>`;
 }
+
+// Open the bond book at a contested building without signing a choice.
+function firstSite(){
+  const {s,t,z}=game;
+  const available=g.orders(s,t,z).filter(m=>m!=='-').map(m=>g.ids.indexOf(m.slice(-3,-1)));
+  return available.find(j=>s.stacks[j].at(-1)!=='U')??available[0]??null;
+}
+
 function render(){
   const {deal,z,s,t}=game, d=Math.floor((t-1)/4), final=t>16, result=g.verdict(s,deal.level);
   $('#boards').innerHTML=deal.name+' ▾<small>'+deal.level+'</small>';
-  const stats='<div class="stats"><div><small>Cash</small><b>'+(s.cash[0]+Number(!final))+'</b><small>'+(final?'settled':'incl. +1 stipend')+'</small></div>'+
-    '<div><small>Your score</small><b>'+s.scores[0]+'</b><small>North '+s.scores[1]+' · West '+s.scores[2]+'</small></div>'+
-    '<div><small>Target</small><b>'+result.goal+'</b><small>'+s.done+' open · need 3</small></div></div>'+
-    '<div class="priv">'+['B','N'].map(p=>privilege[p]+(s.powers.includes(p)?' ✓':' +'+g.fees[p]+' target')).join(' · ')+' · 0 per turn</div>';
-  const street=final?'<h2>'+(result.win?'Your name endures':'The council declines')+'</h2><p class="hint">'+finding(game)+'</p><p>Open a district to see who paid for each course.</p>':
-    '<div class="street">'+block(d)+(d<3?block(d+1):'<p class="hint">Last deadline<br>Citadel · 16</p>')+'</div>'+
-    '<div class="legend">The top name earns or loses the full height.</div><section id="sheet">'+sheet(d)+'</section>';
-  const ledger='<footer><div class="line"><b>'+(final?'Settlement':'Period '+t+' of 16')+'</b><span>Seal income · You '+s.income[0]+' · North '+s.income[1]+' · West '+s.income[2]+'</span></div>'+
-    '<div class="ticks">'+Array.from({length:16},(_,i)=>'<b class="'+(i+1<t?'past':i+1===t?'tick':'')+'">'+(i+1)+'</b>').join('')+'</div>'+
-    '<div class="row">'+districts.map((x,i)=>'<button data-see="'+i+'">'+x+'<small>'+(i<d?opens(s,z,i)?'Opened':'Failed':i>d+1?'Starts '+(4*i-3):'Due '+(4*i+4))+'</small></button>').join('')+'</div></footer>';
-  $('main').innerHTML=stats+street+ledger;
+  const focused=document.activeElement;
+  const restore=['site','move','power','powers'].find(key=>key in focused.dataset);
+  const after=draft?forecast(game,draft,d).next:s;
+  const stats=`<div class="line stakes"><b>${final?'Settlement':'Period '+t+' / 16'}</b>
+    ${final?'Final ledger':districts[d]+' needs all three seals by '+(4*d+4)}</div>
+    <div class="stats"><div>Cash<b>${s.cash[0]+Number(!final)}</b>${final?'settled':'incl. stipend'}</div>
+    <div>Your score<b>${s.scores[0]} / ${result.goal+(g.fees[power]??0)}</b>North ${s.scores[1]} · West ${s.scores[2]}</div>
+    <div>Districts open<b>${s.done} / 3</b>Beat both rivals</div></div>`;
+  const street=final?`<h2>${result.win?'Your name endures':'The council declines'}</h2><p>${finding(game)}</p><p>Open a district to see who paid for each course.</p>`:
+    `<div class="street"><div class="key">Open<br>Fail</div>${block(d,after)}${d<3?block(d+1,after):''}</div>
+    <div class="legend">${draft?'Outlined courses include the reply.':'Tap a building to draft. The top name scores.'}</div>`;
+  const ledger=`<footer><div class="ticks">${Array.from({length:16},(_,i)=>
+      `<b class="${i+1<t?'past':i+1===t?'tick':''}">${i+1}</b>`).join('')}</div>
+    <div class="row">${districts.map((x,i)=>`<button data-see="${i}">${x}<small>
+      ${i<d?opens(s,z,i)?'Opened':'Failed':i>d+1?'Starts '+(4*i-3):'Due '+(4*i+4)}</small></button>`).join('')}</div>
+    </footer>`;
+  const privileges=['B','N'].map(p=>privilege[p]+(s.powers.includes(p)?' active':' +'+g.fees[p]+' target')).join(' · ');
+  $('#game').innerHTML=stats+street+ledger+(final?'':sheet(d))+`<p class="income">Seal income · You ${s.income[0]} · North ${s.income[1]} · West ${s.income[2]}</p><p class="legend">${privileges}</p>`;
+  if(restore){
+    const selector=restore==='power'?'[data-powers]':'[data-'+restore+'="'+focused.dataset[restore]+'"]';
+    $(selector)?.focus({preventScroll:true});
+  }
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button')?.dataset;
@@ -203,15 +176,17 @@ document.addEventListener('click',e=>{
     if(game.s.stacks[b.site].length===game.z.heights[b.site])return inspect(Math.floor(+b.site/3));
     site=+b.site;power='';draft=null;render();
   }
-  if('power' in b){power=b.power;draft=null;render()}
+  if('powers' in b){showPowers=!showPowers;render()}
+  if('power' in b){power=b.power;draft=null;showPowers=false;render()}
   if('move' in b){
-    draft=b.move;
-    if(draft==='-'){site=null;power=''}
+    showPowers=false;draft=b.move;
+    if(draft==='-')power='';
     render();
   }
-  if('undo' in b)clear();
+  if('undo' in b){showPowers=false;clear()}
   if('sign' in b&&draft)install(game.deal.seed,[...game.history,draft]);
 });
+site=firstSite();
 render();
 </script>
-</html>
+</body></html>

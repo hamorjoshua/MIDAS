@@ -120,3 +120,11 @@ test('the twelve seed fixtures match the rules and targets',()=>{
   assert.equal(new Set(data.boards.map(row=>row.seed)).size,12);
   for(const row of data.boards)assert.deepEqual(row.scenario,g.scenario(row.seed));
 });
+
+test('bond totals include intervening deadlines for a later district',()=>{
+  const game=resume({seed:g.deals[0].seed,history:[]});
+  for(const m of g.orders(game.s,1,game.z)){
+    const ledger=resume({seed:game.deal.seed,history:[m,...Array(7).fill('-')]});
+    assert.equal(forecast(game,m,1).total,ledger.s.scores[0]);
+  }
+});
