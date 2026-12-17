@@ -1,10 +1,10 @@
 {
   "game": "MIDAS",
-  "rules": 3,
+  "rules": 4,
   "targets": {
-    "lesson": 24,
-    "standard": 28,
-    "distinction": 32
+    "lesson": 22,
+    "standard": 31,
+    "distinction": 35
   },
   "boards": [
     {
@@ -13,21 +13,20 @@
         "founders": "UVWWVUVUWWUV",
         "heights": [
           3,
+          4,
+          4,
           3,
           4,
+          3,
+          3,
+          3,
+          3,
+          3,
           4,
-          4,
-          4,
-          4,
-          5,
-          5,
-          5,
-          5,
-          5
+          3
         ],
         "schedule": "VWVWVWVWVWVWVWVW"
-      },
-      "distinctionVerified": true
+      }
     },
     {
       "seed": 1,
@@ -35,21 +34,20 @@
         "founders": "VWUVUWVUWUVW",
         "heights": [
           3,
-          3,
           4,
           3,
-          5,
           4,
           4,
-          5,
-          5,
-          5,
-          5,
-          5
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4
         ],
         "schedule": "WVWVVWWVVWWVVWWV"
-      },
-      "distinctionVerified": true
+      }
     },
     {
       "seed": 2,
@@ -58,64 +56,61 @@
         "heights": [
           3,
           3,
+          3,
+          4,
           4,
           3,
           4,
-          5,
-          4,
-          5,
-          5,
-          5,
-          5,
-          5
+          3,
+          3,
+          3,
+          3,
+          3
         ],
         "schedule": "WVWVWVWVWVVWWVVW"
-      },
-      "distinctionVerified": true
+      }
     },
     {
       "seed": 3,
       "scenario": {
         "founders": "UWVUVWWVUVWU",
         "heights": [
-          3,
+          4,
+          4,
           3,
           4,
           4,
           3,
-          5,
+          3,
           4,
-          5,
-          5,
-          5,
-          5,
-          5
+          3,
+          3,
+          3,
+          3
         ],
         "schedule": "WVVWVWWVVWVWVWVW"
-      },
-      "distinctionVerified": true
+      }
     },
     {
       "seed": 4,
       "scenario": {
         "founders": "VUWWUVWUVVWU",
         "heights": [
+          4,
+          3,
+          3,
+          3,
+          3,
           3,
           3,
           4,
-          5,
           4,
           3,
-          4,
-          5,
-          5,
-          5,
-          5,
-          5
+          3,
+          3
         ],
         "schedule": "WVVWWVWVVWWVVWWV"
-      },
-      "distinctionVerified": true
+      }
     },
     {
       "seed": 5,
@@ -124,42 +119,40 @@
         "heights": [
           3,
           3,
-          4,
-          5,
           3,
-          4,
-          4,
-          5,
-          5,
-          5,
-          5,
-          5
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
         ],
         "schedule": "VWWVVWWVWVWVWVVW"
-      },
-      "distinctionVerified": false
+      }
     },
     {
       "seed": 6,
       "scenario": {
         "founders": "UVWUWVUVWVUW",
         "heights": [
-          3,
-          3,
           4,
-          4,
-          5,
           3,
           4,
-          5,
-          5,
-          5,
-          5,
-          5
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
         ],
         "schedule": "VWWVWVWVVWVWVWVW"
-      },
-      "distinctionVerified": true
+      }
     },
     {
       "seed": 7,
@@ -170,18 +163,17 @@
           3,
           4,
           4,
-          4,
-          4,
-          4,
-          5,
-          5,
-          5,
-          5,
-          5
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
         ],
         "schedule": "VWWVVWWVWVVWVWWV"
-      },
-      "distinctionVerified": true
+      }
     },
     {
       "seed": 8,
@@ -190,42 +182,40 @@
         "heights": [
           3,
           3,
+          3,
           4,
           3,
-          5,
           4,
-          4,
-          5,
-          5,
-          5,
-          5,
-          5
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
         ],
         "schedule": "VWVWWVWVWVWVWVVW"
-      },
-      "distinctionVerified": true
+      }
     },
     {
       "seed": 9,
       "scenario": {
         "founders": "UWVVWUWVUWVU",
         "heights": [
+          4,
+          3,
+          4,
+          3,
+          4,
           3,
           3,
           4,
           3,
           4,
-          5,
           4,
-          5,
-          5,
-          5,
-          5,
-          5
+          3
         ],
         "schedule": "VWVWVWWVVWWVVWVW"
-      },
-      "distinctionVerified": true
+      }
     },
     {
       "seed": 10,
@@ -237,17 +227,16 @@
           4,
           4,
           3,
-          5,
           4,
-          5,
-          5,
-          5,
-          5,
-          5
+          3,
+          3,
+          4,
+          3,
+          4,
+          4
         ],
         "schedule": "WVWVWVVWWVVWVWWV"
-      },
-      "distinctionVerified": true
+      }
     },
     {
       "seed": 11,
@@ -256,20 +245,19 @@
         "heights": [
           3,
           3,
-          4,
-          5,
+          3,
+          3,
+          3,
+          3,
           4,
           3,
           4,
-          5,
-          5,
-          5,
-          5,
-          5
+          4,
+          4,
+          3
         ],
         "schedule": "WVWVVWVWVWVWWVWV"
-      },
-      "distinctionVerified": false
+      }
     }
   ]
 }
