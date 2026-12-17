@@ -3,7 +3,7 @@ import * as g from './tools/balance/game.mjs';
 import {resume,name,districts,privilege,points,verb,forecast,opens,finding,contributions} from './tools/balance/ledger.mjs';
 
 const $=s=>document.querySelector(s), modal=$('dialog'), key='midas.street.4';
-let game,site=null,power='',draft=null,showPowers=false;
+let game,site=null,power='',draft=null;
 function notice(){$('#alert').textContent='Device storage unavailable. This game will last until you leave.'}
 try{
   const save=localStorage.getItem(key);
@@ -14,7 +14,7 @@ function install(seed,history){
   game=resume({seed,history});
   try{localStorage.setItem(key,JSON.stringify({seed,history}))}catch{notice()}
   modal.close();
-  showPowers=false;site=firstSite();draft=null;power='';render(true);
+  site=firstSite();draft=null;power='';render(true);
 }
 function clear(){site=draft=null;power='';render()}
 function show(title,body){
@@ -34,6 +34,13 @@ $('#help').onclick=()=>show('The patron’s seal',
   '<p>Double allows two courses under your name on a site you own. Nominate lets you put a rival’s name on a course. Each privilege raises your target once and stays active.</p>'+
   '<p>North prefers earlier deadlines, then seals, takeovers and taller sites. West prefers sealing takeovers, then other takeovers and taller sites. Ties go to the first site.</p>');
 let carrying=false;
+// Complete elevation, drawn at the required height even when a reply is pending.
+function plan(height){
+  const floors=Array.from({length:height},(_,i)=>`<path d="M3 ${30+i*40}H97 M13 ${32+i*40}v35m74 0V${32+i*40}"/>`).join('');
+  return `<svg class="elevation" aria-hidden="true" viewBox="0 0 100 ${height*40+30}" preserveAspectRatio="none"
+    style="height:calc(var(--h)*${height+.75})">
+    <path d="M3 ${height*40+30}V30L50 3L97 30V${height*40+30} M15 24L50 9L85 24Z"/>${floors}</svg>`;
+}
 function building(j,preview){
   const {s,z}=game,stack=preview.next.stacks[j],height=z.heights[j];
   const id=g.ids[j],n=stack.length,sealed=n===height;
@@ -45,12 +52,12 @@ function building(j,preview){
   };
   const courses=Array.from({length:height},(_,i)=>{
     const ghost=preview.rival===j&&i===n-1;
-    return `<span class="course ${stack[i]?payer(i):'plan'} ${ghost?'reply':i>=signed?'mine':''}"></span>`;
+    return `<span class="course ${stack[i]?payer(i):'plan'} ${ghost?'reply':i>=signed&&i<n?'mine':''}"></span>`;
   }).join('');
   return `<button class="site ${patron} ${sealed?'sealed':''}" data-site="${j}" aria-pressed="${site===j}"
     aria-label="${id}, ${signed} of ${height} built, ${name[s.stacks[j].at(-1)]} on top. Preview ${n} of ${height} for ${name[patron]}">
     <span class="tower" style="--n:${n}">
-      ${courses}<b class="lintel">${name[patron]}</b>
+      ${courses}${plan(height)}<b class="lintel">${name[patron]}</b>
     </span>
     <span class="id">${id} · ${sealed?'Sealed':n+'/'+height}</span>
   </button>`;
@@ -58,10 +65,9 @@ function building(j,preview){
 function block(d,preview){
   const {s,z,t}=game,end=4*d+4;
   const closed=t>end, open=closed&&opens(s,z,d);
-  const stake=z.heights.slice(d*3,d*3+3).reduce((a,b)=>a+b,0);
-  return `<section class="block ${closed?open?'lit':'ruin':''}" style="--storm:${closed?0:Math.max(0,4-end+t-1)/5}">
+  return `<section class="block ${closed?open?'lit':'ruin':''}" style="--storm:${closed?0:Math.max(0,6-end+t)/7}">
     <div class="sky"><h2>${districts[d]}</h2>
-      <b>${closed?open?'Opened':'Fell':t<=end-8?'From '+(end-7):'Due '+end} · ${stake} at stake</b></div>
+      <b>${closed?open?'Opened':'Fell':t<=end-8?'From '+(end-7):'By '+end}</b></div>
     <div class="sites">${[0,1,2].map(i=>building(3*d+i,preview)).join('')}</div>
   </section>`;
 }
@@ -73,42 +79,45 @@ function inspect(d){
     [...s.stacks[j]].map((p,i)=>'Course '+(i+1)+' · '+name[p]+' · '+(i?'paid by '+courses[j][i]:'founding stone')).join('<br>')+'</p>').join(''));
 }
 function sheet(d){
-  const {s,z,t}=game,goal=g.verdict(s,game.deal.level).goal;
+  const {s,z,t}=game;
   const district=site===null?d:Math.floor(site/3);
   const end=4*district+4;
   const pass=forecast(game,'-',district);
   const selected=draft?forecast(game,draft,district):null;
   const active=site!==null;
   const id=g.ids[site],owner=active?name[s.stacks[site].at(-1)]:'';
-  const powers=['','B','N'].filter(p=>!p||!s.powers.includes(p));
   const moves=active?g.orders(s,t,z).filter(m=>m.slice(-3,-1)===id && (m.length===5?m[0]:'')===power):[];
-  const choices=moves.concat('-').map(m=>{
-    const v=verb(s,m), f=m==='-'?pass:forecast(game,m,district);
-    const fee=m==='-'?'Keep '+(s.cash[0]+1)+' cash':v.fee+' · '+name[m.at(-4)]+' on top';
-    return `<button data-move="${m}" data-seal="${v.label}" aria-pressed="${draft===m}">
-      <span>${v.label}${v.cost?' · '+v.cost:''}<small>${fee}</small></span>
-      <strong aria-label="Your score ${f.total}">${f.total}</strong></button>`;
+  const seals=['B','N'].map(p=>{
+    const paid=s.powers.includes(p);
+    const label=privilege[p]+(paid?' ✓':' +'+g.fees[p]);
+    return `<button data-power="${p}" aria-pressed="${power===p}" ${paid?'disabled':''}>${label}</button>`;
   }).join('');
-
-  const target=goal+(g.fees[power]??0);
-  const tabs=showPowers&&powers.length>1&&active?`<div class="row">${powers.map(p=>
-    `<button data-power="${p}" aria-pressed="${p===power}">${p?privilege[p]+' +'+g.fees[p]:'As is'}</button>`).join('')}</div>`:'';
   const f=selected??pass;
-  const oldName=active&&draft!=='-'?(draft?' · was ':' · ')+owner:'';
+  const summary=draft?verb(s,draft):null;
+  const detail=summary?`${summary.cost} coin${summary.cost===1?'':'s'}${summary.fee==='No fee'?'':', '+summary.fee} · total ${f.total}`:'';
+  const actions=moves.concat('-').map(m=>`<option value="${m}" ${draft===m?'selected':''}>${verb(s,m).label}</option>`).join('');
   return `<section id="sheet">
-    <div class="line">
+    <div class="line purse">
       <button id="purse" aria-pressed="${carrying}" aria-label="Pick up stone, ${s.cash[0]+1} cash">${s.cash[0]+1}</button>
-      <h2>${carrying?'Place stone':active?id+oldName:'Pick a site'}</h2>
-      ${active&&powers.length>1?`<button data-powers aria-expanded="${showPowers}">${power?privilege[power]:'Privileges'} · ${target}</button>`:`<b>Target ${target}</b>`}
+      ${seals}
     </div>
-    ${tabs}
-    <div class="slots">${choices}</div>
-    <div class="prediction" aria-live="polite"><b>${f.reply}</b>
-      <span>${districts[district]} ${f.open?'opens':'falls'} at ${end} · You ${points(f.scores[0])}</span></div>
-    <div class="actions"><button data-undo ${active||draft||carrying?'':'disabled'}>Undo</button>
-      <button class="primary" data-sign ${draft?'':'disabled'}>${draft?'Seal period '+t:'Pick a seal'}</button></div>
+    <div class="orderLine">
+      <b>${carrying?'Place':active&&draft!=='-'?id:'Site'}</b>
+      <select id="move" aria-label="Order at ${active?id:'this site'}">
+        ${draft?'':'<option selected disabled value="">Choose</option>'}${actions}
+      </select>
+      <span aria-live="polite">${detail||'Tap a site or pass'}</span>
+    </div>
+    <div class="actions"><button data-undo ${active||power||draft||carrying?'':'disabled'}>Undo</button>
+      <button class="primary" data-sign ${draft?'':'disabled'}>Seal period ${t}</button></div>
     <details><summary>Patrons and fees</summary>
-      <p>Totals beside the seals assume later passes through period ${end}. Cash includes today’s stipend.</p>
+      <div class="prediction"><b>${f.reply}</b>
+      <span>${districts[district]} ${f.open?'opens':'falls'} at ${end} · You ${points(f.scores[0])}</span></div>
+      <p>${active?id+' · '+owner+' currently on top. ':''}Totals assume later passes through period ${end}. Cash includes today’s stipend.</p>
+      ${moves.concat('-').map(m=>{
+        const v=verb(s,m),entry=forecast(game,m,district);
+        return `<p>${v.label} · ${v.cost} coins · ${v.fee} · total ${entry.total}</p>`;
+      }).join('')}
       <p>If you pass · ${pass.reply}. ${districts[district]} ${pass.open?'opens':'fails'}.</p>
       ${f.scores.map((n,i)=>`<p>${name[g.houses[i]]} · ${points(n)} district points · Pass ${points(pass.scores[i])} · Seal income ${s.income[i]}</p>`).join('')}
       <p>Double adds six to your target. Nominate adds two. Once bought, a privilege stays active.</p>
@@ -127,7 +136,7 @@ function render(follow=false){
   $('#boards').textContent=deal.name;
   const ledgerOpen=$('#sheet details')?.open??matchMedia('(min-width:970px)').matches;
   const last=$('.street')?.scrollLeft??0,focused=document.activeElement;
-  const restore=['site','move','power','powers','jump'].find(key=>key in focused.dataset);
+  const restore=['site','power','jump'].find(key=>key in focused.dataset);
   const preview={next:s,rival:-1};
   if(!final)preview.next=g.step(s,draft??'-',t,z,e=>preview.rival=e.index);
   const stats=`<div class="line stakes"><b>${final?'Settlement':'Period '+t+' / 16'}</b>
@@ -146,7 +155,7 @@ function render(follow=false){
   if(!final)$('#sheet details').open=ledgerOpen;
   if(follow)jump(next);else $('.street').scrollLeft=last;
   if(restore){
-    const selector=restore==='power'?'[data-powers]':'[data-'+restore+'="'+focused.dataset[restore]+'"]';
+    const selector='[data-'+restore+'="'+focused.dataset[restore]+'"]';
     $(selector)?.focus({preventScroll:true});
   }
 }
@@ -158,12 +167,14 @@ function place(j,support=false){
   const {s,z,t}=game,d=Math.floor(j/3);
   if(t>16||t>4*d+4||t<=4*d-4||s.stacks[j].length===z.heights[j])return inspect(d);
   const patron=s.stacks[j].at(-1);
-  const twice=power==='B'&&patron==='U'&&!support;
+  const twice=(power==='B'||s.powers.includes('B'))&&patron==='U'&&!support;
   const order=power+(support?patron:'U')+g.ids[j]+(twice?'2':'1');
   const legal=g.orders(s,t,z);
   site=j;
-  draft=legal.includes(order)?order:legal.find(m=>m.slice(-3,-1)===g.ids[j]&&(m.length===5?m[0]:'')===power)??null;
-  carrying=showPowers=false;
+  const matches=legal.filter(m=>m.slice(-3,-1)===g.ids[j]&&(m.length===5?m[0]:'')===power);
+  const nomination=power==='N'&&!support&&matches.find(m=>!['U',patron].includes(m.at(-4)));
+  draft=nomination||(matches.includes(order)?order:matches[0]??null);
+  carrying=false;
   render();
 }
 drag('#purse','.site',()=> 'Place stone',(_,target,e)=>{
@@ -173,22 +184,56 @@ drag('#purse','.site',()=> 'Place stone',(_,target,e)=>{
 function sign(){
   const {s,t,z}=game;
   let rival;
-  g.step(s,draft,t,z,x=>rival=x);
+  const next=g.step(s,draft,t,z,x=>rival=x);
   const tower=j=>$('[data-site="'+j+'"] .tower');
   const patron=p=>$('[data-patron="'+p+'"]');
-  play((fly,animate)=>{
-    if(draft!=='-'){
-      const j=g.ids.indexOf(draft.slice(-3,-1)),old=s.stacks[j].at(-1);
-      fly($('#purse'),tower(j),'<i class="stone"></i>',0,390);
-      if(draft.endsWith('2'))fly($('#purse'),tower(j),'<i class="stone"></i>',130,390);
-      if(old!==draft.at(-4))fly($('#purse'),patron(old),'<i class="coin"></i>',260,370);
+  play($('.street'),({fly,animate,at})=>{
+    function nameTop(j,stack){
+      const node=tower(j),holder=stack.at(-1);
+      node.style.setProperty('--n',stack.length);
+      const title=node.querySelector('.lintel');
+      title.textContent=name[holder];
+      node.parentElement.className='site '+holder+(stack.length===z.heights[j]?' sealed':'');
+      node.parentElement.querySelector('.id').textContent=g.ids[j]+' · '+(stack.length===z.heights[j]?'Sealed':stack.length+'/'+z.heights[j]);
     }
-    if(rival.index>=0)fly(patron(rival.rival),tower(rival.index),'<i class="stone '+rival.rival+'"></i>',480,440);
-    const project=document.querySelector('.reply');
-    animate(project,[{opacity:.1},{opacity:1}],340,590);
-    if(t%4===0)animate(document.querySelectorAll('.block')[t/4-1],[{filter:'brightness(1.5)'},{filter:'none'}],330,660);
-    else animate($('.stakes'),[{opacity:.35},{opacity:1}],340,600);
-  },()=>install(game.deal.seed,[...game.history,draft]));
+    s.stacks.forEach((stack,j)=>{
+      nameTop(j,stack);
+      tower(j).querySelectorAll('.mine,.reply').forEach(node=>node.className='course plan');
+    });
+    function lay(j,from,to,builder){
+      jump(Math.floor(j/3));
+      const count=to.length-from.length;
+      for(let i=0;i<count;i++){
+        const index=from.length+i,course=tower(j).children[index];
+        fly(builder==='U'?$('#purse'):patron(builder),course,`<i class="stone ${builder}"></i>`,i*85,204);
+        at(188+i*85,()=>{
+          course.className='course '+builder;
+          nameTop(j,to.slice(0,index+1));
+          animate(tower(j).querySelector('.lintel'),[{translate:'0 26px'},{translate:'0'}],118);
+        });
+      }
+      if(from.at(-1)!==to.at(-1))fly(tower(j),patron(from.at(-1)),'<i class="coin"></i>',190,165);
+    }
+    if(draft!=='-'){
+      const j=g.ids.indexOf(draft.slice(-3,-1));
+      lay(j,s.stacks[j],rival.before.stacks[j],'U');
+    }
+    if(rival.index>=0)at(376,()=>lay(rival.index,rival.before.stacks[rival.index],next.stacks[rival.index],rival.rival));
+    if(t%4===0)at(722,()=>{
+      const d=t/4-1,lit=opens(next,z,d),block=$('.street').children[d];
+      jump(d);
+      block.classList.add(lit?'lit':'ruin');
+      block.querySelector('.sky b').textContent=lit?'Opened':'Fell';
+      contributions(next,z,d).forEach(({j,score,owner},i)=>{
+        const node=tower(j);
+        node.insertAdjacentHTML('beforeend',`<i class="${lit?'lantern':'falling'}"></i>
+          <strong class="award ${owner}">${name[owner]} ${points(score)}</strong>`);
+        animate(node.querySelector('.award'),[{translate:'0 65px',opacity:0},{translate:'0',opacity:1}],185,i*32,'both');
+        animate(node.querySelector('i'),lit?[{opacity:0},{opacity:1,filter:'brightness(1.9)'}]:
+          [{transform:'none'},{transform:'translateY(35%) rotate(28deg)',opacity:.15}],230,i*32,'both');
+      });
+    });
+  },()=>install(game.deal.seed,[...game.history,draft]),t%4===0?1200:1000);
 }
 document.addEventListener('click',e=>{
   const button=e.target.closest('button'),b=button?.dataset;
@@ -198,15 +243,21 @@ document.addEventListener('click',e=>{
   if('see' in b)inspect(+b.see);
   if('site' in b)place(+b.site);
   if(button.id==='purse'){carrying=!carrying;render()}
-  if('powers' in b){showPowers=!showPowers;render()}
-  if('power' in b){power=b.power;draft=null;showPowers=false;render()}
-  if('move' in b){
-    carrying=showPowers=false;draft=b.move;
-    if(draft==='-')power='';
-    render();
+  if('power' in b){
+    power=power===b.power?'':b.power;
+    draft=null;
+    if(site!==null)place(site);else render();
   }
-  if('undo' in b){carrying=showPowers=false;clear()}
+  if('undo' in b){carrying=false;clear()}
   if('sign' in b&&draft){carrying=false;sign()}
+});
+document.addEventListener('change',event=>{
+  if(event.target.id!=='move')return;
+  draft=event.target.value;
+  if(draft==='-')power='';
+  carrying=false;
+  render();
+  $('#move').focus({preventScroll:true});
 });
 site=firstSite();
 render(true);
