@@ -20,6 +20,8 @@
     "cards": "node tools/balance/cards.mjs",
     "kit": "node tools/kit.mjs",
     "results": "node tools/balance/results.mjs",
+    "concessions": "node tools/balance/concessions.mjs",
+    "charter": "node tools/balance/charter-transfer.mjs",
     "alternatives": "node tools/balance/alternatives.mjs",
     "reading": "node tools/balance/reading.mjs"
   }

@@ -1,5 +1,26 @@
 # MIDAS · What is a rival’s signature worth?
 
+## What if C must open?
+
+The ordinary dealer tries conceding C first. To separate that preference from what the rules allow, `npm run concessions` starts a fresh width-16 search for each specified concession on the same 480 evaluation seeds. The search checks the completion count after every deadline and verifies the exact missed district on replay. Each search permits either ordinary orders only or all legal privileges. A separate search aims to finish all four.
+
+| District left unfinished | Ordinary orders | Privileges allowed |
+|---|---:|---:|
+| A | 0 | 377 |
+| B | 0 | 340 |
+| C | 467 | 433 |
+| D | 0 | 3 |
+
+The [matched searches](balance/MIDAS-concessions.json) found 77 four-district wins. In total, 442 distinct boards had a win that completed C, including 431 that also had an ordinary win conceding C. More legal actions can displace a winning branch from a bounded search. These counts establish feasibility wherever a win was found. A zero leaves the question open.
+
+**District charter** keeps the Standard rules and requires C to open. Supplemental searches varied beam width and the adoption of Double in the opening. These supplied the other 38 proofs, recorded as `extra` and excluded from the matched counts. The browser replays the requested board before dealing it.
+
+### Can one plan replace the old shortcut?
+
+Run `npm run charter`. The fixed plan from the prior benchmark still wins 184 of 480 under Standard, and zero with the charter. The comparison takes 73 distinct candidates including the old plan and routes found on 48 training boards. Select the most charter wins in training, using the existing legal repair policy. This plan won 7 of 48 training boards and **52 of 480** evaluation boards. Both benchmarks permit repairs when the requested order is illegal. No results on the 480 boards enter plan selection.
+
+The charter deliberately removes a common strategy. This trial does not establish the best possible reusable plan or coverage beyond the sample. V and W still follow their published policies. Try several drafts to see how displacement payments change the next reply.
+
 **Choosing a plan from A’s signatures lost its advantage.** The old six plans won 317 of 480 boards under version 2 and 54 when replayed on version 3. Training six new plans raised the latter count to 127. One general plan beat all four district selectors on the revised boards.
 
 ## Can a player infer the ledger from one district?
