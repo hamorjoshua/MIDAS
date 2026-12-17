@@ -201,3 +201,13 @@ nav small,dialog button small { display:block; font:600 13px var(--text); margin
   #purse:before { width:34px; height:34px }
   #purse { font-size:18px; padding-inline:0 }
 }
+
+/* Carry the header colour into the iOS status area, with no rubber-band pull past the top or bottom of the page. */
+html { background:var(--night) }
+html, body { overscroll-behavior:none }
+body::before { content:''; position:fixed; z-index:9; inset:0 0 auto; height:env(safe-area-inset-top); background:var(--night); pointer-events:none }
+header { padding-top:calc(env(safe-area-inset-top) + 10px) }
+@media (display-mode: standalone) and (max-width: 760px) and (orientation: portrait) {
+  body::before { height:calc(env(safe-area-inset-top) + 12px) }
+  header { padding-top:calc(env(safe-area-inset-top) + 28px) }
+}
