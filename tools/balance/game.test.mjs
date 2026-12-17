@@ -63,3 +63,30 @@ test('six founding arrangements and a legal repair that buys no new privilege',(
   }
   assert.equal(founders.size,6);
 });
+
+test('money and signatures for the matched four-district and ordinary comparisons',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const report=JSON.parse(readFileSync(new URL('../../docs/balance/MIDAS-alternatives.json',import.meta.url)));
+  assert.equal(report.rows.length,32);
+  let wins=0;
+  for(const r of report.rows){
+    const z=g.scenario(r.seed);
+    assert.equal(z.heights.reduce((a,b)=>a+b)-12-2*g.horizon,7);
+    for(const k of Object.keys(report.summary)){
+      const x=r[k];
+      if(!x)continue;
+      const plan=x.plan.split(' '),result=replay(plan,z);
+      assert(result.win);
+      assert.equal(result.scores[0]-result.goal,x.margin);
+      if(k.startsWith('without'))assert(!result.powers.includes(k.at(-1)));
+      if(k==='ordinary')assert.equal(result.powers,'');
+      if(k==='finish'){
+        assert.equal(result.districts,4);
+        assert(plan.filter(m=>m.endsWith('2')).length>=7);
+        wins++;
+      }
+    }
+    assert(r.ordinary);
+  }
+  assert.equal(wins,report.summary.finish.found);
+});

@@ -11,8 +11,10 @@ if(flags.some(x=>x!=='--write'))throw Error('Usage: npm run kit [-- --write]');
 const write=flags.includes('--write');
 const groups=[
   ['MIDAS',games,['balance.mjs','search.mjs','stress.mjs','transfer.mjs','portfolio.mjs',
-    'catalog.mjs','report.mjs','validation.mjs','suite.test.mjs']],
+    'catalog.mjs','deal.mjs','audit.mjs','report.mjs','validation.mjs','suite.test.mjs']],
   ['MIDAS',['MIDAS','ATLAS'],['field.mjs','field.html','field.test.mjs','results.mjs']],
+  ['MIDAS',['MIDAS','ARGUS','THEMIS'],['reading.mjs','reading.html']],
+  ['ATLAS',['ATLAS','DAEDALUS'],['cover.mjs']],
   ['ARGUS',['ARGUS','THEMIS'],['predict.mjs']],
   ['ARGUS',['ARGUS','DAEDALUS'],['openings.mjs']]
 ];
