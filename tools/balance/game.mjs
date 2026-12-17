@@ -1,44 +1,51 @@
-import {search} from './search.mjs';
-
-export const rulesVersion=3, catalogSize=10752;
-export const targets=Object.freeze({"lesson":24,"standard":28,"distinction":32});
+export const rulesVersion=4, catalogSize=10752;
+export const targets=Object.freeze({"lesson":22,"standard":31,"distinction":35});
 export const game='MIDAS', horizon=16, checkpoint=4;
-export const references=[
-  'UA31 UA31 UA11 UA21 UB31 UB21 UB31 UB11 UD31 UD31 UD31 UD11 UD11 UD11 UD21 UD21'.split(' '),
-  'BUA12 UB11 UA31 UB12 UC22 UC22 UB31 UB21 UC31 UC11 UC31 UD22 UD22 UD31 UD31 UD32'.split(' ')
+// The street offers exactly these four deals. Other seeds are lab inputs.
+export const deals=[
+  {seed:4,level:'lesson',name:'First stones'},
+  {seed:1,level:'standard',name:'Merchant Row'},
+  {seed:10,level:'standard',name:'The Canal'},
+  {seed:11,level:'standard',name:'High Court'}
 ];
-const ids=Array.from({length:12},(_,j)=>'ABCD'[Math.floor(j/3)]+(1+j%3));
-const houses='UVW', fees={B:6,F:3,N:2};
+export const ids=Array.from({length:12},(_,j)=>'ABCD'[Math.floor(j/3)]+(1+j%3));
+export const houses='UVW', fees=Object.freeze({B:6,N:2});
 const permutations=['UVW','VWU','WUV','UWV','VUW','WVU'];
 const calendars=7*256;
 const opening=['UVW','WVU','VUW','WUV'];
 
-// Earlier saves use their own board. Keep the old generator for paired trials.
-export const scenarioV2=seed=>generate(seed,false);
-export const scenario=seed=>generate(seed,true);
-
-function generate(seed,localFounders) {
+export function scenario(seed) {
+  if (!Number.isInteger(seed)||seed<0||seed>=catalogSize) throw RangeError('Invalid seed');
   // Each group of four periods gives two moves to each sponsor.
   const calendar=seed*613%calendars;
-  let id=calendar;
-  const middle=[[4,4,4],[3,4,5],[5,4,3],[4,5,3],[3,5,4],[4,3,5],[5,3,4]][id%7];
-  id=Math.floor(id/7);
+  let id=Math.floor(calendar/7);
   let schedule='';
   for(let j=0;j<4;j++) {
     schedule+=['VWVW','VWWV','WVVW','WVWV'][id%4];
     id=Math.floor(id/4);
   }
-  // Keep A for a paired comparison. Group calendars by height before
-  // extracting base-six offsets, so B sees all six orders in training.
-  // Each A sees every later ledger eight or nine times.
+  // Preserve the founding names and rival calendar from rules 3.
   const first=(Math.floor(seed/calendars)+seed%calendars)%6;
-  const ledger=localFounders ? 256*(calendar%7)+Math.floor(calendar/7) : 0;
+  const ledger=256*(calendar%7)+Math.floor(calendar/7);
   const offsets=[0,ledger%6,Math.floor(ledger/6)%6,Math.floor(ledger/36)%6];
   const founders=opening.map((district,i)=>{
     const names=permutations[(first+offsets[i])%6];
     return [...district].map(x=>names[houses.indexOf(x)]).join('');
   }).join('');
-  return {founders,heights:[3,3,4,...middle,4,5,5,5,5,5],schedule};
+  // Vary the work due at each deadline. Distribute each total as evenly
+  // as possible, rotating the taller sites independently of the patrons.
+  let layout=(seed*7919+3191)%catalogSize;
+  function take(n){
+    const digit=layout%n;
+    layout=Math.floor(layout/n);
+    return digit;
+  }
+  const totals=[9+take(3),9+take(3),9+take(3),9+take(3)];
+  const heights=totals.flatMap(total=>{
+    const shift=take(3);
+    return [0,1,2].map(j=>Math.floor((total+(j+shift)%3)/3));
+  });
+  return {founders,heights,schedule};
 }
 export function initial(z=scenario(0)) {
   return {stacks:[...z.founders],cash:[5,3,3],scores:[0,0,0],income:[0,0,0],powers:'',done:0};
@@ -51,26 +58,26 @@ function available(s,t,z) {
   }
   return list;
 }
-function price(s,i,j,name,n,powers) {
-  return n + +(name!==s.stacks[j].at(-1) && (i!==0 || !powers.includes('F')));
+function price(s,j,name,n) {
+  return n + Number(name!==s.stacks[j].at(-1));
 }
 function place(s,i,j,b,n) {
   const old=s.stacks[j].at(-1);
-  const cost=price(s,i,j,b,n,s.powers);
+  const cost=price(s,j,b,n);
   s.cash[i]-=cost;
   s.cash[houses.indexOf(old)]+=cost-n;
   s.stacks[j]+=b.repeat(n);
 }
 export function orders(s,t,z) {
   const legal=['-'],projects=available(s,t,z);
-  for (const add of ['','B','F','N']) {
+  for (const add of ['','B','N']) {
     if (add && s.powers.includes(add)) continue;
     const powers=s.powers+add;
     for (const j of projects) {
       const old=s.stacks[j].at(-1);
       for(const b of houses) {
         if (b!=='U' && b!==old && !powers.includes('N')) continue;
-        if (price(s,0,j,b,1,powers)<=s.cash[0]+1) legal.push(add+b+ids[j]+'1');
+        if (price(s,j,b,1)<=s.cash[0]+1) legal.push(add+b+ids[j]+'1');
       }
       if (old==='U' && powers.includes('B') && s.cash[0]+1>=2 &&
           s.stacks[j].length+2<=z.heights[j]) legal.push(add+'U'+ids[j]+'2');
@@ -79,14 +86,7 @@ export function orders(s,t,z) {
   return legal;
 }
 export function step(input,m,t,z,observe) {
-  return simulate(input,m,t,z,observe,-1);
-}
-// For attribution experiments only. Change one response to the next legal
-// candidate, then resume normal rival play on the resulting position.
-export function withoutProject(input,m,t,z,excluded) {
-  return simulate(input,m,t,z,null,excluded);
-}
-function simulate(input,m,t,z,observe,excluded) {
+  if(m.length===5&&!Object.hasOwn(fees,m[0]))throw RangeError('Unknown privilege');
   const s={...input,stacks:input.stacks.slice(),scores:input.scores.slice(),
     income:input.income.slice(),cash:input.cash.slice()};
   s.cash[0]++;
@@ -97,27 +97,34 @@ function simulate(input,m,t,z,observe,excluded) {
   const b=z.schedule[t-1],i=houses.indexOf(b);
   s.cash[i]++;
   let best=-1,value=-Infinity;
+  const candidates=[];
   for (const j of available(s,t,z)) {
-    if (j===excluded || price(s,i,j,b,1,'')>s.cash[i]) continue;
+    if (price(s,j,b,1)>s.cash[i]) continue;
     const n=s.stacks[j].length, seal=n+1===z.heights[j], steal=s.stacks[j].at(-1)!==b;
     // Multipliers exceed all lower criteria combined. First index breaks remaining ties.
-    const local=z.mandate==='incumbent'?20*seal-10*steal:20*seal+10*steal;
+    const local=20*seal+10*steal;
     const score=i===1 ? -100*Math.floor(j/3)+local+n : 20*(seal&&steal)+10*steal+n;
+    if (observe) candidates.push({j,score,seal,steal,n});
     if (score>value) {best=j;value=score;}
   }
-  if (observe) observe({rival:b,project:ids[best]??'-',index:best,
+  if (observe) observe({rival:b,candidates,project:ids[best]??'-',index:best,
     before:{...s,cash:s.cash.slice(),stacks:s.stacks.slice(),scores:s.scores.slice(),income:s.income.slice()}});
   if (best!==-1) place(s,i,best,b,1);
+  // A seal earns one coin at the next settlement, including today's.
+  for(let j=0;j<12;j++){
+    if(input.stacks[j].length<z.heights[j] && s.stacks[j].length===z.heights[j])
+      s.income[houses.indexOf(s.stacks[j].at(-1))]++;
+  }
   if (t%4===0) {
     const idx=3*(t/4-1), district=[idx,idx+1,idx+2];
     const ok=district.every(j=>s.stacks[j].length===z.heights[j]);
     if (ok) s.done++;
     for (const j of district) {
       const sponsor=houses.indexOf(s.stacks[j].at(-1));
-      s.scores[sponsor]+=(ok?1:-1)*s.stacks[j].length;
-      if (ok) s.income[sponsor]++;
+      s.scores[sponsor]+=ok?z.heights[j]:-z.heights[j];
     }
     for (let j=0;j<3;j++) s.cash[j]+=s.income[j];
+    s.income.fill(0);
   }
   return s;
 }
@@ -129,14 +136,7 @@ export function verdict(s,level='standard') {
     scores:s.scores, goal, districts:s.done, powers:s.powers};
 }
 // One search lane per district that the player could afford to lose.
-export const lanes=[0,1,2,3];
-// Dealer only. Try conceding C without privileges before the general
-// search. Otherwise, competing privilege purchases can crowd these lines
-// out of even a broad beam. The dealer certifies the returned orders.
-export function construct(z) {
-  const ordinary=search(z,8,{lanes:[2],allow:(_,move)=>move.length<=4});
-  return ordinary.examples[0]?.plan??null;
-}
+export const lanes=[0,1,2,3,'finish'];
 export function rank(s,t,z,skip) {
   if(skip==='finish'){
     // Protect completed deadlines, reward progress at the current one and
@@ -178,22 +178,3 @@ export function key(s,t) {
   return JSON.stringify([future,s.cash,s.scores,s.income,s.powers,s.done]);
 }
 export const impossible = (s,t)=>s.done+4-Math.floor(t/4)<3;
-
-// Test harness only. Pick a nearby legal instruction without looking at the reply,
-// outcomes or future calendar. Never introduce an unrequested privilege.
-export function repair(s,requested,t,z,options=orders(s,t,z)) {
-  if(options.includes(requested)) return requested;
-  const move=requested.slice(-4), power=requested.length===5?requested[0]:'';
-  let best='-',least=Infinity;
-  for (const candidate of options) {
-    if(candidate==='-' || (candidate.length===5 && candidate[0]!==power)) continue;
-    const alt=candidate.slice(-4);
-    const cost=64*+(alt[1]!==move[1])+32*+(alt[0]!==move[0])+
-      16*+(alt[2]!==move[2])+8*+(alt[3]!==move[3])+4*+(candidate.length!==requested.length);
-    if (cost<least) {best=candidate;least=cost;}
-  }
-  return best;
-}
-
-// Previously published stress plan, retained for comparisons.
-export const previousPlan='UA31 UA31 UA11 UA21 UB31 UB21 UB11 UB11 UD31 UD31 UD31 UD11 UD11 UD11 UD21 UD21'.split(' ');

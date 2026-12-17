@@ -1,8 +1,15 @@
-# MIDAS
-The political economy of patronage and inherited liability
+# MIDAS · A Name in Stone
 
-Serve this checkout with `python3 -m http.server 3000` and open [District charter](http://localhost:3000/charter.html). This optional 16-period challenge requires a Standard win **and** completion of C by period 12. All 480 listed seeds have a replayed win. Draft a contribution to see the rival’s response, displacement payment, score and current target before signing. Undo steps back one order. A reload starts over.
+Serve the checkout with `python3 -m http.server 3000` and open [the game](http://localhost:3000/).
 
-Run `npm run concessions` to rebuild the matched search and proofs. Run `npm run charter` to measure fixed plans on the same sample. See the [results and limitations](docs/Balance-Findings.md#what-if-c-must-open). The ordinary rules 3 dealer remains available.
+Start with **First stones**. Tap a facade to choose a placement, compare it with passing, then sign. Use the board name to switch to one of three Standard streets or restart. The last signed game stays on this device when local storage is available.
 
-The shared offline forecast template also supports optional scored comparisons for ATLAS. Run `npm run kit` with sibling checkouts to verify the shared files.
+The browser imports only the rules and ledger. It has no route files or search dependency.
+
+## Rules and checks
+
+[Rules 4](DESIGN.md) · [Provisional balance](BALANCE.md) · [Interface](THEME_AND_UX.md)
+
+Use Node.js 20 or newer. Run `npm test` for the rules and fixtures, then `npm run balance` for the three checks. No package installation is needed.
+
+The Git tag `lab-2026-12-17` preserves the pre-cleanup main branch, including the archived studies, tools and route data. Inspect it with `git ls-tree -r --name-only lab-2026-12-17`.
