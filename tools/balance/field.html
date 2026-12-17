@@ -24,12 +24,28 @@ button:disabled{opacity:.5;cursor:default}button:active{transform:translateY(1px
 .choices,.review{display:grid;gap:7px}.choices button{display:flex;align-items:center;text-align:left;gap:12px;min-height:48px}
 .choices b{color:var(--accent);font:600 16px Georgia,serif}
 .choices{margin:10px 0 12px}.stars{width:100%;margin:6px 0;gap:8px}.stars button{flex:1;padding:7px}
-.roll{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:7px}
-.roll button{padding:4px 0;min-height:64px;overflow-wrap:anywhere;display:grid;place-content:center}
-.roll strong{font:700 17px Georgia,serif}.roll i{font:11px ui-monospace,monospace}.roll span{font-size:11px}
+.ATLAS{font-size:1rem;overflow-wrap:anywhere}
+.ATLAS header,.ATLAS .spread,.ATLAS .stars{flex-wrap:wrap}
+.ATLAS h1{font-size:clamp(1.625rem,7vw,2.25rem)}
+.ATLAS h2{font-size:1.6875rem}
+.ATLAS h3{font-size:1.25rem}
+.ATLAS small{font-size:.75rem}
+.ATLAS .muted,.ATLAS #last{font-size:.875rem}
+.ATLAS .stars button{min-width:44px}
+.ATLAS .choices b{font-size:1rem}
+.ATLAS summary,.ATLAS details p,.ATLAS .review p{font-size:.9375rem}
+.roll-title{display:flex;justify-content:space-between;align-items:baseline;gap:0 8px;flex-wrap:wrap;color:var(--accent);font-size:.875rem}
+/* Seven across, or five on narrow phones. Larger type needs wider cards. */
+.roll{--column:13%;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(44px,2.75rem,var(--column))),1fr));gap:4px;margin-top:6px}
+.roll button{padding:5px 0;min-height:68px;display:grid;place-content:center;gap:2px}
+.roll strong{font:700 1.125rem Georgia,serif}
+.roll i{font:600 .8125rem ui-monospace,monospace}
+.roll span{font-size:.75rem;line-height:1.25}
 .roll .today{background:var(--accent);color:white;border-color:var(--accent)}
 .roll [aria-pressed=true]{box-shadow:0 0 0 3px #da903f inset}
-.readout{min-height:40px;display:flex;align-items:center;font-size:14px;color:var(--accent)}
+.readout{min-height:44px;display:flex;align-items:center;font-size:.9375rem;color:var(--accent)}
+.review aside{border-top:1px solid var(--edge)}
+.review details{border-bottom:0;margin:0}
 .buildings{background:var(--tint);align-items:end;padding:12px;border-radius:8px;gap:12px;border-bottom:3px double var(--accent)}
 .house{text-align:center;flex:1;min-width:0}
 .house b{font:700 16px Georgia,serif;color:var(--accent);display:block}
@@ -40,7 +56,8 @@ button:disabled{opacity:.5;cursor:default}button:active{transform:translateY(1px
 .review article{padding:13px 12px 8px;background:#fffef9;border:1px solid var(--edge);border-radius:6px}
 .review p{font-size:15px}.review h3{font-size:20px}
 #read:focus{outline:0}#last{margin-top:12px;font-size:13px;color:var(--dim)}
-@media(max-width:348px){.roll{grid-template-columns:repeat(6,minmax(0,1fr))}.house b{font-size:14px}.spread{flex-wrap:wrap}}
+@media(max-width:351px){.roll{--column:18%}}
+@media(max-width:348px){.house b{font-size:14px}.spread{flex-wrap:wrap}}
 </style>
 </head>
 <body class="%%GAME%%"><main>
@@ -61,8 +78,15 @@ el('brief').textContent=data.guide;
 function draw(c){
  if(c.rows)return '<div class="buildings">'+c.rows.map(([id,owner,h,n])=>
   '<div class="house"><b>'+names[owner]+'</b><div aria-hidden="true">'+Array.from({length:n},(_,i)=>'<div class="course '+(i<n-h?'empty':'')+'"></div>').join('')+'</div><span>'+id+' · '+h+'/'+n+'</span></div>').join('')+'</div>';
- return '<small>First '+c.draws+' sit today · read across</small><div class="roll">'+c.roll.map(([id,type],i)=>
-  '<button class="'+(i<c.draws?'today':'')+'" data-slot="'+i+'" aria-pressed="false"><i>'+(i+1)+'</i><strong>'+id+'</strong><span>'+type+'</span></button>').join('')+'</div><div id="info" class="readout" aria-live="polite">Tap a card for position and specialty.</div>';
+ const cards=c.roll.map(([id,type],i)=>{
+  const today=i<c.draws;
+  const label='Slot '+(i+1)+', '+id+', '+type+', '+(today?'sits today':'waits');
+  return '<button class="'+(today?'today':'')+'" data-slot="'+i+'" aria-label="'+label+'" aria-pressed="false">'+
+   '<i>'+(i+1)+'</i><strong>'+id+'</strong><span>'+type+'</span></button>';
+ });
+ return '<div class="roll-title"><strong>Today’s draw · 1–'+c.draws+'</strong><span>Read across</span></div>'+
+  '<div class="roll" role="group" aria-label="Judge roll">'+cards.join('')+'</div>'+
+  '<div id="info" class="readout" aria-live="polite">Tap a card for position and specialty.</div>';
 }
 function group(name,values){
  return values.map((v,i)=>'<button data-'+name+'="'+i+'" aria-pressed="false">'+(name==='pick'?'<b>'+('ABCD'[i])+'</b>':'')+v+'</button>').join('');
@@ -111,7 +135,9 @@ function finish(){
  el('last').textContent='The answers stay here until you reset or reload. Export a copy only if you want to share them.';
  read.innerHTML='<h2>What happened next</h2><div class="review">'+data.cases.map((c,i)=>{
   const correct='ABCD'[c.key],a=answers[i];
-  return '<article><small>'+c.id+' · '+(a.pick===correct?'Correct':'You chose '+a.pick)+'</small><h3>'+correct+' · '+c.answers[c.key]+'</h3><p>'+c.why+'</p></article>';
+  const followUp=c.followUp?'<aside><p>'+c.followUp.facts+'</p><details><summary>'+c.followUp.question+
+    '</summary><p>'+c.followUp.answer+'</p></details></aside>':'';
+  return '<article><small>'+c.id+' · '+(a.pick===correct?'Correct':'You chose '+a.pick)+'</small><h3>'+correct+' · '+c.answers[c.key]+'</h3><p>'+c.why+'</p>'+followUp+'</article>';
  }).join('')+'</div><button id="save" class="mainAction">Save responses</button><button id="again">New session</button>';
  el('save').onclick=()=>{
   const file=new Blob([JSON.stringify({game:data.game,version:1,answers},null,2)],{type:'application/json'});

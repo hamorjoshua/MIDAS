@@ -1,4 +1,6 @@
-export const rulesVersion=2, catalogSize=10752;
+import {search} from './search.mjs';
+
+export const rulesVersion=3, catalogSize=10752;
 export const targets=Object.freeze({"lesson":24,"standard":28,"distinction":32});
 export const game='MIDAS', horizon=16, checkpoint=4;
 export const references=[
@@ -7,9 +9,18 @@ export const references=[
 ];
 const ids=Array.from({length:12},(_,j)=>'ABCD'[Math.floor(j/3)]+(1+j%3));
 const houses='UVW', fees={B:6,F:3,N:2};
-export function scenario(seed) {
+const permutations=['UVW','VWU','WUV','UWV','VUW','WVU'];
+const calendars=7*256;
+const opening=['UVW','WVU','VUW','WUV'];
+
+// Earlier saves use their own board. Keep the old generator for paired trials.
+export const scenarioV2=seed=>generate(seed,false);
+export const scenario=seed=>generate(seed,true);
+
+function generate(seed,localFounders) {
   // Each group of four periods gives two moves to each sponsor.
-  let id=seed*613%(7*256);
+  const calendar=seed*613%calendars;
+  let id=calendar;
   const middle=[[4,4,4],[3,4,5],[5,4,3],[4,5,3],[3,5,4],[4,3,5],[5,3,4]][id%7];
   id=Math.floor(id/7);
   let schedule='';
@@ -17,10 +28,16 @@ export function scenario(seed) {
     schedule+=['VWVW','VWWV','WVVW','WVWV'][id%4];
     id=Math.floor(id/4);
   }
-  // All districts retain one founding project per sponsor. Vary the
-  // distribution of their guarantees independently of B's heights and dates.
-  const ownership=['UVW','VWU','WUV','UWV','VUW','WVU'][(Math.floor(seed/1792)+seed%1792)%6];
-  const founders=[...'UVWWVUVUWWUV'].map(x=>ownership['UVW'.indexOf(x)]).join('');
+  // Keep A for a paired comparison. Group calendars by height before
+  // extracting base-six offsets, so B sees all six orders in training.
+  // Each A sees every later ledger eight or nine times.
+  const first=(Math.floor(seed/calendars)+seed%calendars)%6;
+  const ledger=localFounders ? 256*(calendar%7)+Math.floor(calendar/7) : 0;
+  const offsets=[0,ledger%6,Math.floor(ledger/6)%6,Math.floor(ledger/36)%6];
+  const founders=opening.map((district,i)=>{
+    const names=permutations[(first+offsets[i])%6];
+    return [...district].map(x=>names[houses.indexOf(x)]).join('');
+  }).join('');
   return {founders,heights:[3,3,4,...middle,4,5,5,5,5,5],schedule};
 }
 export function initial(z=scenario(0)) {
@@ -113,6 +130,13 @@ export function verdict(s,level='standard') {
 }
 // One search lane per district that the player could afford to lose.
 export const lanes=[0,1,2,3];
+// Dealer only. Try conceding C without privileges before the general
+// search. Otherwise, competing privilege purchases can crowd these lines
+// out of even a broad beam. The dealer certifies the returned orders.
+export function construct(z) {
+  const ordinary=search(z,8,{lanes:[2],allow:(_,move)=>move.length<=4});
+  return ordinary.examples[0]?.plan??null;
+}
 export function rank(s,t,z,skip) {
   if(skip==='finish'){
     // Protect completed deadlines, reward progress at the current one and

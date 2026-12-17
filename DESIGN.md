@@ -16,9 +16,9 @@ A good position can involve paying to finish a rival's project. A good defense c
 
 ### Core scenario generation
 
-Use four possible V/W schedules in each four-period block, always two moves apiece. Give B heights 4,4,4 or any permutation of 3,4,5. Apply one of six permutations of the three founding names across the starting ledger. Every district still begins with a guarantee from each house. Who can finish cheaply and who carries the loss can change without moving a deadline.
+Use four possible V/W schedules in each four-period block, always two moves apiece. Give B heights 4,4,4 or any permutation of 3,4,5. Each district begins with one guarantee from each house. Read each district’s names before committing funds. On seeds 0 and 252, A opens with U, V, W and North moves first. U can double on B3 immediately on seed 0. On seed 252, North owns B3 and U can double on B2 instead.
 
-The generator has 10,752 candidate configurations under rules version 2. The tables and worked decisions below use seed zero. Show the realized board and calendar at setup. Save them with the seed, rules version and objective. Keep earlier saves on their original board and objective.
+Rules version 3 has 10,752 boards. For each of the six orders in A, all 216 arrangements of B, C and D occur eight or nine times. The generator uses the calendar to assign the later names. Each seed keeps its version 2 heights, calendar and A. The tables and worked decisions below use seed zero. Show the full ledger and calendar at setup. Save them with the seed, rules version and objective. Resume earlier saves on their recorded board and objective. Use `scenarioV2(seed)` to reconstruct a version 2 board when needed.
 
 **Provisional objectives, in base points before privilege costs**
 
@@ -87,7 +87,7 @@ The price of a privilege remains even if its use turns out to be unnecessary. Di
 ## 5. Period order and rival behavior
 
 1. Open the scheduled districts. Credit U one cash, validate the draft and apply its privilege and contribution or pass. The displayed planning balance includes this stipend exactly once.
-2. V acts in odd periods. W acts in even periods. Give the acting rival one cash, including when it will have to pass. The other rival receives no period stipend.
+2. Follow the displayed calendar. On seed zero V acts in odd periods and W in even periods. Give the acting rival one cash, including when it will have to pass. The other rival receives no period stipend.
 3. List the active rival's affordable one-layer investments in its own name on all open, unsealed projects. Rivals have no privileges. Compute the price after U's payment. If there are no candidates the rival passes. Otherwise it must apply its highest-ranked choice.
 4. At a deadline settle the entire due district and pay recurring income. Otherwise carry the position directly forward. After period 16 evaluate the result.
 

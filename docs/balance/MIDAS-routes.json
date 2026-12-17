@@ -1,6 +1,6 @@
 {
   "game": "MIDAS",
-  "rules": 2,
+  "rules": 3,
   "targets": {
     "lesson": 24,
     "standard": 28,
@@ -45,40 +45,7 @@
       "seed": 1,
       "routes": [
         {
-          "plan": "UB21 UB21 UB21 BUB12 UC32 UC32 UB31 UC11 UC11 UD12 UC21 UD11 UD31 UD31 UD21 UD21",
-          "score": {
-            "win": true,
-            "scores": [
-              41,
-              -3,
-              -3
-            ],
-            "goal": 34,
-            "districts": 3,
-            "powers": "B"
-          }
-        },
-        {
-          "plan": "WB21 UB21 BUB22 UB12 UC32 UC32 UB31 WC21 UC21 UD12 UD11 UC11 UD31 UD31 UD21 UD21",
-          "score": {
-            "win": true,
-            "scores": [
-              41,
-              -6,
-              -1
-            ],
-            "goal": 34,
-            "districts": 3,
-            "powers": "B"
-          }
-        }
-      ]
-    },
-    {
-      "seed": 2,
-      "routes": [
-        {
-          "plan": "UA31 UA31 UA11 UA21 UC21 UC11 UC21 UC21 BUC12 UD32 UD32 UC31 UD11 UD11 UD21 UD21",
+          "plan": "UA31 UA31 UA21 UA11 UC11 BUC12 UC22 UC21 UD12 UC31 UC31 UD11 UD31 UD31 UD21 UD21",
           "score": {
             "win": true,
             "scores": [
@@ -92,13 +59,46 @@
           }
         },
         {
-          "plan": "- UA21 UA11 UA31 UC21 UC21 UC21 UC11 BUC12 UD32 UD32 UC31 UD11 UD11 UD21 UD21",
+          "plan": "UB11 UB31 BUB32 UB22 UB22 UC21 UC21 UC31 UC11 UD12 UC31 UD11 UD31 UD31 UD21 UD21",
           "score": {
             "win": true,
             "scores": [
-              35,
-              -1,
-              -1
+              38,
+              -3,
+              0
+            ],
+            "goal": 34,
+            "districts": 3,
+            "powers": "B"
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "routes": [
+        {
+          "plan": "UB31 UB31 UB31 BUB12 UC32 UC31 UC21 UB21 UD12 UC21 UD12 UC11 UD21 UD21 UD31 UD31",
+          "score": {
+            "win": true,
+            "scores": [
+              41,
+              -3,
+              -3
+            ],
+            "goal": 34,
+            "districts": 3,
+            "powers": "B"
+          }
+        },
+        {
+          "plan": "UA31 UA31 UA11 UA21 UC11 BUC12 UC32 UC31 WD31 UD12 UD12 UC21 UD21 UD21 - UD31",
+          "score": {
+            "win": true,
+            "scores": [
+              39,
+              -4,
+              -3
             ],
             "goal": 34,
             "districts": 3,
@@ -111,13 +111,13 @@
       "seed": 3,
       "routes": [
         {
-          "plan": "UA31 UA31 UA11 UA21 UC31 UC31 BUC32 UC22 UC22 UD22 UD21 UC11 UD11 UD11 UD31 UD31",
+          "plan": "UA31 UA31 UA11 UA21 UC11 BUC12 UC21 UC32 UC32 UC21 UD32 UD31 UD21 UD11 - UD21",
           "score": {
             "win": true,
             "scores": [
               39,
               -3,
-              -5
+              -4
             ],
             "goal": 34,
             "districts": 3,
@@ -125,7 +125,7 @@
           }
         },
         {
-          "plan": "UB21 UB11 BUB12 UB32 UB31 UC22 UC21 UC11 UD22 UD22 UC31 VD31 UD31 UD11 UD11 -",
+          "plan": "UB21 UB11 BUB12 UB31 UC32 UB31 UC31 UC11 UC11 UD32 UC21 UD31 UD11 UD11 UD21 UD21",
           "score": {
             "win": true,
             "scores": [
@@ -144,31 +144,31 @@
       "seed": 4,
       "routes": [
         {
-          "plan": "UA31 UA31 UA21 UA11 WB11 UB31 WB21 UB11 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+          "plan": "UB31 UB21 BUB22 UB11 UC22 UC21 UB11 UC11 UC11 UD32 UC31 UD31 UD21 UD21 UD11 UD11",
           "score": {
             "win": true,
             "scores": [
-              33,
-              -1,
-              -1
+              38,
+              -4,
+              2
             ],
-            "goal": 28,
+            "goal": 34,
             "districts": 3,
-            "powers": ""
+            "powers": "B"
           }
         },
         {
-          "plan": "UA11 UA31 UA31 UA21 WB11 UB31 WB21 UB11 UD11 UD11 UD11 UD21 UD21 UD21 UD31 UD31",
+          "plan": "FUA31 UA31 UA21 UA11 UC31 UC31 UC31 UC11 BUC12 UD11 UC21 UC21 UD32 UD32 UD11 UD21",
           "score": {
             "win": true,
             "scores": [
-              30,
-              -1,
-              2
+              39,
+              -3,
+              -4
             ],
-            "goal": 28,
+            "goal": 37,
             "districts": 3,
-            "powers": ""
+            "powers": "BF"
           }
         }
       ]
@@ -177,21 +177,7 @@
       "seed": 5,
       "routes": [
         {
-          "plan": "UB31 BUB32 UB12 UB11 UC32 UB21 UC31 UC21 UC11 UD12 UC21 UD11 UD21 UD21 UD31 UD31",
-          "score": {
-            "win": true,
-            "scores": [
-              41,
-              -3,
-              -3
-            ],
-            "goal": 34,
-            "districts": 3,
-            "powers": "B"
-          }
-        },
-        {
-          "plan": "NVA31 UA11 UA31 UA21 UC11 BUC12 UC32 UC31 UC21 UD12 UC21 UD11 UD21 UD21 UD31 UD31",
+          "plan": "NVA31 UA11 UA31 UA21 UC31 UC31 UC31 UC11 BUC12 UD32 UD32 UC21 UD11 UD11 UD21 UD21",
           "score": {
             "win": true,
             "scores": [
@@ -203,6 +189,20 @@
             "districts": 3,
             "powers": "BN"
           }
+        },
+        {
+          "plan": "UA31 UA31 UA21 UA11 UB21 UB11 UB11 UB31 UD11 UD11 UD11 UD21 UD31 UD31 UD21 UD31",
+          "score": {
+            "win": true,
+            "scores": [
+              29,
+              2,
+              0
+            ],
+            "goal": 28,
+            "districts": 3,
+            "powers": ""
+          }
         }
       ]
     },
@@ -210,31 +210,31 @@
       "seed": 6,
       "routes": [
         {
-          "plan": "UA31 UA31 UA11 UA21 UC11 BUC12 UC22 UC21 UD22 UD22 UD11 UC31 UD31 UD11 - UD31",
+          "plan": "UA31 UA31 UA11 UA21 UB21 UB11 NWB21 UB21 UD11 UD11 UD11 UD31 UD31 UD31 UD21 UD21",
           "score": {
             "win": true,
             "scores": [
-              39,
-              -7,
-              0
+              34,
+              0,
+              -3
             ],
-            "goal": 34,
+            "goal": 30,
             "districts": 3,
-            "powers": "B"
+            "powers": "N"
           }
         },
         {
-          "plan": "FUA31 UA31 UA11 UA21 UC31 UC11 BUC12 UC22 UC22 UC31 UD21 UD22 UD11 UD31 UD11 UD11",
+          "plan": "NVA31 UA11 UA31 UA21 UB21 UB11 WB21 UB21 UD11 VD11 UD11 UD31 UD21 UD31 UD21 UD31",
           "score": {
             "win": true,
             "scores": [
-              39,
-              -7,
-              0
+              34,
+              0,
+              -3
             ],
-            "goal": 37,
+            "goal": 30,
             "districts": 3,
-            "powers": "BF"
+            "powers": "N"
           }
         }
       ]
@@ -243,7 +243,7 @@
       "seed": 7,
       "routes": [
         {
-          "plan": "UB21 BUB22 UB31 UB31 UC32 UC32 UB11 UC21 UC21 UD11 UD12 UC11 UD21 UD21 UD31 UD31",
+          "plan": "UB31 BUB32 UB21 UB21 UC32 UC32 UB11 UC21 UC11 UD22 UC21 UD21 UD11 UD11 UD31 UD31",
           "score": {
             "win": true,
             "scores": [
@@ -257,7 +257,7 @@
           }
         },
         {
-          "plan": "NVA31 UA21 UA31 UA11 UC21 UC21 UC21 UC11 BUC12 UD12 UD12 UC31 UD21 UD21 UD31 UD31",
+          "plan": "NVA31 UA21 UA31 UA11 UC11 BUC12 UC32 UC31 WC21 UD22 UD22 UC21 UD31 UD11 - UD31",
           "score": {
             "win": true,
             "scores": [
@@ -276,27 +276,27 @@
       "seed": 8,
       "routes": [
         {
-          "plan": "BUA22 UA11 UB22 UA31 UB21 UB11 - UB31 UD32 UD31 UD21 UD22 UD21 UD11 UD11 -",
+          "plan": "UB31 BUB32 UB22 UB22 UC22 FUC21 UB11 UC31 UC11 UD12 UC31 UD11 UD21 UD21 UD31 UD31",
+          "score": {
+            "win": true,
+            "scores": [
+              41,
+              -1,
+              -6
+            ],
+            "goal": 37,
+            "districts": 3,
+            "powers": "BF"
+          }
+        },
+        {
+          "plan": "BUA22 UA11 UB22 UA31 UB21 UB11 - UB31 UD12 UD11 UD21 UD22 UD21 UD31 UD31 -",
           "score": {
             "win": true,
             "scores": [
               37,
               -7,
               0
-            ],
-            "goal": 34,
-            "districts": 3,
-            "powers": "B"
-          }
-        },
-        {
-          "plan": "UB31 BUB32 UB22 UB22 UC11 UC11 UB11 UC21 UC31 UC32 UD32 UD31 UD21 UD21 UD11 UD11",
-          "score": {
-            "win": true,
-            "scores": [
-              36,
-              4,
-              -6
             ],
             "goal": 34,
             "districts": 3,
@@ -309,7 +309,7 @@
       "seed": 9,
       "routes": [
         {
-          "plan": "UB21 BUB22 UB32 UB32 UC22 UB11 UC21 WC11 UC11 UD22 UC31 UD21 UD31 UD31 UD11 UD11",
+          "plan": "UB21 BUB22 UB32 UB32 UC32 UB11 UC31 WC11 UC11 UD32 UC21 UD31 UD11 UD11 UD21 UD21",
           "score": {
             "win": true,
             "scores": [
@@ -323,17 +323,17 @@
           }
         },
         {
-          "plan": "NWA31 UA31 UA11 UA21 UC11 BUC12 UC22 UC21 UD22 UD22 WC31 UC31 VD31 UD11 - UD31",
+          "plan": "VB11 FUB11 UB21 BUB22 UB32 UB31 UC32 UC31 UD32 UD32 UC21 UC11 UD11 UD11 UD21 UD21",
           "score": {
             "win": true,
             "scores": [
-              39,
-              -6,
-              -1
+              41,
+              -1,
+              -6
             ],
-            "goal": 36,
+            "goal": 37,
             "districts": 3,
-            "powers": "BN"
+            "powers": "BF"
           }
         }
       ]
@@ -342,13 +342,13 @@
       "seed": 10,
       "routes": [
         {
-          "plan": "BUA22 UA11 UB22 UA31 UB31 UB11 - UB31 UD32 UD31 UD21 UD21 UD21 UD11 UD11 -",
+          "plan": "UB31 UB31 UB31 UB11 BUB12 UB21 UC32 UC31 UC11 UD22 UD22 UC21 UD31 UD31 UD11 UD11",
           "score": {
             "win": true,
             "scores": [
-              37,
-              -5,
-              -1
+              41,
+              -3,
+              -3
             ],
             "goal": 34,
             "districts": 3,
@@ -356,17 +356,17 @@
           }
         },
         {
-          "plan": "NVA31 UA31 UA21 UA11 BUB22 UB11 UB31 UB31 UD32 UD31 UD11 WD21 UD21 UD11 UD21 -",
+          "plan": "WB31 UB31 BUB32 UB12 UB11 UB21 UC32 UC31 UC11 UD22 UD22 UC21 UD31 UD31 UD11 UD11",
           "score": {
             "win": true,
             "scores": [
-              37,
-              -5,
+              41,
+              -6,
               -1
             ],
-            "goal": 36,
+            "goal": 34,
             "districts": 3,
-            "powers": "BN"
+            "powers": "B"
           }
         }
       ]
@@ -375,13 +375,13 @@
       "seed": 11,
       "routes": [
         {
-          "plan": "UA31 UA31 UA11 UA21 UC11 BUC12 UC32 UC32 UD12 UD12 WD21 UC21 UD21 UD21 - UD31",
+          "plan": "UA31 UA31 UA11 UA21 UC21 UC21 UC21 UC11 BUC12 UC31 UC31 UD22 UD21 UD31 UD11 UD31",
           "score": {
             "win": true,
             "scores": [
-              39,
-              -1,
-              -7
+              34,
+              2,
+              -4
             ],
             "goal": 34,
             "districts": 3,
@@ -389,13 +389,13 @@
           }
         },
         {
-          "plan": "UB31 UB21 BUB22 UB12 UB12 UC32 UC31 UC11 UC21 UC11 UD21 UD31 UD11 UD31 UD21 UD31",
+          "plan": "WB11 UB11 BUB12 UB22 UB21 UB31 UC31 UC11 UC21 UC31 UD22 UC21 UD21 UD11 UD31 UD32",
           "score": {
             "win": true,
             "scores": [
-              38,
-              -3,
-              0
+              36,
+              -1,
+              -1
             ],
             "goal": 34,
             "districts": 3,

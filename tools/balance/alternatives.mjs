@@ -1,7 +1,7 @@
 // Re-plan from the start when a privilege is unavailable. Replaying a
 // double-investment line with single layers answers a different question.
 import * as g from './game.mjs';
-import {search,replay} from './search.mjs';
+import {search} from './search.mjs';
 import {split,measure} from './portfolio.mjs';
 const rows=[],width=24;
 const treatments={
@@ -30,29 +30,52 @@ for(const k of Object.keys(treatments)){
   const found=rows.map(x=>x[k]).filter(Boolean);
   summary[k]={found:found.length,allFour:found.filter(x=>x.completed===4).length};
 }
-// Can a fixed plan exploit the founding signature? Learn one per first district
-// using only training boards. Compare with independently changing B, C and D.
+// Train both strategies separately on each ruleset. The evaluation seeds
+// keep their A signatures, calendars and heights in both arms.
 const {training,unseen}=split();
-function layout(i,mixed){
-  const z=g.scenario(i);
-  if(!mixed)return z;
-  const stacks=[z.founders.slice(0,3)];
-  for(let d=1;d<4;d++){
-    const k=(Math.floor(i/6**d)+i)%6;
-    stacks.push(g.scenario(k*1792).founders.slice(d*3,d*3+3));
-  }
-  return {...z,founders:stacks.join('')};
-}
-function bench(mixed){
-  const train=training.map(i=>layout(i,mixed)),held=unseen.map(i=>layout(i,mixed));
+function bench(layout,checkLater=false){
+  const train=training.map(layout),held=unseen.map(layout);
   const options=[g.previousPlan,...g.references,...train.flatMap(z=>search(z,12).examples.map(x=>x.plan))];
   function best(group){
     const a=train.filter(group),b=held.filter(group);
     const selected=options.map(plan=>({plan,train:measure(plan,a,true).wins})).sort((x,y)=>y.train-x.train)[0];
     return {...selected,held:measure(selected.plan,b,true)};
   }
-  const fixed=best(()=>true);
-  const families=Array.from(new Set(train.map(z=>z.founders.slice(0,3)))).map(initial=>({initial,...best(z=>z.founders.startsWith(initial))}));
-  return {fixed,families,byFounder:families.reduce((n,x)=>n+x.held.wins,0)};
+  function selector(start){
+    const signatures=new Set(train.map(z=>z.founders.slice(start,start+3)));
+    if(signatures.size!==6)throw Error('Training omitted a signature');
+    const families=[...signatures].map(initial=>({
+      initial,...best(z=>z.founders.startsWith(initial,start))
+    }));
+    return {families,byFounder:families.reduce((n,x)=>n+x.held.wins,0)};
+  }
+  const result={fixed:best(()=>true),...selector(0)};
+  // Check that the same shortcut did not simply move to another district.
+  if(checkLater)result.later={B:selector(3),C:selector(6),D:selector(9)};
+  return result;
 }
-console.log(JSON.stringify({width,summary,rows,synchronized:bench(false),differentFounders:bench(true)},null,2));
+const synchronized=bench(g.scenarioV2);
+const differentFounders=bench(g.scenario,true);
+function confirm(seeds,layout,plans){
+  const boards=seeds.map(layout);
+  const wins=({families},start)=>families.reduce((n,{initial,plan})=>
+    n+measure(plan,boards.filter(z=>z.founders.startsWith(initial,start)),true).wins,0);
+  const result={fixed:measure(plans.fixed.plan,boards,true).wins,A:wins(plans,0)};
+  if(plans.later){
+    for(const [district,selector] of Object.entries(plans.later)){
+      result[district]=wins(selector,3*'ABCD'.indexOf(district));
+    }
+  }
+  return result;
+}
+// Replay the old plans unchanged, too. Retraining could discard a durable plan.
+const previousPlans=confirm(unseen,g.scenario,synchronized);
+// Exclude both 480-seed development blocks and test the stored choices
+// again on the rest of the catalogue without further plan selection.
+const rest=split(true).unseen.slice(960);
+const remaining={
+  total:rest.length,
+  synchronized:confirm(rest,g.scenarioV2,synchronized),
+  differentFounders:confirm(rest,g.scenario,differentFounders)
+};
+console.log(JSON.stringify({version:g.rulesVersion,width,summary,rows,synchronized,differentFounders,previousPlans,remaining},null,2));

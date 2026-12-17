@@ -1,4 +1,4 @@
-# MIDAS · Scenario checks under rules 2
+# MIDAS · Scenario checks under rules 3
 
 [Rules](DESIGN.md) · [What the results mean](docs/Balance-Findings.md) · [Recorded runs](docs/balance/)
 
@@ -41,16 +41,16 @@ Run `npm run patronage` for privilege removal, concession counts, the original c
 | Seed | Search | Wins | Structural lines | First orders | Checkpoint positions | Final positions |
 |---|---|---:|---:|---:|---:|---:|
 | 0 | pooled | 128 | 128 | 3 | 4 | 52 |
-| 1 | pooled | 192 | 192 | 7 | 8 | 104 |
-| 2 | pooled | 96 | 96 | 1 | 1 | 66 |
-| 3 | pooled | 87 | 87 | 7 | 7 | 72 |
-| 4 | pooled | 73 | 73 | 1 | 1 | 31 |
+| 1 | pooled | 171 | 171 | 3 | 3 | 73 |
+| 2 | pooled | 92 | 92 | 8 | 10 | 72 |
+| 3 | pooled | 47 | 47 | 4 | 4 | 36 |
+| 4 | pooled | 59 | 59 | 3 | 3 | 27 |
 
 The pooled beam keeps up to 48 states per pass and reserves some space for different starts. It merges equivalent positions and counts one final outcome per retained prefix and final position. It replays every reported victory. Structural lines ignore priority suffixes. If a pooled search misses every win, the report shows the first successful opening-specific retry alone. All these counts are lower bounds. A search miss leaves the board unresolved.
 
 ## Can a plan travel?
 
-Choose a script on seeds 0–47 from the reference and comparison pool and try up to four single-order improvements. The strict script on 480 other boards produced **25 wins**, 90 losses and 365 illegal continuations. The transfer command evaluates the whole comparison pool and all three targets. Looking for the best script after scoring that pool is exploratory.
+Choose a script on seeds 0–47 from the reference and comparison pool and try up to four single-order improvements. The strict script on 480 other boards produced **20 wins**, 86 losses and 374 illegal continuations. The transfer command evaluates the whole comparison pool and all three targets. Looking for the best script after scoring that pool is exploratory.
 
 Each run uses the same deterministic shuffle of the remaining seeds, skipping the first block of 480 and evaluating the next 480. These are held out from script selection. Generator tuning used repeated comparisons. This is a development benchmark. Pass `-- --full` to stress or transfer to include every seed outside training. Large catalogs can be expensive.
 

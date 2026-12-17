@@ -2,7 +2,8 @@ import * as g from './game.mjs';
 import {search,replay} from './search.mjs';
 import {measure} from './portfolio.mjs';
 
-const board=seed=>g.scenario(seed);
+const legacy=process.argv.includes('--v2');
+const board=legacy?g.scenarioV2:g.scenario;
 const original=Array.from({length:1744},(_,i)=>({...board(i+48),founders:board(0).founders}));
 const previous={};
 for(const level of ['lesson','standard']){
@@ -11,8 +12,27 @@ for(const level of ['lesson','standard']){
 const uses={B:{},F:{},N:{}};
 for(const k in uses)uses[k]={bought:0,used:0,without:{win:0,loss:0,illegal:0},example:null};
 const bait={W:{exposed:0,pivotal:0,disrupted:0},V:{exposed:0,pivotal:0,disrupted:0}};
+const recovery={choice:0,affected:0,allRepliesRescued:0,example:null};
 let routes=0,concessions=0,anyPivotal=0;
 const buckets={},bySeed=[];
+
+// After observing V's changed reply, can U replace exactly one later
+// instruction and then resume the original plan? Let both rivals react.
+function rescue(plan,z,state,start) {
+  const revised=plan.slice();
+  for(let i=start;i<plan.length;i++) {
+    const legal=g.orders(state,i+1,z);
+    for(const move of legal) {
+      if(move===plan[i])continue;
+      revised[i]=move;
+      if(replay(revised,z,undefined,state,i).win)return {turn:i+1,move};
+    }
+    if(!legal.includes(plan[i]))break;
+    revised[i]=plan[i];
+    state=g.step(state,plan[i],i+1,z);
+  }
+  return null;
+}
 
 function audit(plan,score,z,seed) {
   routes++;
@@ -71,12 +91,26 @@ function audit(plan,score,z,seed) {
     if(!matches[who].length)continue;
     const row=bait[who];
     row.exposed++;
-    let loss=false,broken=false;
+    let loss=false,broken=false,choice=false,affected=false,unrecoverable=false;
     for(const j of matches[who]){
       const after=g.withoutProject(states[j],plan[j],j+1,z,events[j].index);
       const result=replay(plan,z,undefined,after,j+1);
       if(result.illegal)broken=true;
       else if(!result.win)loss=true;
+      // Denying V its only affordable project forces a pass. Count such
+      // cases in the historical probe above, but only test actual choices here.
+      if(who!=='V'||after.stacks.every((x,i)=>x===events[j].before.stacks[i]))continue;
+      choice=true;
+      if(result.win)continue;
+      affected=true;
+      const edit=rescue(plan,z,after,j+1);
+      if(!edit)unrecoverable=true;
+      else recovery.example??={seed,plan:plan.join(' '),replyTurn:j+1,excluded:events[j].index,edit};
+    }
+    if(choice)recovery.choice++;
+    if(affected) {
+      recovery.affected++;
+      if(!unrecoverable)recovery.allRepliesRescued++;
     }
     if(loss){row.pivotal++;depends=true;}
     if(broken)row.disrupted++;
@@ -89,4 +123,4 @@ for(let seed=0;seed<5;seed++){
   const r=search(z,48,{visit:(p,s)=>audit(p,s,z,seed)});
   bySeed.push({seed,routes:r.found});
 }
-console.log(JSON.stringify({previous,bySeed,routes,concessions,buckets,uses,bait,anyPivotal},null,2));
+console.log(JSON.stringify({version:legacy?2:g.rulesVersion,previous,bySeed,routes,concessions,buckets,uses,bait,anyPivotal,recovery},null,2));
