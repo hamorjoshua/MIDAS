@@ -1,13 +1,20 @@
-# A Name in Stone · Portrait interface
+# A Name in Stone · Street elevation
 
-Use a 390 × 844 portrait viewport. The board button lists First stones (Lesson), Merchant Row, The Canal and High Court (Standard). Changing streets starts a fresh ledger. Reloading restores the last signed game for this browser and origin.
+The street runs from Arcade to Citadel. The sky darkens near each deadline. The current and next districts accept work. The navigation shows each deadline and outcome. Open Building accounts for a ledger including past and future districts.
 
-1. Show spendable cash including today's stipend, all three scores, the adjusted target, district count and one-time privilege costs. Do not add another stipend at settlement.
-2. Place the two available districts side by side. Show the deadline, building code, built and required courses, top name, and gains and losses on each facade. A solid pediment marks a seal. Keep names legible without color.
-3. Tap a building to see its affordable verbs. Each lists its gross price and any fee recipient. Select a privilege to see the new target before signing.
-4. A draft shows the scheduled rival's actual reply and why it wins the tie. Compare the district with passing this period. Both projections assume passes afterward through that deadline. The timeline gives access to each district, including those yet to open. The income ledger shows unpaid seals by patron.
-5. **Undo** clears the draft. **Sign period** commits it. Save only the board seed and signed orders. Recheck each order when reopening the game.
-6. At settlement, show the result and identify a pivotal building by removing its score while holding the others fixed. Say when no single entry flips the result. For a district shortfall, name an incomplete building. Each district opens a course ledger with both payer and patron.
+A scaffold shows what is missing from a building. The top lintel carries the scoring name. Stone courses below it reflect who paid. A pediment marks a seal. A dashed course shows the scheduled rival’s next placement in the preview. A selected site shows its current patron by the purse.
+
+Tap a building and select its seal, or drag from the purse. A high drop builds or takes a bond. A low drop supports the patron. Privileges lets you pay a one-time increase in the target to unlock Double or Nominate. Each seal shows price, fee and projected total assuming passes until that district’s deadline.
+
+Undo clears the draft. Signing saves the seed and legal orders locally. At settlement the ledger identifies a pivotal building or a shortfall and reports when no single contribution changed the result.
+
+## Check a placement
+
+On First stones, try supporting North on A1 and compare with taking the bond. Seal a turn and reload. Verify that the signed course, payer, period and purse return. Inspect a closed district after its deadline.
+
+## Controls and access
+
+Use the title to reopen the illustrated cover. The opening screen appears once per tab. Buttons accept Enter or Space, with a minimum 44 × 44 CSS pixel target. Escape or Skip finishes an animation immediately. Reduced motion bypasses it. Artwork is served from this checkout. The game draws live labels, legal choices and forecasts over the illustrations.
 
 ## First playtest
 
