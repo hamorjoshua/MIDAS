@@ -2,13 +2,18 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="capital.svg" type="image/svg+xml">
 <title>A Name in Stone · MIDAS</title>
 <link rel="stylesheet" href="board.css">
 <body>
 <main>
 <header>
-<div><em>Midas · Patronage</em><h1>A Name in Stone</h1></div>
-<button id="boards"></button><button id="help" aria-label="How to play">?</button>
+  <div class="edition">
+    <span>MIDAS</span>
+    <button id="boards" aria-haspopup="dialog">Street</button>
+  </div>
+  <h1>A Name<br>in Stone</h1>
+  <button id="help" aria-label="How to play">?</button>
 </header>
 <div id="game"></div>
 <div id="alert" role="status"></div>
@@ -51,11 +56,11 @@ $('#help').onclick=()=>show('The patron’s seal',
   '<p>North prefers earlier deadlines, then seals, takeovers and taller sites. West prefers sealing takeovers, then other takeovers and taller sites. Ties go to the first site.</p>');
 // One stone per paid course, including both patrons' work on a draft turn.
 function facade(stack,height,signed){
-  const colors={U:'#dda766',V:'#829bb0',W:'#78a896'};
+  const colors={U:'#edb465',V:'#8cacc8',W:'#74b09c'};
   const sealed=stack.length===height;
   const stone=[...Array(height)].map((_,i)=>{
     const patron=stack[i], y=82-19*i;
-    if(!patron)return `<path d="M5 ${y}v-19h50v19m-50-19 50 19m0-19-50 19" stroke-dasharray="2 2" opacity=".56"/>`;
+    if(!patron)return `<path d="M5 ${y}v-19h50v19m-50-19 50 19m0-19-50 19" stroke-dasharray="3 2" opacity=".4"/>`;
     return `<g transform="translate(0 ${y-19})">
       <path fill="${colors[patron]}" d="M4 0h52v19H4z"/>
       <path d="M4 18V0h52l-3 3H7v13z" fill="#fff8" stroke="none"/>
@@ -71,7 +76,7 @@ function facade(stack,height,signed){
     <path d="M1 0L30 -14 59 0v3H1Z" fill="${colors[stack.at(-1)]}"/>
     <path d="M1 0H59M11 -2L30 -11 49 -2Z" fill="#fff5"/>
     <circle cx="30" cy="-5" r="2" fill="currentColor"/></g>`:'';
-  return `<svg viewBox="0 -10 60 100" fill="none" stroke="#514430" aria-hidden="true">
+  return `<svg viewBox="0 -10 60 100" preserveAspectRatio="xMidYMax meet" fill="none" stroke="#514430" aria-hidden="true">
     ${stone}${pediment}<path d="M2 82h56v4H2zM0 86h60v4H0z" fill="#c6ae8a"/></svg>`;
 }
 
@@ -122,7 +127,7 @@ function sheet(d){
   const comparison=selected?`<div class="stats" aria-live="polite">${selected.scores.map((n,i)=>
     `<div>${name[g.houses[i]]} · ${districts[district]}<b>${points(n)}</b>Pass ${points(pass.scores[i])}</div>`).join('')}</div>`:'';
   return stakes+`<section id="sheet">
-    <div class="line"><h2>${active?id+' · '+owner:'Tap a building'}</h2>${active&&powers.length>1?`<button data-powers aria-expanded="${showPowers}">${power?privilege[power]:'Privileges'} · ${target} target ▾</button>`:`<b>Target ${target}</b>`}</div>
+    <div class="line"><h2>${active?id+' · '+owner:'Tap a building'}</h2>${active&&powers.length>1?`<button data-powers aria-expanded="${showPowers}">${power?privilege[power]:'Privileges'} · Target ${target} ▾</button>`:`<b>Target ${target}</b>`}</div>
     ${tabs}
     <p class="forecast">${selected?selected.reply+'.':name[z.schedule[t-1]]+' replies.'}
       Your totals at ${end} assume later passes.</p>
@@ -143,7 +148,8 @@ function firstSite(){
 
 function render(){
   const {deal,z,s,t}=game, d=Math.floor((t-1)/4), final=t>16, result=g.verdict(s,deal.level);
-  $('#boards').innerHTML=deal.name+' ▾<small>'+deal.level+'</small>';
+  $('#boards').textContent=deal.name;
+  $('#boards').title='Choose a street · '+deal.level;
   const focused=document.activeElement;
   const restore=['site','move','power','powers'].find(key=>key in focused.dataset);
   const after=draft?forecast(game,draft,d).next:s;
@@ -161,7 +167,8 @@ function render(){
       ${i<d?opens(s,z,i)?'Opened':'Failed':i>d+1?'Starts '+(4*i-3):'Due '+(4*i+4)}</small></button>`).join('')}</div>
     </footer>`;
   const privileges=['B','N'].map(p=>privilege[p]+(s.powers.includes(p)?' active':' +'+g.fees[p]+' target')).join(' · ');
-  $('#game').innerHTML=stats+street+ledger+(final?'':sheet(d))+`<p class="income">Seal income · You ${s.income[0]} · North ${s.income[1]} · West ${s.income[2]}</p><p class="legend">${privileges}</p>`;
+  $('#game').innerHTML='<div class="play"><div class="board">'+stats+street+ledger+'</div><div class="desk">'+
+    (final?'':sheet(d))+`<p class="income">Seal income · You ${s.income[0]} · North ${s.income[1]} · West ${s.income[2]}</p><p class="legend">${privileges}</p></div></div>`;
   if(restore){
     const selector=restore==='power'?'[data-powers]':'[data-'+restore+'="'+focused.dataset[restore]+'"]';
     $(selector)?.focus({preventScroll:true});

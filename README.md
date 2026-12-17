@@ -6,7 +6,7 @@ Start with **First stones**. Tap a facade to choose a placement, compare it with
 
 The browser imports only the rules and ledger. It has no route files or search dependency.
 
-[View the portrait board](docs/portrait-board.png) · A bond on the second Arcade building
+[Portrait board](docs/portrait-board.png) · [Wide board](docs/wide-board.jpg) · A bond on the second Arcade building
 
 ## Rules and checks
 
