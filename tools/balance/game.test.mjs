@@ -44,6 +44,22 @@ test('the new signatory pays compensation immediately',()=>{
 test('privileges change the personal target and completed districts',()=>{
   const [p,q]=g.references.map(plan=>play(plan));
   assert.deepEqual([p.scores,q.scores],[[33,-3,1],[35,0,16]]);
-  assert.deepEqual([p.done,q.done,g.verdict(p).goal,g.verdict(q).goal],[3,4,24,30]);
+  assert.deepEqual([p.done,q.done,g.verdict(p).goal,g.verdict(q).goal],[3,4,28,34]);
   assert.deepEqual([p.cash[0],q.cash[0]],[22,14]);
+});
+
+test('six founding arrangements and a legal repair that buys no new privilege',()=>{
+  const founders=new Set();
+  for(let i=0;i<6;i++){
+    const board=g.scenario(i*1792);
+    assert.deepEqual(board.heights,z.heights);
+    assert.equal(board.schedule,z.schedule);
+    founders.add(board.founders);
+    const s=g.initial(board);
+    for(let j=0;j<12;j+=3)assert.equal(s.stacks.slice(j,j+3).sort().join(''),'UVW');
+    const alt=g.repair(s,'UD32',1,board);
+    assert(g.orders(s,1,board).includes(alt));
+    assert.equal(alt.length,4);
+  }
+  assert.equal(founders.size,6);
 });

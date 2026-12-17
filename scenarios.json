@@ -1,0 +1,275 @@
+{
+  "game": "MIDAS",
+  "rules": 2,
+  "targets": {
+    "lesson": 24,
+    "standard": 28,
+    "distinction": 32
+  },
+  "boards": [
+    {
+      "seed": 0,
+      "scenario": {
+        "founders": "UVWWVUVUWWUV",
+        "heights": [
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "schedule": "VWVWVWVWVWVWVWVW"
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 1,
+      "scenario": {
+        "founders": "VWUUWVWVUUVW",
+        "heights": [
+          3,
+          3,
+          4,
+          3,
+          5,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "schedule": "WVWVVWWVVWWVVWWV"
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 2,
+      "scenario": {
+        "founders": "WUVVUWUWVVWU",
+        "heights": [
+          3,
+          3,
+          4,
+          3,
+          4,
+          5,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "schedule": "WVWVWVWVWVVWWVVW"
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 3,
+      "scenario": {
+        "founders": "UWVVWUWUVVUW",
+        "heights": [
+          3,
+          3,
+          4,
+          4,
+          3,
+          5,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "schedule": "WVVWVWWVVWVWVWVW"
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 4,
+      "scenario": {
+        "founders": "VUWWUVUVWWVU",
+        "heights": [
+          3,
+          3,
+          4,
+          5,
+          4,
+          3,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "schedule": "WVVWWVWVVWWVVWWV"
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 5,
+      "scenario": {
+        "founders": "WVUUVWVWUUWV",
+        "heights": [
+          3,
+          3,
+          4,
+          5,
+          3,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "schedule": "VWWVVWWVWVWVWVVW"
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 6,
+      "scenario": {
+        "founders": "UVWWVUVUWWUV",
+        "heights": [
+          3,
+          3,
+          4,
+          4,
+          5,
+          3,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "schedule": "VWWVWVWVVWVWVWVW"
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 7,
+      "scenario": {
+        "founders": "VWUUWVWVUUVW",
+        "heights": [
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "schedule": "VWWVVWWVWVVWVWWV"
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 8,
+      "scenario": {
+        "founders": "WUVVUWUWVVWU",
+        "heights": [
+          3,
+          3,
+          4,
+          3,
+          5,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "schedule": "VWVWWVWVWVWVWVVW"
+      },
+      "distinctionVerified": false
+    },
+    {
+      "seed": 9,
+      "scenario": {
+        "founders": "UWVVWUWUVVUW",
+        "heights": [
+          3,
+          3,
+          4,
+          3,
+          4,
+          5,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "schedule": "VWVWVWWVVWWVVWVW"
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 10,
+      "scenario": {
+        "founders": "VUWWUVUVWWVU",
+        "heights": [
+          3,
+          3,
+          4,
+          4,
+          3,
+          5,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "schedule": "WVWVWVVWWVVWVWWV"
+      },
+      "distinctionVerified": false
+    },
+    {
+      "seed": 11,
+      "scenario": {
+        "founders": "WVUUVWVWUUWV",
+        "heights": [
+          3,
+          3,
+          4,
+          5,
+          4,
+          3,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "schedule": "WVWVVWVWVWVWWVWV"
+      },
+      "distinctionVerified": true
+    }
+  ]
+}

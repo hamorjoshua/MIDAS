@@ -1,6 +1,104 @@
 {
   "game": "MIDAS",
-  "plan": [
+  "version": 2,
+  "size": 10752,
+  "targets": {
+    "lesson": 24,
+    "standard": 28,
+    "distinction": 32
+  },
+  "strict": {
+    "plan": [
+      "UA31",
+      "UA31",
+      "UA11",
+      "UA21",
+      "UB31",
+      "UB21",
+      "UB11",
+      "UB11",
+      "UD31",
+      "UD31",
+      "UD31",
+      "UD11",
+      "UD11",
+      "UD11",
+      "UD21",
+      "UD21"
+    ],
+    "progress": [
+      5
+    ],
+    "training": {
+      "total": 48,
+      "wins": 5,
+      "illegal": 34,
+      "losses": 9
+    },
+    "heldOut": {
+      "total": 480,
+      "wins": 25,
+      "illegal": 365,
+      "losses": 90
+    },
+    "samePlanOtherMode": {
+      "total": 480,
+      "wins": 87,
+      "illegal": 0,
+      "losses": 393,
+      "changed": 365,
+      "edits": 527,
+      "recovered": 62
+    }
+  },
+  "adaptive": {
+    "plan": [
+      "UA31",
+      "UA31",
+      "UA11",
+      "UA21",
+      "UB31",
+      "UB21",
+      "UB11",
+      "UB11",
+      "UD31",
+      "UD31",
+      "UD31",
+      "UD11",
+      "UD11",
+      "UD11",
+      "UD21",
+      "UD21"
+    ],
+    "progress": [
+      14
+    ],
+    "training": {
+      "total": 48,
+      "wins": 14,
+      "illegal": 0,
+      "losses": 34,
+      "changed": 34,
+      "edits": 50,
+      "recovered": 9
+    },
+    "heldOut": {
+      "total": 480,
+      "wins": 87,
+      "illegal": 0,
+      "losses": 393,
+      "changed": 365,
+      "edits": 527,
+      "recovered": 62
+    },
+    "samePlanOtherMode": {
+      "total": 480,
+      "wins": 25,
+      "illegal": 365,
+      "losses": 90
+    }
+  },
+  "previousPlan": [
     "UA31",
     "UA31",
     "UA11",
@@ -18,14 +116,19 @@
     "UD21",
     "UD21"
   ],
-  "progress": [
-    11,
-    17
-  ],
-  "training": 48,
-  "heldOut": 1744,
-  "heldOutWins": 623,
-  "heldOutIllegal": 1121,
-  "total": 1792,
-  "totalWins": 640
+  "previousOnNewBoards": {
+    "total": 480,
+    "wins": 25,
+    "illegal": 365,
+    "losses": 90
+  },
+  "previousRepaired": {
+    "total": 480,
+    "wins": 87,
+    "illegal": 0,
+    "losses": 393,
+    "changed": 365,
+    "edits": 527,
+    "recovered": 62
+  }
 }

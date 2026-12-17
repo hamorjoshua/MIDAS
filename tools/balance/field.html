@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%TITLE%% · First sitting</title>
+<style>
+*{box-sizing:border-box}body{--ink:#263938;--dim:#54615b;--accent:#1d5b4d;--tint:#dfece2;--paper:#f8f5ec;--edge:#c8c8b8;margin:0;background:var(--paper);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+body.MIDAS{--accent:#863f26;--tint:#f1dfc8;--ink:#3b2c27;--dim:#665449;--edge:#d4bfa6}
+main{max-width:560px;margin:auto;padding:10px 10px 40px}
+header,.spread,.stars,.buildings{display:flex;align-items:center;justify-content:space-between;gap:6px}
+header{border-bottom:1px solid var(--accent);min-height:48px}
+small,.tag{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;color:var(--accent);font-weight:500;line-height:1.12}
+h1{font-size:clamp(26px,7vw,36px);letter-spacing:-.04em}h2{font-size:27px;margin:3px 0 12px;letter-spacing:-.025em}h3{font-size:22px}
+p{margin:9px 0}.muted{font-size:14px;color:var(--dim)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:600;color:var(--accent)}
+summary:before{content:'＋';margin-right:6px}details[open] summary:before{content:'−'}
+details{margin-bottom:14px;border-bottom:1px solid var(--edge)}
+details p{margin:0 0 12px;font-size:15px}
+button{cursor:pointer;min-height:44px;padding:9px 10px;background:#fffef8;color:var(--ink);font:inherit;border:1px solid var(--edge);border-radius:6px;touch-action:manipulation}
+button[aria-pressed=true]{background:var(--tint);outline:2px solid var(--accent);outline-offset:-2px}
+button:focus-visible,summary:focus-visible{outline:3px solid #1266b2;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}button:active{transform:translateY(1px)}
+.mainAction{width:100%;color:white;background:var(--accent);border:1px solid var(--accent);font-weight:650;margin:12px 0 5px}
+.choices,.review{display:grid;gap:7px}.choices button{display:flex;align-items:center;text-align:left;gap:12px;min-height:48px}
+.choices b{color:var(--accent);font:600 16px Georgia,serif}
+.choices{margin:10px 0 12px}.stars{width:100%;margin:6px 0;gap:8px}.stars button{flex:1;padding:7px}
+.roll{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:7px}
+.roll button{padding:4px 0;min-height:64px;overflow-wrap:anywhere;display:grid;place-content:center}
+.roll strong{font:700 17px Georgia,serif}.roll i{font:11px ui-monospace,monospace}.roll span{font-size:11px}
+.roll .today{background:var(--accent);color:white;border-color:var(--accent)}
+.roll [aria-pressed=true]{box-shadow:0 0 0 3px #da903f inset}
+.readout{min-height:40px;display:flex;align-items:center;font-size:14px;color:var(--accent)}
+.buildings{background:var(--tint);align-items:end;padding:12px;border-radius:8px;gap:12px;border-bottom:3px double var(--accent)}
+.house{text-align:center;flex:1;min-width:0}
+.house b{font:700 16px Georgia,serif;color:var(--accent);display:block}
+.course{height:11px;margin:1px auto;background:#fff8e6;border:1px solid #a48368;position:relative}
+.course:before{content:"";position:absolute;left:36%;border-left:1px solid #a48368;top:0;bottom:0}.course:nth-child(even):before{left:69%}
+.course.empty{background:transparent;border:1px dashed #876852}.course.empty:before{display:none}
+.house span{display:block;font:600 13px ui-monospace,monospace;margin-top:6px}
+.review article{padding:13px 12px 8px;background:#fffef9;border:1px solid var(--edge);border-radius:6px}
+.review p{font-size:15px}.review h3{font-size:20px}
+#read:focus{outline:0}#last{margin-top:12px;font-size:13px;color:var(--dim)}
+@media(max-width:348px){.roll{grid-template-columns:repeat(6,minmax(0,1fr))}.house b{font-size:14px}.spread{flex-wrap:wrap}}
+</style>
+</head>
+<body class="%%GAME%%"><main>
+<header><h1>%%TITLE%%</h1><small id="counter">01 / 04</small></header>
+<details open id="guide"><summary>How the decision works</summary><p id="brief"></p></details>
+<section id="read" tabindex="-1"></section>
+<p id="last">Four predictions. Answers appear together at the end. No network or account required.</p>
+</main>
+<script id="pack" type="application/json">%%DATA%%</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('pack').textContent);
+const el=id=>document.getElementById(id);
+const read=el('read');
+const names={U:'You',V:'North',W:'West'};
+const answers=[];
+el('brief').textContent=data.guide;
+function draw(c){
+ if(c.rows)return '<div class="buildings">'+c.rows.map(([id,owner,h,n])=>
+  '<div class="house"><b>'+names[owner]+'</b><div aria-hidden="true">'+Array.from({length:n},(_,i)=>'<div class="course '+(i<n-h?'empty':'')+'"></div>').join('')+'</div><span>'+id+' · '+h+'/'+n+'</span></div>').join('')+'</div>';
+ return '<small>First '+c.draws+' sit today · read across</small><div class="roll">'+c.roll.map(([id,type],i)=>
+  '<button class="'+(i<c.draws?'today':'')+'" data-slot="'+i+'" aria-pressed="false"><i>'+(i+1)+'</i><strong>'+id+'</strong><span>'+type+'</span></button>').join('')+'</div><div id="info" class="readout" aria-live="polite">Tap a card for position and specialty.</div>';
+}
+function group(name,values){
+ return values.map((v,i)=>'<button data-'+name+'="'+i+'" aria-pressed="false">'+(name==='pick'?'<b>'+('ABCD'[i])+'</b>':'')+v+'</button>').join('');
+}
+function show(){
+ const i=answers.length;
+ if(i===data.cases.length){finish();return}
+ const c=data.cases[i];let choice=null,certainty=null,inspected=[];
+ el('counter').textContent='0'+(i+1)+' / 04';
+ read.innerHTML='<small>'+c.tag+'</small><h2>'+c.title+'</h2>'+draw(c)+'<p>'+c.facts+'</p><p><strong>'+c.question+'</strong></p>'+
+ '<div class="choices" role="group" aria-label="Prediction">'+group('pick',c.answers)+'</div>'+
+ '<div class="spread muted"><span>1 · Guessing</span><span>5 · Certain</span></div>'+
+ '<div class="stars" role="group" aria-label="Confidence">'+group('confidence',[1,2,3,4,5])+'</div>'+
+ '<button id="next" disabled class="mainAction">'+(i===3?'See all results':'Record and continue')+'</button>';
+ const tick=Date.now();
+ function bind(name,fn){
+  const buttons=read.querySelectorAll('[data-'+name+']');
+  buttons.forEach(b=>b.onclick=()=>{
+   buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+   fn(Number(b.dataset[name]));el('next').disabled=choice===null||certainty===null;
+  });
+ }
+ bind('pick',n=>choice=n);bind('confidence',n=>certainty=n+1);
+ bind('slot',n=>{
+  inspected.push(n+1);const [id,type]=c.roll[n];
+  el('info').textContent=(n+1)+' · '+id+' · '+type+' · '+(n<c.draws?'sits today':'waits');
+ });
+ el('next').onclick=()=>{
+  if(choice===null||certainty===null)return;
+  answers.push({id:c.id,pick:'ABCD'[choice],certainty,inspected,seconds:Math.round((Date.now()-tick)/1000)});
+  el('guide').open=false;show();read.focus();window.scrollTo(0,0);
+ };
+}
+function finish(){
+ el('counter').textContent='Review';
+ el('last').textContent='The answers stay here until you reset or reload. Export a copy only if you want to share them.';
+ read.innerHTML='<h2>What happened next</h2><div class="review">'+data.cases.map((c,i)=>{
+  const correct='ABCD'[c.key],a=answers[i];
+  return '<article><small>'+c.id+' · '+(a.pick===correct?'Correct':'You chose '+a.pick)+'</small><h3>'+correct+' · '+c.answers[c.key]+'</h3><p>'+c.why+'</p></article>';
+ }).join('')+'</div><button id="save" class="mainAction">Save responses</button><button id="again">New session</button>';
+ el('save').onclick=()=>{
+  const file=new Blob([JSON.stringify({game:data.game,version:1,answers},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(file),a=document.createElement('a');
+  a.href=url;a.download=data.game+'-responses.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
+ };
+ el('again').onclick=()=>location.reload();
+}
+show();
+</script></body></html>

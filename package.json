@@ -7,9 +7,16 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test tools/balance/game.test.mjs",
+    "test": "node --test tools/balance/*.test.mjs",
     "balance": "node tools/balance/balance.mjs",
+    "report": "node tools/balance/report.mjs",
     "transfer": "node tools/balance/transfer.mjs",
-    "stress": "node tools/balance/stress.mjs"
+    "stress": "node tools/balance/stress.mjs",
+    "catalog": "node tools/balance/catalog.mjs",
+    "validation": "node tools/balance/validation.mjs",
+    "patronage": "node tools/balance/patronage.mjs",
+    "cards": "node tools/balance/cards.mjs",
+    "kit": "node tools/kit.mjs",
+    "results": "node tools/balance/results.mjs"
   }
 }

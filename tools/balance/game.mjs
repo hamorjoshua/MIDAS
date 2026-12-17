@@ -1,3 +1,5 @@
+export const rulesVersion=2, catalogSize=10752;
+export const targets=Object.freeze({"lesson":24,"standard":28,"distinction":32});
 export const game='MIDAS', horizon=16, checkpoint=4;
 export const references=[
   'UA31 UA31 UA11 UA21 UB31 UB21 UB31 UB11 UD31 UD31 UD31 UD11 UD11 UD11 UD21 UD21'.split(' '),
@@ -15,10 +17,14 @@ export function scenario(seed) {
     schedule+=['VWVW','VWWV','WVVW','WVWV'][id%4];
     id=Math.floor(id/4);
   }
-  return {heights:[3,3,4,...middle,4,5,5,5,5,5],schedule};
+  // All districts retain one founding project per sponsor. Vary the
+  // distribution of their guarantees independently of B's heights and dates.
+  const ownership=['UVW','VWU','WUV','UWV','VUW','WVU'][(Math.floor(seed/1792)+seed%1792)%6];
+  const founders=[...'UVWWVUVUWWUV'].map(x=>ownership['UVW'.indexOf(x)]).join('');
+  return {founders,heights:[3,3,4,...middle,4,5,5,5,5,5],schedule};
 }
-export function initial() {
-  return {stacks:[...'UVWWVUVUWWUV'],cash:[5,3,3],scores:[0,0,0],income:[0,0,0],powers:'',done:0};
+export function initial(z=scenario(0)) {
+  return {stacks:[...z.founders],cash:[5,3,3],scores:[0,0,0],income:[0,0,0],powers:'',done:0};
 }
 function available(s,t,z) {
   const list=[];
@@ -55,7 +61,15 @@ export function orders(s,t,z) {
   }
   return legal;
 }
-export function step(input,m,t,z) {
+export function step(input,m,t,z,observe) {
+  return simulate(input,m,t,z,observe,-1);
+}
+// For attribution experiments only. Change one response to the next legal
+// candidate, then resume normal rival play on the resulting position.
+export function withoutProject(input,m,t,z,excluded) {
+  return simulate(input,m,t,z,null,excluded);
+}
+function simulate(input,m,t,z,observe,excluded) {
   const s={...input,stacks:input.stacks.slice(),scores:input.scores.slice(),
     income:input.income.slice(),cash:input.cash.slice()};
   s.cash[0]++;
@@ -67,12 +81,14 @@ export function step(input,m,t,z) {
   s.cash[i]++;
   let best=-1,value=-Infinity;
   for (const j of available(s,t,z)) {
-    if (price(s,i,j,b,1,'')>s.cash[i]) continue;
+    if (j===excluded || price(s,i,j,b,1,'')>s.cash[i]) continue;
     const n=s.stacks[j].length, seal=n+1===z.heights[j], steal=s.stacks[j].at(-1)!==b;
     // Multipliers exceed all lower criteria combined. First index breaks remaining ties.
     const score=i===1 ? -100*Math.floor(j/3)+20*seal+10*steal+n : 20*(seal&&steal)+10*steal+n;
     if (score>value) {best=j;value=score;}
   }
+  if (observe) observe({rival:b,project:ids[best]??'-',index:best,
+    before:{...s,cash:s.cash.slice(),stacks:s.stacks.slice(),scores:s.scores.slice(),income:s.income.slice()}});
   if (best!==-1) place(s,i,best,b,1);
   if (t%4===0) {
     const idx=3*(t/4-1), district=[idx,idx+1,idx+2];
@@ -87,8 +103,10 @@ export function step(input,m,t,z) {
   }
   return s;
 }
-export function verdict(s) {
-  const goal=[...s.powers].reduce((sum,x)=>sum+fees[x],24);
+export function verdict(s,level='standard') {
+  if (!Object.hasOwn(targets,level)) throw new RangeError('Unknown target level');
+  const target=targets[level];
+  const goal=[...s.powers].reduce((sum,x)=>sum+fees[x],target);
   return {win:s.done>=3 && s.scores[0]>=goal && s.scores[0]>Math.max(...s.scores.slice(1)),
     scores:s.scores, goal, districts:s.done, powers:s.powers};
 }
@@ -97,7 +115,7 @@ export const lanes=[0,1,2,3];
 export function rank(s,t,z,skip) {
   if (skip!==undefined) {
     const current=Math.floor(t/4);
-    let value=2*s.scores[0]+11*s.done-.72*(verdict(s).goal-24)+Math.min(s.cash[0],4)*.45;
+    let value=2*s.scores[0]+11*s.done-.72*(verdict(s).goal-targets.standard)+Math.min(s.cash[0],4)*.45;
     for(let i=current;i<Math.min(4,current+2);i++) {
       const weight=i===current?1:.70;
       for (let j=i*3;j<i*3+3;j++) {
@@ -123,3 +141,22 @@ export function key(s,t) {
   return JSON.stringify([future,s.cash,s.scores,s.income,s.powers,s.done]);
 }
 export const impossible = (s,t)=>s.done+4-Math.floor(t/4)<3;
+
+// Test harness only. Pick a nearby legal instruction without looking at the reply,
+// outcomes or future calendar. Never introduce an unrequested privilege.
+export function repair(s,requested,t,z,options=orders(s,t,z)) {
+  if(options.includes(requested)) return requested;
+  const move=requested.slice(-4), power=requested.length===5?requested[0]:'';
+  let best='-',least=Infinity;
+  for (const candidate of options) {
+    if(candidate==='-' || (candidate.length===5 && candidate[0]!==power)) continue;
+    const alt=candidate.slice(-4);
+    const cost=64*+(alt[1]!==move[1])+32*+(alt[0]!==move[0])+
+      16*+(alt[2]!==move[2])+8*+(alt[3]!==move[3])+4*+(candidate.length!==requested.length);
+    if (cost<least) {best=candidate;least=cost;}
+  }
+  return best;
+}
+
+// Previously published stress plan, retained for comparisons.
+export const previousPlan='UA31 UA31 UA11 UA21 UB31 UB21 UB11 UB11 UD31 UD31 UD31 UD11 UD11 UD11 UD21 UD21'.split(' ');
