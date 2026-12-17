@@ -115,7 +115,7 @@ function sheet(d){
   const choices=moves.concat('-').map(m=>{
     const v=verb(s,m), f=m==='-'?pass:forecast(game,m,district);
     const fee=m==='-'?'Keep '+(s.cash[0]+1)+' cash':v.fee+' · '+name[m.at(-4)]+' on top';
-    return `<button data-move="${m}" aria-pressed="${draft===m}">
+    return `<button data-move="${m}" data-seal="${v.label}" aria-pressed="${draft===m}">
       <span>${v.label}${v.cost?' · '+v.cost:''}<small>${fee}</small></span>
       <strong aria-label="Your score ${f.total}">${f.total}</strong></button>`;
   }).join('');
@@ -127,7 +127,7 @@ function sheet(d){
   const comparison=selected?`<div class="stats" aria-live="polite">${selected.scores.map((n,i)=>
     `<div>${name[g.houses[i]]} · ${districts[district]}<b>${points(n)}</b>Pass ${points(pass.scores[i])}</div>`).join('')}</div>`:'';
   return stakes+`<section id="sheet">
-    <div class="line"><h2>${active?id+' · '+owner:'Tap a building'}</h2>${active&&powers.length>1?`<button data-powers aria-expanded="${showPowers}">${power?privilege[power]:'Privileges'} · Target ${target} ▾</button>`:`<b>Target ${target}</b>`}</div>
+    <div class="line"><h2>${active?id+' · '+owner:'Tap a building'}</h2>${active&&powers.length>1?`<button data-powers aria-expanded="${showPowers}">${power?privilege[power]:'Privileges'} · Target ${target}</button>`:`<b>Target ${target}</b>`}</div>
     ${tabs}
     <p class="forecast">${selected?selected.reply+'.':name[z.schedule[t-1]]+' replies.'}
       Your totals at ${end} assume later passes.</p>

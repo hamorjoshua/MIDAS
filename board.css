@@ -100,14 +100,20 @@ header {
   text-shadow:0 1px 4px #080706b3;
 }
 .edition { display:flex; align-items:center; gap:10px; color:var(--gold); margin:0 0 -3px }
-.edition span { letter-spacing:.18em; font-weight:700; font-size:12px }
-.edition span:after { content:''; display:inline-block; width:1px; height:11px; background:currentColor; vertical-align:middle; margin-left:9px }
+.edition span { display:flex; align-items:center; gap:6px; letter-spacing:.18em; font-weight:700; font-size:12px }
+.edition span:before { content:''; width:23px; height:23px; background:url(capital.svg) center/contain no-repeat; filter:drop-shadow(0 1px 1px #0008) }
+.edition span:after { content:''; display:inline-block; width:1px; height:11px; background:currentColor; margin-left:3px }
+.edition button:before {
+  content:''; position:absolute; inset:9px 0; border-radius:4px;
+  background:#100e1854; box-shadow:inset 0 0 0 1px #ffe4ab38; z-index:-1;
+}
 .edition button {
+  position:relative; isolation:isolate;
   display:flex; align-items:center; gap:7px;
   color:#fff7e4; background:none; border:none; box-shadow:none; text-shadow:inherit;
-  font:600 14px var(--text); padding:0 3px;
+  font:600 14px var(--text); padding:0 6px;
 }
-.edition button:after { content:''; width:6px; height:6px; transform:rotate(45deg); border:solid var(--gold); border-width:0 2px 2px 0; margin-bottom:3px }
+.edition button:after { content:''; width:15px; height:15px; background:var(--gold); -webkit-mask:url(controls.svg) left center/auto 100% no-repeat; mask:url(controls.svg) left center/auto 100% no-repeat }
 h1 { font-size:clamp(27px,7.9vw,44px); line-height:.94; letter-spacing:-.025em }
 .board > .line:first-child {
   padding:7px 0 5px;
@@ -135,8 +141,12 @@ details { border-top:1px solid var(--edge); margin-top:9px }
 details+details { margin-top:0 }
 summary { display:flex; align-items:center; justify-content:space-between; gap:8px; list-style:none; font-weight:600 }
 summary::-webkit-details-marker { display:none }
-summary:after { content:'+'; font:20px var(--text); color:var(--accent) }
-details[open] summary:after { content:'−' }
+summary:after {
+  content:''; flex:none; width:18px; height:18px; background:var(--accent);
+  -webkit-mask:url(controls.svg) left center/auto 100% no-repeat;
+  mask:url(controls.svg) left center/auto 100% no-repeat;
+}
+details[open] summary:after { transform:rotate(180deg) }
 dialog {
   background:var(--grain),var(--paper); color:var(--ink);
   width:min(92vw,430px); max-height:90dvh; overflow:auto;
@@ -222,6 +232,19 @@ h1 { font-size:clamp(25px,6.85vw,38px); line-height:1.02 }
 .tick { background:var(--accent); color:white }
 .row button { flex:1; padding:3px; line-height:1.15 }
 .row small { font-weight:400 }
+[data-see]:before {
+  content:''; display:inline-block; width:18px; height:18px; vertical-align:middle; margin:-3px 3px 0 0;
+  background:url(districts.svg) left center/400% 100% no-repeat;
+}
+[data-see="1"]:before { background-position:33.333% center }
+[data-see="2"]:before { background-position:66.667% center }
+[data-see="3"]:before { background-position:right center }
+[data-powers]:after {
+  content:''; display:inline-block; width:15px; height:15px; vertical-align:middle; margin:-2px 0 0 2px;
+  background:currentColor; -webkit-mask:url(controls.svg) left center/auto 100% no-repeat;
+  mask:url(controls.svg) left center/auto 100% no-repeat;
+}
+[data-powers][aria-expanded=true]:after { transform:rotate(180deg) }
 
 /* A bond book with a minted seal on each instrument */
 #sheet { background:var(--grain),#fffaec; padding:6px 8px; border:4px double #89683c; box-shadow:0 2px #dab780,0 3px #866c45,0 6px 4px #35261333 }
@@ -233,7 +256,12 @@ h1 { font-size:clamp(25px,6.85vw,38px); line-height:1.02 }
   display:flex; justify-content:space-between; align-items:center; padding:4px 7px; gap:8px;
   border:3px double #997544; text-align:left; font:700 15px/1.25 var(--display);
 }
-.slots button:before { content:''; flex:0 0 27px; height:27px; background:url(seal.svg) center/contain no-repeat; filter:drop-shadow(0 1px 1px #62300861) }
+.slots button:before { content:''; flex:0 0 27px; height:27px; background:url(seal.svg) var(--seal,0%) center/600% 100% no-repeat; filter:drop-shadow(0 1px 1px #62300861) }
+.slots [data-seal^="Support "] { --seal:20% }
+.slots [data-seal="Pass"] { --seal:40% }
+.slots [data-seal="Build"] { --seal:60% }
+.slots [data-seal="Double"] { --seal:80% }
+.slots [data-seal^="Nominate "] { --seal:100% }
 .slots [aria-pressed=true] { border-color:#f2d087 }
 .slots small { font:14px/1.25 var(--text) }
 .slots strong { min-width:53px; text-align:center; font:700 25px var(--display); margin-left:auto; border-left:1px dashed var(--edge) }
@@ -243,6 +271,7 @@ dialog section button { display:block; width:100%; margin-top:8px; text-align:le
 dialog p { border-top:1px solid var(--edge); padding:8px 0 }
 @media(max-width:359px) {
   main { --pad:6px }
+  [data-see]:before { width:15px; height:15px }
   .street { padding-left:31px; padding-right:0 }
   .lintel { letter-spacing:-.03em; margin-inline:1px }
   .block h2,#sheet h2 { font-size:14px }
@@ -290,3 +319,16 @@ dialog p { border-top:1px solid var(--edge); padding:8px 0 }
   .site svg { height:102px }
   .lintel { font-size:13px }
 }
+
+/* Each column of controls.svg holds a 24-unit symbol. The ink follows the control state. */
+[data-undo]::before,
+[data-sign]::before {
+  content:''; display:inline-block; vertical-align:middle;
+  width:var(--size,18px); height:var(--size,18px); margin:-.16em 5px 0 0;
+  background:currentColor;
+  --offset:calc(var(--size,18px) * var(--column) * -1);
+  -webkit-mask:url(controls.svg) var(--offset) center/auto 100% no-repeat;
+  mask:url(controls.svg) var(--offset) center/auto 100% no-repeat;
+}
+[data-undo]::before { --column:1; --size:16px } /* undo */
+[data-sign]::before { --column:2; --size:20px } /* quill */

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="24" viewBox="0 0 72 24" fill="none" stroke="black" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+  <g id="chevron" transform="translate(0 0)"><path d="m6 9 6 6 6-6" stroke-width="2.6"/></g>
+  <g id="undo" transform="translate(24 0)"><path d="M9 5 3 11l6 6M4 11h9a8 8 0 0 1 8 8v1" stroke-width="2.6"/></g>
+  <g id="quill" transform="translate(48 0)"><path fill="black" stroke="none" d="M4 17Q6 3 22 2l-1 6-5 2h4q-2 6-11 7L18 6Z"/><path d="M2 21 12 10M9 21h12"/></g>
+</svg>
