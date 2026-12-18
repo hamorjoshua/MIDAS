@@ -145,6 +145,8 @@ function render(follow=false){
   const ledgerOpen=$('#sheet details')?.open??matchMedia('(min-width:970px)').matches;
   const last=$('.street')?.scrollLeft??0,focused=document.activeElement;
   const restore=['site','power','jump'].find(key=>key in focused.dataset);
+  // With nowhere left to build, passing is the only order: choose it so Seal is ready.
+  if(!final&&!draft&&g.orders(s,t,z).length===1)draft='-';
   const preview={next:s,rival:-1};
   if(!final)preview.next=g.step(s,draft??'-',t,z,e=>preview.rival=e.index);
   const stats=`<div class="line stakes"><b>${final?'Settlement':'Period '+t+' / 16'}</b>
