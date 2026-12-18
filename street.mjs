@@ -251,7 +251,12 @@ document.addEventListener('click',e=>{
   if('board' in b){carrying=false;install(+b.board,[])}
   if('jump' in b)jump(+b.jump);
   if('see' in b)inspect(+b.see);
-  if('site' in b)place(+b.site);
+  if('site' in b){
+    // Tapping the building that holds the unsigned stone takes the stone back.
+    const j=+b.site;
+    if(draft&&draft!=='-'&&draft.slice(-3,-1)===g.ids[j]){draft=null;power='';carrying=false;site=j;render()}
+    else place(j);
+  }
   if(button.id==='purse'){carrying=!carrying;render()}
   if('power' in b){
     power=power===b.power?'':b.power;
